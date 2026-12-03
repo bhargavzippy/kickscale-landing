@@ -2,7 +2,7 @@
 <html lang="en">
 <head><script>(function(){var ok=false;try{ok=sessionStorage.getItem('prathimaIn')==='1'}catch(e){}if(!ok){try{sessionStorage.setItem('prathimaNext','site/'+(location.pathname.split('/').pop()||'')+location.hash)}catch(e){}location.replace('../../client-login/?ws=prathima');}})();</script><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>Leadership | Prathima Group</title>
 <meta name="description" content="The Chairman, the founding members and the heads of the Prathima Group companies.">
@@ -249,6 +249,72 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
  *,*::before,*::after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
 }
+/* MOB phone (Picasso spec) 3 Dec 2026: phone only, desktop untouched. Shared header L0/B0. */
+.mob-only{display:none}
+@media (max-width:767px){
+.mob-only{display:revert}
+:root{--hdr:calc(56px + env(safe-area-inset-top,0px))}
+.hdr{height:var(--hdr);padding:env(safe-area-inset-top,0px) 0 0}
+.hdr-in{height:56px;max-width:none;border-radius:0;border:0;border-bottom:1px solid rgba(227,181,60,.22);padding:0 6px 0 16px;background:var(--navy,#14213D);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hdr .brand svg{height:26px}
+.hdr .brand{min-height:44px}
+.hdr .cta{display:none}
+.m-burger{display:grid!important;place-items:center;width:44px;height:44px;border:0;background:none;color:#F6EEDC;cursor:pointer;padding:0}
+.m-burger span{display:block;width:20px;height:1.6px;background:currentColor;border-radius:2px;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.m-sheet{position:fixed;inset:0;z-index:99;display:flex!important;flex-direction:column;padding:calc(var(--hdr) + 24px) 16px calc(24px + env(safe-area-inset-bottom,0px));background:var(--cream,#FAF7F0)}
+.m-sheet[hidden]{display:none!important}
+.m-sheet a{display:flex;align-items:center;min-height:56px;font:500 22px/1.1 var(--serif);color:var(--navy,#14213D);text-decoration:none;border-bottom:1px solid var(--line,#d9cfb8)}
+.m-sheet a[aria-current]{color:var(--gold,#B08A1C)}
+.m-sheet .m-enq{margin-top:auto;justify-content:center;min-height:52px;border:0;border-radius:999px;font:600 16px/1 var(--sans);color:#0B1430;background:linear-gradient(180deg,#E8CC55,#E0C241 55%,#C9A22A)}
+}
+/* MOB phone (Picasso spec) leadership L1-L4: scenes un-pinned, wheel replaced by the list, profile as a bottom sheet */
+@media (max-width:767px){
+.founder,.members{height:auto}
+.scene .view{position:relative;height:auto;overflow:visible;perspective:none;padding-top:var(--hdr)}
+.scene .world{position:relative;inset:auto;transform:none!important}
+.scene .floor,.scene .dust,.scene .halo,.founder .cue{display:none}
+.founder .p3{position:relative;left:auto;bottom:auto;height:52svh;width:auto;margin:0 auto;transform:none!important;opacity:1!important;filter:none!important}
+.p3 img{object-fit:contain;object-position:50% 100%}
+.p3 .refl,.p3 .shadow{display:none}
+.founder .c3{position:relative;inset:auto;margin:-24px 16px 0;width:auto;padding:20px;border-radius:16px;transform:none!important;opacity:1!important}
+.founder .c3 .h1{font-size:28px}.founder .c3 .role{font-size:15px}.founder .c3 .msg{font-size:17px;line-height:1.5}
+.members{padding-bottom:8px}
+.members .head{position:relative;top:auto;padding:24px 16px 12px;opacity:1!important;transform:none!important;text-align:left}
+.members .world{display:grid;grid-template-columns:repeat(2,calc(100% - 48px));grid-template-rows:40svh auto;column-gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:0 16px;overscroll-behavior-x:contain;scrollbar-width:none}
+.members .world::-webkit-scrollbar{display:none}
+.members .p3{position:relative;left:auto;bottom:auto;height:40svh;width:auto;aspect-ratio:auto;justify-self:stretch;transform:none!important;opacity:1!important;filter:none!important;scroll-snap-align:start}
+.members .p3[data-person="l"]{grid-column:1;grid-row:1}.members .p3[data-person="r"]{grid-column:2;grid-row:1}
+.members .c3{position:relative;inset:auto!important;width:auto;margin:-16px 0 0;transform:none!important;opacity:1!important;align-self:start;border-radius:16px}
+.members .c3.l{grid-column:1;grid-row:2}.members .c3.r{grid-column:2;grid-row:2}
+.members .c3 .seal{width:44px;height:44px}.members .c3 .h2{font-size:22px}.members .c3 .msg{font-size:16px}
+.m-dots{display:flex!important;justify-content:center}
+.m-dots button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
+.m-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(20,33,61,.25)}
+.m-dots button[aria-current="true"]::before{background:var(--gold)}
+.team{padding-top:0}
+.rw{display:block;height:auto;padding:0}
+.rw__left{position:static;height:auto!important;overflow:visible;background:none;border-radius:0}
+.rw__left>:not(.pf){display:none}
+.rw__panel{margin:0;border-radius:0;border-left:0;border-right:0;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.rw__panel-head{padding:40px 16px 8px}
+.rw__list{padding:0 16px 40px;overflow:visible}
+.rw__list li+li{margin-top:0}
+.rw__row{grid-template-columns:44px minmax(0,1fr) 22px;min-height:64px;padding:10px 0;border-radius:0;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none!important;transform:none!important}
+.rw__row::after{display:none}
+.rw__row.on{background:none}
+.rw__row .seal{width:44px;height:44px}
+.rw__row b{font-size:18px}.rw__row em{font-size:13px;letter-spacing:.1em}.rw__row small{font-size:15px}
+.pf{position:fixed;inset:auto 0 0 0;z-index:120;display:block;max-height:92svh;overflow-y:auto;border-radius:20px 20px 0 0;background:#FBF8F2;transform:translateY(100%);
+ transition:transform .2s cubic-bezier(.22,1,.36,1),visibility 0s linear .2s;box-shadow:0 0 0 100vmax rgba(9,16,36,0)}
+.rw--zoom .pf{transform:none;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .2s;box-shadow:0 0 0 100vmax rgba(9,16,36,.45)}
+.pf::after{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(20,33,61,.25)}
+.pf__close{top:12px;right:12px;width:44px;height:44px}
+.pf__stage{height:34svh;padding:28px 16px 0;box-sizing:border-box}
+.pf__body{margin:0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:0;border:0;box-shadow:none;background:none}
+.pf__facts li{grid-template-columns:1fr 1fr;font-size:16px}.pf__facts li span{font-size:13px}
+.pf__nav button{min-height:44px}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){.pf,.rw--zoom .pf{transition:none}}
 </style>
 </head>
 <body>
@@ -263,8 +329,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
    <a href="index.html#enquiry">Contact</a>
   </nav>
   <a class="cta" href="index.html#enquiry">Enquire <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <button class="m-burger mob-only" type="button" aria-label="Menu" aria-expanded="false" aria-controls="m-sheet"><span></span></button>
  </div>
 </header>
+<div class="m-sheet mob-only" id="m-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden><a href="leadership.html" aria-current="page">Leadership</a><a href="brands.html">Sectors</a><a href="index.html#/news">News</a><a href="index.html#enquiry">Contact</a><a class="m-enq" href="index.html#enquiry">Enquire</a></div>
 
 <main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#F6E7B8" stop-opacity=".35"/><stop offset="1" stop-color="#F6E7B8" stop-opacity="0"/></radialGradient></defs></svg>
@@ -319,6 +387,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     <p class="pending">Her message will appear here.</p>
    </article>
   </div>
+  <div class="m-dots mob-only" data-mdots><button type="button" aria-label="Dr. B. Harini" aria-current="true"></button><button type="button" aria-label="Dr. B. Usha Rani" aria-current="false"></button></div>
  </div>
 </section>
 
@@ -411,7 +480,9 @@ function place(el, x, y, z, ry, s = 1, op = 1, blur = 0, extra = ''){
 }
 function drawHalo(h, k){ const c = h.querySelector('[data-draw]'); c.style.strokeDasharray = '1 1'; c.style.strokeDashoffset = (1 - k).toFixed(3); h.querySelector('.g').style.opacity = k; }
 
+const PHONE = matchMedia('(max-width:767px)').matches; // MOB 3 Dec: phone = static scenes, no 3D loop
 function frame3d(now){
+ if (PHONE) return;
  tx += (mx - tx) * .06; ty += (my - ty) * .06;
  const mob = innerWidth < 861;
  if (!introStart) introStart = now;
@@ -649,6 +720,19 @@ function route(){
  R.go(i); setTimeout(R.openPf, reduce ? 0 : 1100);
 }
 addEventListener('hashchange', route); route();
+</script>
+<script>
+/* MOB 3 Dec: phone menu sheet (the burger is phone-only markup) */
+(function(){var b=document.querySelector('.m-burger'),s=document.getElementById('m-sheet');if(!b||!s)return;
+function set(o){s.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu');document.documentElement.style.overflow=o?'hidden':''}
+b.addEventListener('click',function(){set(s.hidden)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!s.hidden){set(false);b.focus()}});
+s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})();
+</script>
+<script>
+/* MOB 3 Dec: founding-members swipe dots (phone only) */
+(function(){var d=document.querySelector('[data-mdots]');if(!d||!matchMedia('(max-width:767px)').matches)return;var w=document.querySelector('.members [data-world]'),b=d.querySelectorAll('button');
+function cur(){var i=w.scrollLeft>w.clientWidth/3?1:0;b.forEach(function(x,k){x.setAttribute('aria-current',k===i)})}
+w.addEventListener('scroll',cur,{passive:true});b.forEach(function(x,k){x.addEventListener('click',function(){w.scrollTo({left:k?w.scrollWidth:0,behavior:'smooth'})})})})();
 </script>
 </body>
 </html>

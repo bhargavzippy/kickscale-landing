@@ -2,7 +2,7 @@
 <html lang="en">
 <head><script>(function(){var ok=false;try{ok=sessionStorage.getItem('prathimaIn')==='1'}catch(e){}if(!ok){try{sessionStorage.setItem('prathimaNext','site/'+(location.pathname.split('/').pop()||'')+location.hash)}catch(e){}location.replace('../../client-login/?ws=prathima');}})();</script><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>Our businesses | Prathima Group</title>
 <meta name="description" content="The Prathima Group library: nine sectors, sixteen businesses. Walk the aisle, take a business down from its shelf and read it.">
@@ -251,6 +251,48 @@ body.facing .secp{transform:none}
 .secp h2{font:400 20px/1.1 var(--serif);margin:0}
 .secp small{display:block;margin-top:2px;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 @media (max-width:760px){.intro h1{font-size:15px}.secp .nm{min-width:0}.secp h2{font-size:17px}}
+/* MOB phone (Picasso spec) 3 Dec 2026: phone only, desktop untouched. Shared header L0/B0. */
+.mob-only{display:none}
+@media (max-width:767px){
+.mob-only{display:revert}
+:root{--hdr:calc(56px + env(safe-area-inset-top,0px))}
+.hdr{height:var(--hdr);padding:env(safe-area-inset-top,0px) 0 0}
+.hdr-in{height:56px;max-width:none;border-radius:0;border:0;border-bottom:1px solid rgba(227,181,60,.22);padding:0 6px 0 16px;background:var(--navy,#14213D);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hdr .brand svg{height:26px}
+.hdr .brand{min-height:44px}
+.hdr .cta{display:none}
+.m-burger{display:grid!important;place-items:center;width:44px;height:44px;border:0;background:none;color:#F6EEDC;cursor:pointer;padding:0}
+.m-burger span{display:block;width:20px;height:1.6px;background:currentColor;border-radius:2px;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.m-sheet{position:fixed;inset:0;z-index:99;display:flex!important;flex-direction:column;padding:calc(var(--hdr) + 24px) 16px calc(24px + env(safe-area-inset-bottom,0px));background:var(--cream,#FAF7F0)}
+.m-sheet[hidden]{display:none!important}
+.m-sheet a{display:flex;align-items:center;min-height:56px;font:500 22px/1.1 var(--serif);color:var(--navy,#14213D);text-decoration:none;border-bottom:1px solid var(--line,#d9cfb8)}
+.m-sheet a[aria-current]{color:var(--gold,#B08A1C)}
+.m-sheet .m-enq{margin-top:auto;justify-content:center;min-height:52px;border:0;border-radius:999px;font:600 16px/1 var(--sans);color:#0B1430;background:linear-gradient(180deg,#E8CC55,#E0C241 55%,#C9A22A)}
+}
+/* MOB phone (Picasso spec) brands B1-B6: title band, thumb-zone sector bar, chip rail, one-time hint, readable book */
+@media (max-width:767px){
+.fog{display:none}
+.intro{left:16px;right:16px;margin:0;width:auto;max-width:none;top:calc(var(--hdr) + 8px);text-align:left;padding:10px 14px;border-radius:16px}
+.intro .eye{font-size:12px;margin:0 0 4px}
+.intro h1{font:400 20px/1.2 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.secp{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:16px;right:16px;margin:0;width:auto;max-width:none;height:56px;box-sizing:border-box;padding:6px;gap:4px;border-radius:16px;
+ background:var(--navy);border-color:rgba(227,181,60,.22);color:#F6EEDC;backdrop-filter:none;-webkit-backdrop-filter:none;transform:translateY(8px)}
+body.facing .secp{transform:none}
+.secp .btn{height:44px;min-width:44px;background:none;border-color:rgba(246,238,220,.28);color:#F6EEDC;backdrop-filter:none}
+.secp .btn.ic{width:44px}
+.secp .nm{flex:1;min-width:0;padding:0 6px;text-align:center}
+.secp h2{font:400 17px/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secp small{font-size:12px;color:#E0C241;letter-spacing:.08em}
+.rail{left:16px;right:16px;transform:none;max-width:none;bottom:calc(80px + env(safe-area-inset-bottom,0px));scroll-snap-type:x mandatory;border-radius:999px;
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.rail button{min-height:40px;font-size:14px;scroll-snap-align:center}
+.walk{bottom:calc(136px + env(safe-area-inset-bottom,0px));font-size:12px;letter-spacing:.1em;animation:m-walk 3.3s forwards}
+@keyframes m-walk{0%,90%{opacity:1}100%{opacity:0;visibility:hidden}}
+.pg p{font-size:16px;line-height:1.5;max-height:none;overflow:visible}
+.pg{overflow-y:auto;overscroll-behavior:contain}
+.pg .acts{display:flex;flex-direction:column;gap:8px}
+.pg .acts .btn{height:48px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -264,8 +306,10 @@ body.facing .secp{transform:none}
    <a href="index.html#enquiry">Contact</a>
   </nav>
   <a class="cta" href="index.html#enquiry">Enquire <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <button class="m-burger mob-only" type="button" aria-label="Menu" aria-expanded="false" aria-controls="m-sheet"><span></span></button>
  </div>
 </header>
+<div class="m-sheet mob-only" id="m-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden><a href="leadership.html">Leadership</a><a href="brands.html" aria-current="page">Sectors</a><a href="index.html#/news">News</a><a href="index.html#enquiry">Contact</a><a class="m-enq" href="index.html#enquiry">Enquire</a></div>
 <div class="k" id="k"><div class="view"><div class="world" id="world"></div></div></div>
 <div class="fog" aria-hidden="true"></div>
 
@@ -503,6 +547,13 @@ function deep(){const h=location.hash.slice(1);if(!h)return;
  const b=B.find(b=>b.id===h);if(b){face(S.find(s=>s.name===b.sector).i);setTimeout(()=>pull(b.id),RM?0:1500)}}
 setTimeout(()=>{if(!location.hash)walkTo(czMax);else deep()},RM?0:250);
 addEventListener('hashchange',deep);
+</script>
+<script>
+/* MOB 3 Dec: phone menu sheet (the burger is phone-only markup) */
+(function(){var b=document.querySelector('.m-burger'),s=document.getElementById('m-sheet');if(!b||!s)return;
+function set(o){s.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu');document.documentElement.style.overflow=o?'hidden':''}
+b.addEventListener('click',function(){set(s.hidden)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!s.hidden){set(false);b.focus()}});
+s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})();
 </script>
 </body>
 </html>
