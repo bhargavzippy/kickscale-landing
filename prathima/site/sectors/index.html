@@ -368,6 +368,39 @@ html.lib .lib-m{display:block;max-width:600px;margin:0 auto;padding-top:var(--hd
 .lib-sh .ac button{border:1.5px solid #14213D;color:#14213D;background:#FAF7F0}
 .lib-sh .ac a:focus-visible,.lib-sh .ac button:focus-visible{outline:3px solid #E0C241;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.sp,.lib-sh,.lib-sc{transition:none!important}.sp.up{transform:none;outline:3px solid #E0C241;outline-offset:2px}.sp:active{transform:none!important}}
+/* /sectors/ closing enquiry (4 Dec 2026, Picasso SECTORS-ENQUIRY-NOTE option a). Desktop: a sheet that slides up over the
+   aisle after the end wall (next scroll), one screen, rail hidden while open. Phone (html.lib): a plain block after the end wall. */
+.se{--se-page:#F4EEE0;--se-card:rgba(250,243,227,.95);--se-line:rgba(176,138,28,.28);--se-ink:#0E1A36;--se-ink2:#22304F;--se-acc:#B08A1C;--se-acct:#7A5A0A;
+ position:fixed;left:0;right:0;bottom:0;top:var(--hdr);z-index:50;overflow-y:auto;box-sizing:border-box;scroll-margin-top:var(--hdr);
+ background:radial-gradient(120% 60% at 50% 0,#FBF6EA 0,var(--se-page) 60%);border-top:1px solid var(--se-line);color:var(--se-ink);
+ padding:clamp(56px,9vh,96px) 40px;display:grid;align-items:center;
+ transform:translateY(100%);visibility:hidden;transition:transform .7s cubic-bezier(.22,1,.36,1),visibility 0s linear .7s}
+.se.on{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.22,1,.36,1),visibility 0s}
+body.enq-in .rail{opacity:0;pointer-events:none;transition:opacity .2s}
+.se-in{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+.se-k{margin:0 0 14px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--se-acct)}
+.se-k::before{content:"";display:block;width:180px;height:2px;margin:0 0 18px;background:linear-gradient(90deg,var(--se-acc),transparent)}
+.se-h{margin:0 0 16px;font:500 clamp(34px,4.2vw,56px)/1.08 var(--serif);letter-spacing:-.02em;color:var(--se-ink)}
+.se-l{margin:0;font:400 18px/1.5 var(--sans);color:var(--se-ink2)}
+.se-card{background:var(--se-card);border:1px solid var(--se-line);border-radius:20px;padding:32px;box-shadow:0 30px 70px -40px rgba(14,26,54,.35)}
+.se .pgc{display:grid;gap:12px;font-family:var(--sans);user-select:text;-webkit-user-select:text}
+.se .pgc *{box-sizing:border-box}
+.se .pgc label{display:grid;gap:5px;font:600 14px/1.3 var(--sans);color:var(--se-ink)}
+.se .pgc input,.se .pgc select,.se .pgc textarea{width:100%;min-height:48px;font:16px/1.3 var(--sans);padding:11px 12px;border:1px solid var(--se-line);border-radius:10px;background:#fff;color:var(--se-ink)}
+.se .pgc textarea{min-height:72px}
+.se .pgc-tel{display:flex;align-items:center;gap:8px}.se .pgc-tel>span{font-weight:500}
+.se .pgc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.se .pgc-note{margin:0;font-size:13px;color:var(--se-ink2)}
+.se .pgc button{justify-self:start;min-height:52px;border:0;border-radius:999px;background:var(--se-acc);color:var(--se-ink);padding:0 28px;font:600 15px/1 var(--sans);cursor:pointer}
+.se .pgc :focus-visible{outline:2px solid var(--se-acc);outline-offset:3px}
+.se .pgc-state{margin:0;font-weight:600;min-height:1.5em}.se .pgc-state[data-state="saved"]{color:#1d6b3a}
+@media (prefers-reduced-motion:reduce){.se,.se.on{transition:none}}
+html.lib .se{position:static;transform:none;visibility:visible;transition:none;overflow:visible;border-top:0;background:var(--se-page);
+ padding:40px 16px calc(72px + env(safe-area-inset-bottom,0px));display:block}
+html.lib .se-in{grid-template-columns:1fr;gap:20px}
+html.lib .se-h{font-size:30px}html.lib .se-l{font-size:16px}
+html.lib .se-card{border-radius:16px;padding:20px;box-shadow:none}
+html.lib .se .pgc button{justify-self:stretch;width:100%}
 </style>
 <title>Our Sectors | Prathima Group companies and brands</title>
 <meta name="description" content="All 16 Prathima Group businesses in nine sectors: healthcare, education, infrastructure, hospitality, industries, technology, aviation, solar, Foundation.">
@@ -413,6 +446,7 @@ html.lib .lib-m{display:block;max-width:600px;margin:0 auto;padding-top:var(--hd
 </div>
 <div class="ui walk" id="walk">Scroll to walk the aisle · click a shelf</div>
 <nav class="ui rail" id="rail" aria-label="Sectors"></nav>
+<section class="se" id="enquire" aria-labelledby="enquire-h"><div class="se-in"><div class="se-copy"><p class="se-k">Enquire</p><h2 class="se-h" id="enquire-h">Not sure which brand you need?</h2><p class="se-l">Tell us what you are looking for. We will pass it to the right team.</p></div><div class="se-card"><form class="pgc"><label>Your name<input required="" autoComplete="name" name="name"/></label><label>Mobile number<span class="pgc-tel"><span aria-hidden="true">+91</span><input required="" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" maxLength="10" title="10 digit mobile number" aria-describedby="pgc-cc" name="mobile"/></span><span id="pgc-cc" class="pgc-sr">Country code +91</span></label><label>Which business is this for?<select name="brand" required=""><option value="Prathima Group" selected="">Not sure, the group office</option><option value="Prathima Hospitals">Prathima Hospitals</option><option value="Prathima Cancer Institute">Prathima Cancer Institute</option><option value="Prathima Institute of Medical Sciences">Prathima Institute of Medical Sciences</option><option value="Prathima Relief Institute of Medical Sciences">Prathima Relief Institute of Medical Sciences</option><option value="Prathima Infrastructure">Prathima Infrastructure</option><option value="TTPL, My Home Sayuk">TTPL, My Home Sayuk</option><option value="Hotel Prathima Regency">Hotel Prathima Regency</option><option value="Prathima Multiplex">Prathima Multiplex</option><option value="Serene Bilvani One">Serene Bilvani One</option><option value="Columbian Senior Assisted Living">Columbian Senior Assisted Living</option><option value="Pristine Estates">Pristine Estates</option><option value="Prathima Industries">Prathima Industries</option><option value="Netxcell Limited">Netxcell Limited</option><option value="Hyderabad Airlines">Hyderabad Airlines</option><option value="Prathima Foundation">Prathima Foundation</option><option value="Prathima Solar">Prathima Solar</option></select></label><label>What do you need?<textarea name="need" required="" rows="2"></textarea></label><p class="pgc-note">We use these details only to answer this enquiry.</p><button type="submit">Send an enquiry</button><p class="pgc-state" role="status" data-state="idle"></p></form></div></div></section>
 
 <div class="ob" id="ob" hidden>
  <div class="scrim" id="scrim"></div>
@@ -675,6 +709,7 @@ function deep(){const h=location.hash.slice(1);if(!h)return;
  const b=B.find(b=>b.id===h);if(b){face(S.find(s=>s.name===b.sector).i);setTimeout(()=>pull(b.id),RM?0:1500)}}
 setTimeout(()=>{if(!location.hash)walkTo(czMax);else deep()},RM?0:250);
 addEventListener('hashchange',deep);
+window.__aisle={atEnd:()=>cur<0&&!reading&&cz<=czMin+1,toEnd:()=>{if(cur>=0)toAisle();walkTo(czMin)}}; /* read by the closing enquiry script */
 } /* end of the desktop 3D aisle (not built when LIB) */
 </script>
 <script>
@@ -684,6 +719,23 @@ function set(o){s.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('ar
 b.addEventListener('click',function(){set(s.hidden)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!s.hidden){set(false);b.focus()}});
 s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})();
 </script>
+<script>/* /sectors/ closing enquiry placement (4 Dec 2026). Phone library: after the end wall. Desktop: one more scroll
+   (or ArrowDown) at the end wall slides the form up; scrolling up at its top, or Escape, puts it back. #enquire opens it. */
+(function(){const se=document.getElementById('enquire');if(!se)return;
+ if(document.documentElement.classList.contains('lib')){const m=document.getElementById('lib');if(m)m.after(se);return}
+ let on=false,lock=0,endAt=0;const body=document.body;
+ const set=v=>{if(on===v)return;on=v;lock=Date.now()+700;se.classList.toggle('on',v);body.classList.toggle('enq-in',v);
+  if(v){se.scrollTop=0;setTimeout(()=>se.querySelector('input,select,textarea')?.focus({preventScroll:true}),matchMedia('(prefers-reduced-motion:reduce)').matches?0:700)}};
+ const A=()=>window.__aisle,atEnd=()=>!!A()&&A().atEnd();
+ addEventListener('wheel',e=>{const d=e.deltaY;if(on)e.stopPropagation();if(Date.now()<lock)return;
+  if(on){if(d<-20&&se.scrollTop<=0)set(false);return}
+  if(atEnd()){if(!endAt)endAt=Date.now();else if(d>20&&Date.now()-endAt>500)set(true)}else endAt=0},{passive:true,capture:true});
+ for(const t of ['pointerdown','pointermove'])addEventListener(t,e=>{if(on)e.stopPropagation()},true);
+ addEventListener('keydown',e=>{if(on&&e.key!=='Escape'){e.stopPropagation();return}if(on&&e.key==='Escape'){e.stopImmediatePropagation();set(false)}else if(!on&&e.key==='ArrowDown'&&atEnd()){set(true)}},true);
+ const deep=()=>{if(location.hash==='#enquire'){A()&&A().toEnd();set(true)}};
+ addEventListener('hashchange',deep);setTimeout(deep,300);
+})();</script>
+<script src="/prathima/site/sectors-enquiry.js?v=202612040614" defer></script>
 <noscript><section style="max-width:760px;margin:0 auto;padding:40px 22px;font-family:'Libre Franklin',sans-serif;color:#14213D"><h2>Our businesses</h2><ul><li><a href="/prathima/site/hospitals/">Prathima Hospitals</a> (Healthcare). Hospitals at Kachiguda and KPHB in Hyderabad, and at Karimnagar, with more than 21 specialities under one name.</li><li><a href="/prathima/site/cancer-institute/">Prathima Cancer Institute</a> (Healthcare). Cancer care in Warangal, from screening to surgery, with an oncologist and emergency care available day and night.</li><li><a href="/prathima/site/pims/">Prathima Institute of Medical Sciences</a> (Education). A medical college at Nagunur, Karimnagar, training doctors since 2001 and caring for people from nine surrounding districts.</li><li><a href="/prathima/site/relief/">Prathima Relief Institute of Medical Sciences</a> (Education). A medical college and hospital in Hanamkonda, Warangal, where medical excellence meets compassionate care.</li><li><a href="/prathima/site/infra/">Prathima Infrastructure</a> (Infrastructure). An infrastructure company in Hyderabad that builds irrigation projects, water supply, tunnels and railway works.</li><li><a href="/prathima/site/ttpl/">TTPL, My Home Sayuk</a> (Infrastructure). Homes at Tellapur, in west Hyderabad. Call us to know more or to plan a site visit.</li><li><a href="/prathima/site/regency/">Hotel Prathima Regency</a> (Hospitality). A hotel in Karimnagar with 48 rooms, restaurants and bars, and four banquet halls for 50 to 2,000 guests.</li><li><a href="/prathima/site/multiplex/">Prathima Multiplex</a> (Hospitality). Two screens in Karimnagar, each with 312 push-back seats and Dolby Atmos sound.</li><li><a href="/prathima/site/serene/">Serene Bilvani One</a> (Hospitality). Boutique senior living: 2 and 3 BHK residences with nursing, physiotherapy and help close at hand.</li><li><a href="/prathima/site/columbian/">Columbian Senior Assisted Living</a> (Hospitality). An assisted living home for seniors who need some help with daily life.</li><li><a href="/prathima/site/pristine/">Pristine Estates</a> (Hospitality). The estates business of Prathima Group. Ask us what is available.</li><li><a href="/prathima/site/industries/">Prathima Industries</a> (Industries). Makers of LPG cylinders, MS irrigation pipes and construction materials in Telangana, since 1997.</li><li><a href="/prathima/site/netxcell/">Netxcell Limited</a> (Technology). A telecom software company in Hyderabad. We build carrier grade software for operators and system integrators.</li><li><a href="/prathima/site/airlines/">Hyderabad Airlines</a> (Aviation). Helicopter charters from Hyderabad, across South India and the rest of the country, on the schedule you choose.</li><li><a href="/prathima/site/foundation/">Prathima Foundation</a> (Foundation). Health camps, free ambulances, free heart surgeries and help for schools, in the villages and towns of Telangana.</li><li><a href="/prathima/site/solar/">Prathima Solar</a> (Solar). The solar energy business of Prathima Group. Ask us about your project.</li></ul></section></noscript>
 </body>
 </html>

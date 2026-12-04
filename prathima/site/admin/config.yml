@@ -5815,8 +5815,59 @@ collections:
                         hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
                         widget: "string"
           - name: "businesses"
-            label: "Office note (hidden)"
-            widget: "hidden"
+            label: "Our Sectors page: closing enquiry words"
+            widget: "object"
+            collapsed: true
+            fields:
+              - name: "kind"
+                label: "Office note (hidden)"
+                widget: "hidden"
+              - name: "id"
+                label: "Office note (hidden)"
+                widget: "hidden"
+              - name: "hero"
+                label: "Office note (hidden)"
+                widget: "hidden"
+              - name: "sections"
+                label: "Office note (hidden)"
+                widget: "hidden"
+              - name: "closing"
+                label: "Closing part"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - name: "heading"
+                    label: "Heading"
+                    required: false
+                    hint: "The big line of this part. Keep it under about 10 words."
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    required: false
+                    hint: "A few plain sentences. No dashes, no emoji."
+                    widget: "string"
+                  - name: "button"
+                    label: "Closing part"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - name: "label"
+                        label: "Button or field name"
+                        required: false
+                        hint: "The words people see. Two to four words."
+                        widget: "string"
+                      - name: "action"
+                        label: "What the button does"
+                        required: false
+                        hint: "Pick one: link (opens a page), call (rings the phone), enquiry (opens the form)."
+                        widget: "select"
+                        options:
+                          - "link"
+                      - name: "href"
+                        label: "Link goes to"
+                        required: false
+                        hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
+                        widget: "string"
           - name: "foundation-csr"
             label: "Foundation and CSR"
             widget: "object"
