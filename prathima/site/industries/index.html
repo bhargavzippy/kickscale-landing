@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){var ok=false;try{ok=sessionStorage.getItem('prathimaIn')==='1'}catch(e){}if(!ok){try{sessionStorage.setItem('prathimaNext','site/'+location.pathname.slice(15)+location.hash)}catch(e){}location.replace('/client-login/?ws=prathima');}})();</script><script>(function(){var m=/^#\/([^/?#]*)\/?([^?#]*)/.exec(location.hash);if(!m)return;var id=m[1],a=m[2],O={"healthcare":"Healthcare","education":"Education","infrastructure":"Infrastructure","technology":"Technology","hospitality":"Hospitality","living":"Hospitality","aviation":"Aviation"};
+if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='sectors'}location.replace("/prathima/site/"+(id?id+'/':'')+(a?'#'+a:''))})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/prathima/site/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/prathima/site/img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/prathima/site/img/brand/apple-touch-icon-180.png">
+<link rel="preload" href="/prathima/site/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/prathima/site/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* round 13 (Picasso M): theme by the visitor's IST clock, set before first paint. DAY 06:00-17:59, NIGHT 18:00-05:59.
+   ?theme=day|night wins. Re-checked every 5 min; a change crossfades (View Transition) and fires window 'pgtheme'. */
+(function(){var d=document.documentElement,q=(location.search.match(/[?&]theme=(day|night)/)||[])[1];
+function ist(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;
+p.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}
+function pick(){var m=ist();return{theme:q||(m>=360&&m<1080?'day':'night'),minutes:m,forced:!!q}}
+function apply(s,fade){var old=d.dataset.theme;window.__pgTheme=s;if(old===s.theme){dispatchEvent(new CustomEvent('pgtheme',{detail:s}));return}
+var set=function(){d.dataset.theme=s.theme};
+if(fade&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(set);else set();
+dispatchEvent(new CustomEvent('pgtheme',{detail:s}))}
+apply(pick(),false);setInterval(function(){apply(pick(),true)},300000)})();
+</script>
+<style>
+@font-face{font-family:"Newsreader";src:url(/prathima/site/fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+html,body,#root{margin:0;background:#060B1A}
+html[data-theme=day],html[data-theme=day] body,html[data-theme=day] #root{background:#F4EEE0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.9s}
+body{font-family:"Libre Franklin",system-ui,sans-serif}
+/* Locked fonts on the Overstory home without editing its file */
+#root .ovs-root{--ovs-sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ovs-serif:"Newsreader",Georgia,serif}
+</style>
+<title>Prathima Industries | Prathima Group, Telangana</title>
+<meta name="description" content="Prathima Industries, the manufacturing business of Prathima Group in Telangana. Send a supply or trade enquiry and the team will call you back.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prathima Group">
+<meta property="og:title" content="Prathima Industries | Prathima Group, Telangana">
+<meta property="og:description" content="Prathima Industries, the manufacturing business of Prathima Group in Telangana. Send a supply or trade enquiry and the team will call you back.">
+<meta property="og:image" content="/prathima/site/img/share/group-building-group-1280-1200x630.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prathima Group office building with the Prathima sign, behind palm trees">
+<meta name="twitter:card" content="summary_large_image">
+<script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Corporation","name":"Prathima Industries","parentOrganization":{"@id":"/prathima/site/#org","name":"Prathima Group"}},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
+</head>
+<body>
+<div id="root"><style>
+.pgs-kit{padding-top:64px}
+.pgs-kit .pk-sec{scroll-margin-top:72px}
+.pgs-head{position:fixed;inset:0 0 auto 0;z-index:60;height:64px;display:flex;align-items:center;gap:16px;padding:0 22px;background:var(--pg-head-bg,rgba(250,247,240,.86));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 10%,transparent);color:var(--pg-head-ink,#14213D);font-family:"Libre Franklin",system-ui,sans-serif;box-sizing:border-box}
+.pgs-head a{color:inherit}
+.pgs-logo{display:flex;align-items:center;text-decoration:none;min-width:0}
+.pgs-logo img{height:40px;width:auto;display:block}
+.pgs-word{font:600 19px/1 Newsreader,Georgia,serif;letter-spacing:-.01em}
+.pgs-nav{margin-left:auto;display:flex;gap:4px;order:2}
+.pgs-cta{order:3;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--pg-head-ink,#14213D);color:var(--pg-page,#FAF7F0)!important;font-size:14.5px;font-weight:550;text-decoration:none;white-space:nowrap;transition:box-shadow .3s}
+.pgs-cta:hover{box-shadow:0 12px 30px -12px color-mix(in srgb,var(--pg-head-ink,#14213D) 70%,transparent)}
+.pgs-menu{order:4}
+.pgs-nav a,.pgs-back{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.pgs-nav a[aria-current]{color:var(--pg-accent-text,#B08A1C)}
+.pgs-back{margin-left:auto;border:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 20%,transparent)}
+.pgs-menu{display:none;margin-left:auto;border:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 20%,transparent);background:transparent;color:inherit;border-radius:999px;padding:10px 16px;font:600 15px/1 "Libre Franklin",sans-serif;cursor:pointer}
+.pgs-enq{max-width:640px;margin:0 auto;padding:48px 22px 110px;scroll-margin-top:72px;color:#14213D;font-family:"Libre Franklin",system-ui,sans-serif;box-sizing:border-box}
+.pgs-enq h2{font:500 32px/1.1 Newsreader,Georgia,serif;margin:0 0 14px}
+.pgc{display:grid;gap:10px;max-width:520px;font-family:"Libre Franklin",system-ui,sans-serif}
+.pgc *{box-sizing:border-box}
+.pgc label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.pgc input,.pgc select,.pgc textarea{width:100%;font:16px/1.3 "Libre Franklin",sans-serif;padding:10px 12px;border:1px solid rgba(20,33,61,.25);border-radius:10px;background:#fff;color:#14213D}
+.pgc-tel{display:flex;align-items:center;gap:8px}
+.pgc-tel>span{font-weight:500}
+.pgc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pgc-note{margin:0;font-size:13px;opacity:.75}
+.pgc button{justify-self:start;border:0;border-radius:999px;background:#14213D;color:#FAF7F0;padding:13px 22px;font:600 15px/1 "Libre Franklin",sans-serif;cursor:pointer}
+.pgc-state{margin:0;font-weight:600;min-height:1.5em}
+.pgc-state[data-state="saved"]{color:#1d6b3a}
+.pgc-state[data-state="failed"]{color:#a1261b}
+@media (max-width:860px){
+  .pgs-menu{display:block;margin-left:0}
+  .pgs-cta{margin-left:auto;height:40px;padding:0 16px}
+  .pgs-nav{display:none;position:fixed;top:64px;left:0;right:0;flex-direction:column;padding:10px 14px 18px;background:var(--pg-page,#FAF7F0);border-bottom:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 10%,transparent)}
+  .pgs-nav[data-open="true"]{display:flex}
+  .pgs-nav a{font-size:17px;padding:12px}
+  .pgs-head{padding:0 14px}
+  .pgs-back{font-size:14px;padding:9px 12px}
+  .pgs-logo img{max-width:52vw;object-fit:contain;object-position:left}
+}
+</style><div class="pgs-kit"><header class="pgs-head"><span class="pgs-logo"><span class="pgs-word">Prathima Industries</span></span><a class="pgs-back" href="/prathima/site/">Prathima Group</a></header><div class="pk" style="--bg:#ECEFF3;--ink:#141B24;--acc:#2F5D8A;--soft:#FFFFFF;--night:#141B24;--nink:#ECEFF3" data-brand="industries"><style>
+/* ONE scale for the whole site (round 5). Every page, the home sections and the Overstory hero read these.
+   Display sizes are capped (they stop growing near 1440), so 1920 and 2560 look like 1440 with more air. */
+:root{--fs-xs:13px;--fs-sm:14px;--fs-body:clamp(15px,calc(12.5px + .55vw),17px);--fs-lead:clamp(16px,calc(13px + .35vw),18px);
+ --fs-h3:clamp(18px,calc(14px + .55vw),22px);--fs-h2:clamp(28px,calc(18px + 1.6vw),40px);--fs-h1:clamp(34px,calc(20px + 2.3vw),54px);
+ --fs-num:clamp(34px,calc(20px + 1.8vw),46px);--fs-quote:clamp(22px,calc(14px + 1.3vw),32px);
+ --sp-sec:clamp(64px,calc(30px + 5vw),112px);--sp-head:clamp(28px,3vw,44px);--wrap:1200px;--gut:clamp(20px,4vw,40px);--card-max:380px}
+@font-face{font-family:"Newsreader";src:url(/prathima/site/fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+/* round 9 (Picasso G): shared glass tokens. Light frosted glass, the hero header's family. Webby's enquiry form reads these. */
+:root{--pg-glass-bg:rgba(250,247,240,.74);--pg-glass-bg-2:rgba(251,246,234,.96);--pg-glass-line:rgba(255,255,255,.55);--pg-glass-hl:rgba(255,255,255,.75);
+ --pg-glass-shadow:0 30px 80px -30px rgba(8,14,32,.5);--pg-glass-blur:18px;
+ --pg-glass-navy:rgba(16,26,50,.62);--pg-glass-navy-2:rgba(255,255,255,.07);--pg-glass-navy-line:rgba(255,255,255,.14);
+ /* round 11 (Picasso J): the night world carried down the page. Deep and lighter navy glass, cream type, rich gold, logo teal. */
+ --pg-night-0:#060B1A;--pg-night-1:rgba(9,16,36,.9);--pg-night-2:rgba(18,30,62,.84);--pg-night-3:rgba(30,44,86,.72);
+ --pg-night-line:rgba(224,194,65,.22);--pg-night-hl:rgba(255,240,200,.16);--pg-cream:#F6EEDC;--pg-cream-2:#E4DAC4;
+ --pg-gold:#E0C241;--pg-gold-deep:#B08A1C;--pg-teal:#72C4CF;--pg-indigo:#393185;
+ --pg-night-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 12px 30px -12px rgba(0,0,0,.5);
+ /* speech bubble (B, Webby's presenter reads these): ivory bubble, navy ink, gold hairline, tail toward the speaker */
+ --pg-bubble-bg:#FBF6EA;--pg-bubble-ink:#0E1A36;--pg-bubble-ink-2:#3A4562;--pg-bubble-line:1px solid #B08A1C;
+ --pg-bubble-radius:22px;--pg-bubble-pad:clamp(14px,1.6vw,22px) clamp(16px,2vw,26px);--pg-bubble-max:min(440px,82vw);
+ --pg-bubble-font:400 clamp(16px,calc(12px + .6vw),20px)/1.45 "Newsreader",Georgia,serif;
+ --pg-bubble-name:600 11.5px/1 "Libre Franklin",system-ui,sans-serif;--pg-bubble-name-ink:#7A5A0A;
+ --pg-bubble-shadow:0 24px 50px -18px rgba(0,0,0,.6),0 0 0 6px rgba(224,194,65,.08);
+ --pg-bubble-tail:16px;--pg-bubble-ease:cubic-bezier(.22,1,.36,1);--pg-bubble-in:.35s}
+/* round 13 (Picasso M): SHARED SEMANTIC TOKENS. The whole site reads ONLY these. index.html sets <html data-theme> before first paint
+   by the IST clock (day 06:00 to 17:59). Night = the round 11/12 values, unchanged. Day = ivory and cream glass, navy ink, rich gold. */
+:root,:root[data-theme="night"]{color-scheme:dark;
+ --pg-page:#060B1A;--pg-surface:rgba(9,16,36,.9);--pg-surface-2:rgba(18,30,62,.84);--pg-surface-3:rgba(30,44,86,.72);
+ --pg-surface-line:rgba(224,194,65,.22);--pg-surface-hl:rgba(255,240,200,.16);
+ --pg-surface-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 12px 30px -12px rgba(0,0,0,.5);--pg-blur:18px;
+ --pg-ink:#F6EEDC;--pg-ink-2:#E4DAC4;--pg-ink-3:rgba(246,238,220,.74);
+ --pg-accent:#E0C241;--pg-accent-text:#E0C241;--pg-accent-ink:#0E1A36;--pg-accent-2:#72C4CF;--pg-accent-2-text:#72C4CF;
+ --pg-link:#E0C241;--pg-focus:#E0C241;--pg-glow:rgba(224,194,65,.18);
+ --pg-backdrop-img:url(/prathima/site/img/city-vector/city-blur-128.webp);--pg-backdrop-veil:rgba(6,11,26,.55);
+ --pg-head-bg:rgba(9,16,36,.78);--pg-head-ink:#F6EEDC;--pg-chip-bg:#FBF6EA;
+ --pg-glow-2:rgba(57,49,133,.45);--pg-field:#fff;--pg-danger:#a1261b;--pg-road:#2C3D6E;--pg-bot-bg:#14213D;--pg-bot-ink:#FBF6EA;--pg-ink-muted:rgba(246,238,220,.62);--pg-enq-head:#FFFFFF}
+:root[data-theme="day"]{color-scheme:light;
+ --pg-page:#F4EEE0;--pg-surface:rgba(255,252,245,.84);--pg-surface-2:rgba(250,243,227,.95);--pg-surface-3:rgba(255,255,255,.7);
+ --pg-surface-line:rgba(138,106,18,.32);--pg-surface-hl:rgba(255,255,255,.95);
+ --pg-surface-shadow:0 40px 90px -32px rgba(14,26,54,.42),0 14px 32px -14px rgba(14,26,54,.26);--pg-blur:18px;
+ --pg-ink:#0E1A36;--pg-ink-2:#22304F;--pg-ink-3:#46506B;
+ --pg-accent:#B08A1C;--pg-accent-text:#7A5A0A;--pg-accent-ink:#0E1A36;--pg-accent-2:#2C8C99;--pg-accent-2-text:#1B6873;
+ --pg-link:#7A5A0A;--pg-focus:#0E1A36;--pg-glow:rgba(176,138,28,.16);
+ --pg-backdrop-img:url(/prathima/site/img/city-vector/city-day-blur-128.webp);--pg-backdrop-veil:rgba(244,238,224,.5);
+ --pg-head-bg:rgba(255,252,245,.82);--pg-head-ink:#0E1A36;--pg-chip-bg:#FFFFFF;
+ --pg-glow-2:rgba(44,140,153,.08);--pg-field:#fff;--pg-danger:#a1261b;--pg-road:#2C3D6E;--pg-bot-bg:#0E1A36;--pg-bot-ink:#FBF6EA;--pg-ink-muted:#46506B;--pg-enq-head:#0E1A36;
+ --pg-glass-bg:rgba(255,252,245,.86);--pg-glass-bg-2:rgba(255,253,248,.97);--pg-glass-line:rgba(138,106,18,.28);
+ --pg-glass-shadow:0 30px 80px -30px rgba(14,26,54,.38);
+ --pg-glass-navy:rgba(255,252,245,.8);--pg-glass-navy-2:rgba(14,26,54,.05);--pg-glass-navy-line:rgba(14,26,54,.14);
+ --pg-bubble-shadow:0 24px 50px -18px rgba(14,26,54,.38),0 0 0 6px rgba(176,138,28,.1)}
+html{background:var(--pg-page)}
+.pk{--serif:"Newsreader",Georgia,serif;--sans:"Libre Franklin",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--r:28px;
+ --line:color-mix(in oklab,var(--ink) 14%,transparent);--mute:color-mix(in oklab,var(--ink) 74%,var(--bg));
+ background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.62 var(--sans);overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
+.pk *,.pk *::before,.pk *::after{box-sizing:border-box}
+/* site header (site/views.tsx) lines up with the content column on wide screens */
+header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
+.pk img{display:block;max-width:100%}
+:where(.pk) a{color:inherit}
+.pk :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.pk-wrap{width:100%;max-width:calc(var(--wrap) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
+.pk-sec{padding:var(--sp-sec) 0;position:relative}
+.pk-h1,.pk-h2,.pk-h3{font-family:var(--serif);font-weight:500;letter-spacing:-.018em;margin:0;text-wrap:balance}
+.pk-h1{font-size:var(--fs-h1);line-height:1.05}
+.pk-h2{font-size:var(--fs-h2);line-height:1.1}
+.pk-h3{font-size:var(--fs-h3);line-height:1.22}
+.pk-h1 em,.pk-h2 em{font-style:italic;color:var(--acc)}
+.pk-eye{display:inline-flex;align-items:center;gap:12px;font:600 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 22px}
+.pk-eye::before{content:"";width:28px;height:1px;background:var(--acc)}
+.pk-lead{font-size:var(--fs-lead);line-height:1.55;color:var(--mute);max-width:36em;margin:22px 0 0}
+.pk-p{color:var(--mute);margin:0 0 1em;max-width:40em}
+.pk-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:var(--sp-head)}
+.pk-head .pk-p{margin:0}
+
+/* glass */
+.pk-glass{background:color-mix(in oklab,var(--soft) 52%,transparent);border:1px solid color-mix(in oklab,var(--soft) 60%,color-mix(in oklab,var(--ink) 10%,transparent));
+ -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+ box-shadow:inset 0 1px 0 color-mix(in oklab,#fff 45%,transparent),0 24px 60px -30px color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* buttons: 48px tall, ink fill, never accent-only for small white text */
+.pk-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.pk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;
+ background:var(--ink);color:var(--bg);border:1px solid var(--ink);transition:transform .35s var(--ease),box-shadow .35s var(--ease);touch-action:manipulation;cursor:pointer}
+.pk-btn:hover{box-shadow:0 0 0 4px color-mix(in oklab,var(--acc) 30%,transparent),0 14px 30px -14px var(--acc);transform:translateY(-2px)}
+.pk-btn:active{transform:scale(.97)}
+.pk-btn.pk-ghost{background:color-mix(in oklab,var(--soft) 40%,transparent);color:var(--ink);border-color:var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pk-btn .pk-arr{transition:transform .35s var(--ease)}
+.pk-btn:hover .pk-arr{transform:translateX(4px)}
+
+/* ambient aura: pre-blurred gradients, transform-only drift, cheap on phones */
+.pk-aura{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
+.pk-aura i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--acc) 26%,transparent),transparent);animation:pk-drift 22s ease-in-out infinite alternate}
+.pk-aura i:nth-child(1){top:-20%;right:-18%}
+.pk-aura i:nth-child(2){top:30%;left:-30%;width:48vmax;height:48vmax;animation-duration:28s;animation-direction:alternate-reverse;opacity:.7}
+@keyframes pk-drift{to{transform:translate3d(-8%,10%,0) scale(1.12)}}
+
+/* hero */
+.pk-hero{padding:clamp(112px,13vw,150px) 0 clamp(56px,7vw,96px);position:relative;isolation:isolate}
+.pk-hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative;z-index:1}
+.pk-hero .pk-logo{display:flex;width:fit-content;margin-bottom:30px}
+.pk-media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--night);box-shadow:0 40px 90px -50px color-mix(in oklab,var(--ink) 70%,transparent)}
+.pk-media>img,.pk-media>.pk-py>img{width:100%;height:100%;object-fit:cover}
+.pk-py{position:absolute;inset:-9% 0;will-change:transform}
+.pk-py>img,.pk-py>.pk-graphic{width:100%;height:100%;object-fit:cover}
+.pk-float{position:absolute;left:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);right:auto;max-width:min(320px,80%);padding:18px 20px;border-radius:20px;z-index:2;color:var(--ink)}
+.pk-float b{display:block;font:500 clamp(24px,2vw,30px)/1 var(--serif);color:var(--ink)}
+.pk-float span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+
+/* logo chip and wordmark */
+.pk-logo{display:inline-flex;align-items:center;padding:10px 18px;border-radius:16px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35);color:#14213D}
+.pk-logo img{height:44px;width:auto;max-width:220px;object-fit:contain}
+.pk-logo img.pk-logo-sq{height:76px}
+@media (max-width:760px){.pk-logo img.pk-logo-sq{height:60px}}
+.pk-wm{display:inline-flex;flex-direction:column;line-height:1;font-family:var(--serif)}
+.pk-wm-a{font:600 11px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.72;margin-bottom:5px}
+.pk-wm-b{font-size:28px;font-weight:500;letter-spacing:-.01em;border-bottom:2px solid var(--acc);padding-bottom:3px}
+
+/* graphic composition */
+.pk-graphic{position:relative;width:100%;height:100%;min-height:100%;overflow:hidden;background:var(--night)}
+.pk-graphic svg{position:absolute;inset:0;width:100%;height:100%}
+.pk-graphic path,.pk-graphic circle{fill:none;stroke:color-mix(in oklab,var(--nink) 34%,transparent);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.pk-g-rings circle{stroke:color-mix(in oklab,var(--nink) 12%,transparent)}
+.pk-graphic .pk-g-flow{stroke:var(--acc);stroke-width:2.6;stroke-dasharray:14 10;animation:pk-flow 6s linear infinite;filter:drop-shadow(0 0 6px var(--acc))}
+.pk-graphic .pk-g-dash{stroke-dasharray:3 9}
+.pk-graphic .pk-g-solid{fill:color-mix(in oklab,var(--acc) 70%,var(--nink));stroke:none}
+.pk-graphic .pk-g-soft{fill:color-mix(in oklab,var(--acc) 40%,transparent)}
+.pk-graphic .pk-g-thick{stroke-width:7;stroke-linecap:round;stroke:color-mix(in oklab,var(--nink) 26%,transparent)}
+.pk-g-motif{transform-origin:300px 300px;animation:pk-sway 16s ease-in-out infinite alternate}
+.pk-g-mono{font:500 220px/1 var(--serif);fill:color-mix(in oklab,var(--nink) 10%,transparent);letter-spacing:-.04em}
+.pk-g-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,color-mix(in oklab,#fff 16%,transparent) 50%,transparent 65%);transform:translateX(-100%);animation:pk-sheen 7s var(--ease) 1.2s infinite}
+@keyframes pk-flow{to{stroke-dashoffset:-240}}
+@keyframes pk-sway{to{transform:rotate(4deg) scale(1.05)}}
+@keyframes pk-sheen{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+
+/* about */
+.pk-about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:start}
+.pk-state{font:400 clamp(20px,calc(14px + 1vw),28px)/1.3 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:pretty}
+.pk-about .pk-media{aspect-ratio:4/3;margin-top:34px}
+@media (min-width:761px){.pk-hero .pk-media{aspect-ratio:auto;height:min(70svh,580px)}}
+
+/* services */
+.pk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;position:relative;z-index:1}
+.pk-card{border-radius:22px;padding:30px 28px 32px;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .5s}
+.pk-card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--acc) 30%,transparent),transparent);opacity:0;transition:opacity .6s}
+.pk-card.in::after{opacity:.35}
+.pk-num{font:500 15px/1 var(--serif);color:var(--acc);letter-spacing:.04em;display:block;margin-bottom:28px}
+.pk-card .pk-h3{margin-bottom:12px}
+.pk-card p{margin:0;color:var(--mute);font-size:var(--fs-body)}
+@media (hover:hover){.pk-card:hover{transform:translateY(-6px);border-color:color-mix(in oklab,var(--acc) 50%,transparent)}}
+
+/* highlights: night band */
+.pk-night{background:var(--night);color:var(--nink);--ink:var(--nink);--mute:color-mix(in oklab,var(--nink) 74%,var(--night));--line:color-mix(in oklab,var(--nink) 16%,transparent);overflow:hidden;isolation:isolate}
+.pk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);position:relative;z-index:1}
+.pk-stat{padding:34px 26px 10px 0;border-right:1px solid var(--line);margin-right:26px}
+.pk-stat:last-child{border-right:0}
+.pk-stat b{display:block;font:500 var(--fs-num)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pk-stat span{display:block;margin-top:14px;color:var(--mute);font-size:15px}
+
+/* places */
+.pk-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.pk-place{border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.pk-place .pk-media{aspect-ratio:4/3;border-radius:0;box-shadow:none}
+.pk-place-b{padding:24px 26px 28px}
+.pk-place-b p{margin:10px 0 0;color:var(--mute);font-size:16px}
+
+/* gallery: bento on desktop, 2 columns on phones */
+.pk-gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:14px}
+.pk-gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative;grid-column:span 4;grid-row:span 2;background:var(--night)}
+.pk-gal figure:nth-child(1){grid-column:span 7;grid-row:span 3}
+.pk-gal figure:nth-child(2){grid-column:span 5;grid-row:span 3}
+.pk-gal figure:nth-child(6),.pk-gal figure:nth-child(7){grid-column:span 6}
+.pk-gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+@media (hover:hover){.pk-gal figure:hover img{transform:scale(1.05)}}
+
+/* visit */
+.pk-visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.pk-lines{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.pk-visit1{display:block}
+.pk-visit1 .pk-panel{margin-top:clamp(28px,4vw,48px)}
+.pk-visit1 .pk-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:32px;border-top:0}
+.pk-visit1 .pk-lines li{border-top:1px solid var(--line)}
+.pk-lines li{padding:16px 0;border-bottom:1px solid var(--line);font-size:var(--fs-body)}
+.pk-panel{border-radius:26px;padding:clamp(26px,3vw,38px)}
+.pk-panel .pk-acts{margin-top:22px}
+.pk-panel small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.pk-tel{font:500 clamp(24px,2vw,32px)/1.05 var(--serif);text-decoration:none;display:inline-block;margin-top:8px}
+
+/* closing call */
+.pk-cta{border-radius:clamp(24px,3vw,40px);background:var(--night);color:var(--nink);--ink:var(--nink);--mute:color-mix(in oklab,var(--nink) 76%,var(--night));--line:color-mix(in oklab,var(--nink) 18%,transparent);
+ padding:clamp(44px,7vw,96px) clamp(24px,6vw,88px);position:relative;overflow:hidden;isolation:isolate;text-align:left}
+.pk-cta .pk-btn{background:var(--nink);color:var(--night);border-color:var(--nink)}
+.pk-cta .pk-btn.pk-ghost{background:transparent;color:var(--nink);border-color:var(--line)}
+.pk-back{display:inline-block;margin-top:26px;font-size:15px;color:var(--mute)}
+
+/* group page items */
+.pk-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.pk-item{border-radius:22px;padding:26px 26px 28px;text-decoration:none;display:block;transition:transform .5s var(--ease)}
+.pk-item .pk-meta{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:22px}
+.pk-item .pk-h3.pk-year{color:var(--acc);font-size:clamp(24px,2vw,30px)}
+.pk-item p{margin:10px 0 0;color:var(--mute);font-size:16px}
+.pk-item .pk-go{display:inline-block;margin-top:18px;font-weight:600;font-size:15px}
+@media (hover:hover){a.pk-item:hover{transform:translateY(-5px)}}
+.pk-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:start}
+.pk-quote{font:italic 400 var(--fs-quote)/1.2 var(--serif);margin:0;letter-spacing:-.01em}
+.pk-quote::before{content:"";display:block;width:56px;height:2px;background:var(--acc);margin-bottom:26px}
+
+/* enquiry form inside a kit page (Webby's ContactForm, .pgc) */
+.pk-form{scroll-margin-top:84px}
+.pk-form .pk-h3{margin-bottom:18px}
+.pk-form .pgc{max-width:none;gap:12px}
+.pk-form .pgc label{color:var(--ink)}
+.pk-form .pgc input,.pk-form .pgc select,.pk-form .pgc textarea{background:color-mix(in oklab,var(--soft) 85%,transparent);color:var(--ink);border-color:var(--line);min-height:46px}
+.pk-form .pgc button{background:var(--ink);color:var(--bg);min-height:48px;padding:0 26px}
+.pk-form .pgc-note{color:var(--mute);opacity:1}
+.pk-lines small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
+.pk-tel-s{font-size:clamp(18px,1.6vw,24px);overflow-wrap:anywhere}
+.pk-place-n{padding:24px 26px 0;margin-bottom:0}
+.pk-stat b.pk-stat-w{font-size:clamp(24px,2vw,32px);overflow-wrap:normal;word-break:normal}
+.pk-visit .pk-lines li:first-child{border-top:0}
+/* balanced grids: --sp is set per card from the count, so no card sits alone on a row */
+.pk-bal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.pk-bal>*{grid-column:span var(--sp,4)}
+@media (max-width:1100px){.pk-bal>*{grid-column:span 6}.pk-bal>*:last-child:nth-child(odd){grid-column:span 12}}
+@media (max-width:760px){.pk-bal>*,.pk-bal>*:last-child:nth-child(odd){grid-column:span 12}}
+
+/* reveal: hidden only when JS has run and motion is allowed */
+.pk-js:not(.pk-still) [data-rv]{transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path 1.1s var(--ease)}
+.pk-js:not(.pk-still) [data-rv]:not(.in){opacity:0;transform:translate3d(0,32px,0)}
+.pk-js:not(.pk-still) [data-rv="clip"]:not(.in){opacity:1;transform:none;clip-path:inset(14% 10% 14% 10% round 28px)}
+.pk-js:not(.pk-still) [data-rv="clip"].in{clip-path:inset(0 0 0 0 round 0)}
+.pk-js:not(.pk-still) [data-rv].in{transition-delay:calc(var(--d,0) * 90ms)}
+.pk-js:not(.pk-still) .pk-hl>span{display:block;overflow:hidden;padding-bottom:.08em}
+.pk-js:not(.pk-still) .pk-hl>span>span{display:block;transition:transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 110ms + 120ms)}
+.pk-js:not(.pk-still):not(.pk-ready) .pk-hl>span>span{transform:translate3d(0,105%,0)}
+.pk-js:not(.pk-still) .pk-hero .pk-media{transition:clip-path 1.4s var(--ease) .2s,transform 1.6s var(--ease) .2s}
+.pk-js:not(.pk-still):not(.pk-ready) .pk-hero .pk-media{clip-path:inset(10% 8% 10% 8% round 28px);transform:scale(.96)}
+.pk-js:not(.pk-still) .pk-hero .pk-float{transition:opacity .9s var(--ease) 1s,transform .9s var(--ease) 1s}
+.pk-js:not(.pk-still):not(.pk-ready) .pk-hero .pk-float{opacity:0;transform:translate3d(0,18px,0)}
+
+/* phones: same language, tighter */
+@media (max-width:760px){
+ .pk-hero{padding-top:108px}
+ .pk-hero-g,.pk-about,.pk-visit,.pk-head,.pk-split{grid-template-columns:1fr}
+ .pk-head{gap:14px}
+ .pk-media{aspect-ratio:4/3.4}
+ .pk-hero .pk-logo{margin-bottom:22px}
+ .pk-logo img{height:34px;max-width:180px}
+ .pk-acts .pk-btn{flex:1 1 auto}
+ .pk-stats{grid-template-columns:1fr 1fr}
+ .pk-stat{margin-right:0;padding:24px 14px 8px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .pk-stat:nth-child(odd){padding-right:14px;border-right:1px solid var(--line);margin-right:0}
+ .pk-stat:nth-child(even){padding-left:16px}
+ .pk-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}
+ .pk-gal figure,.pk-gal figure:nth-child(n){grid-column:span 1;grid-row:span 1}
+ .pk-gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+ .pk-gal figure:nth-child(n+6){display:none}
+ .pk-aura i{width:90vmax;height:90vmax}
+}
+@media (prefers-reduced-motion:reduce){
+ .pk *,.pk *::before,.pk *::after{animation:none!important;transition:none!important}
+ .pk [data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}
+ .pk [data-py]{transform:none!important}
+}
+</style><header class="pk-hero"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap pk-hero-g"><div><span class="pk-logo"><span class="pk-wm" aria-label="Prathima Industries" role="img"><span class="pk-wm-a">Prathima</span><span class="pk-wm-b">Industries</span></span></span><p class="pk-eye">Prathima Industries</p><h1 class="pk-h1 pk-hl"><span><span style="--d:0">Prathima Industries</span></span></h1><p class="pk-lead">Makers of LPG cylinders, MS irrigation pipes and construction materials in Telangana, since 1997.</p><div class="pk-acts"><a class="pk-btn" href="#enquire" data-action="enquiry">Send a product enquiry<span class="pk-arr" aria-hidden="true">→</span></a><a class="pk-btn pk-ghost" href="tel:+914023554125" data-action="call">Call the group office</a></div></div><div class="pk-media"><div class="pk-py" data-py=".07"><div class="pk-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g_R_6ha_" cx="70%" cy="20%" r="90%"><stop offset="0" stop-color="var(--acc)" stop-opacity=".55"></stop><stop offset=".55" stop-color="var(--night)" stop-opacity=".9"></stop><stop offset="1" stop-color="var(--night)"></stop></radialGradient></defs><rect width="600" height="600" fill="url(#g_R_6ha_)"></rect><g class="pk-g-rings"><circle cx="470" cy="120" r="120"></circle><circle cx="470" cy="120" r="200"></circle><circle cx="470" cy="120" r="280"></circle><circle cx="470" cy="120" r="360"></circle></g><g class="pk-g-motif" data-py-svg="true"><path d="M450 300 L485 300" class="pk-g-thick"></path><path d="M440.95389311788625 351.3030214988503 L473.843134845393 363.2737265152487" class="pk-g-thick"></path><path d="M414.9066664678467 396.4181414529809 L441.7182219770109 418.91570779200975" class="pk-g-thick"></path><path d="M375 429.9038105676658 L392.5 460.2146997001212" class="pk-g-thick"></path><path d="M326.04722665003953 447.72116295183116 L332.1249128683821 482.18943430725847" class="pk-g-thick"></path><path d="M273.95277334996047 447.72116295183116 L267.8750871316179 482.18943430725847" class="pk-g-thick"></path><path d="M225.00000000000003 429.9038105676658 L207.50000000000006 460.2146997001212" class="pk-g-thick"></path><path d="M185.0933335321533 396.41814145298093 L158.2817780229891 418.9157077920098" class="pk-g-thick"></path><path d="M159.04610688211375 351.30302149885034 L126.15686515460695 363.27372651524877" class="pk-g-thick"></path><path d="M150 300 L115 300" class="pk-g-thick"></path><path d="M159.04610688211375 248.69697850114972 L126.15686515460695 236.7262734847513" class="pk-g-thick"></path><path d="M185.09333353215328 203.58185854701912 L158.28177802298904 181.08429220799025" class="pk-g-thick"></path><path d="M224.99999999999994 170.09618943233423 L207.49999999999991 139.78530029987888" class="pk-g-thick"></path><path d="M273.95277334996047 152.2788370481688 L267.8750871316179 117.8105656927415" class="pk-g-thick"></path><path d="M326.0472266500395 152.27883704816878 L332.12491286838207 117.8105656927415" class="pk-g-thick"></path><path d="M375 170.0961894323342 L392.5 139.78530029987886" class="pk-g-thick"></path><path d="M414.90666646784666 203.58185854701907 L441.7182219770109 181.0842922079902" class="pk-g-thick"></path><path d="M440.9538931178862 248.6969785011496 L473.843134845393 236.72627348475115" class="pk-g-thick"></path><circle cx="300" cy="300" r="150"></circle><circle cx="300" cy="300" r="62" class="pk-g-flow"></circle></g><text x="36" y="520" class="pk-g-mono">I</text></svg><span class="pk-g-sheen"></span></div></div><div class="pk-float pk-glass"><b>1997</b><span>Founded</span></div></div></div></header><section class="pk-sec" aria-labelledby="industries-about"><div class="pk-wrap pk-about"><div data-rv=""><h2 class="pk-eye" id="industries-about">About us</h2><p class="pk-state">Prathima Industries was founded in 1997. We make steel products that gas companies and irrigation projects rely on.</p></div><div data-rv="" style="--d:1"><p class="pk-p">Our plant is a 13,000 sq ft fabrication unit on more than 6 acres at Yadadri-Bhongir, run by over 150 skilled workers.</p><p class="pk-p">We are now adding galvanizing to what we do.</p><div class="pk-media" data-rv="clip"><div class="pk-py" data-py=".07"><div class="pk-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g_R_2hq_" cx="70%" cy="20%" r="90%"><stop offset="0" stop-color="var(--acc)" stop-opacity=".55"></stop><stop offset=".55" stop-color="var(--night)" stop-opacity=".9"></stop><stop offset="1" stop-color="var(--night)"></stop></radialGradient></defs><rect width="600" height="600" fill="url(#g_R_2hq_)"></rect><g class="pk-g-rings"><circle cx="470" cy="120" r="120"></circle><circle cx="470" cy="120" r="200"></circle><circle cx="470" cy="120" r="280"></circle><circle cx="470" cy="120" r="360"></circle></g><g class="pk-g-motif" data-py-svg="true"><path d="M450 300 L485 300" class="pk-g-thick"></path><path d="M440.95389311788625 351.3030214988503 L473.843134845393 363.2737265152487" class="pk-g-thick"></path><path d="M414.9066664678467 396.4181414529809 L441.7182219770109 418.91570779200975" class="pk-g-thick"></path><path d="M375 429.9038105676658 L392.5 460.2146997001212" class="pk-g-thick"></path><path d="M326.04722665003953 447.72116295183116 L332.1249128683821 482.18943430725847" class="pk-g-thick"></path><path d="M273.95277334996047 447.72116295183116 L267.8750871316179 482.18943430725847" class="pk-g-thick"></path><path d="M225.00000000000003 429.9038105676658 L207.50000000000006 460.2146997001212" class="pk-g-thick"></path><path d="M185.0933335321533 396.41814145298093 L158.2817780229891 418.9157077920098" class="pk-g-thick"></path><path d="M159.04610688211375 351.30302149885034 L126.15686515460695 363.27372651524877" class="pk-g-thick"></path><path d="M150 300 L115 300" class="pk-g-thick"></path><path d="M159.04610688211375 248.69697850114972 L126.15686515460695 236.7262734847513" class="pk-g-thick"></path><path d="M185.09333353215328 203.58185854701912 L158.28177802298904 181.08429220799025" class="pk-g-thick"></path><path d="M224.99999999999994 170.09618943233423 L207.49999999999991 139.78530029987888" class="pk-g-thick"></path><path d="M273.95277334996047 152.2788370481688 L267.8750871316179 117.8105656927415" class="pk-g-thick"></path><path d="M326.0472266500395 152.27883704816878 L332.12491286838207 117.8105656927415" class="pk-g-thick"></path><path d="M375 170.0961894323342 L392.5 139.78530029987886" class="pk-g-thick"></path><path d="M414.90666646784666 203.58185854701907 L441.7182219770109 181.0842922079902" class="pk-g-thick"></path><path d="M440.9538931178862 248.6969785011496 L473.843134845393 236.72627348475115" class="pk-g-thick"></path><circle cx="300" cy="300" r="150"></circle><circle cx="300" cy="300" r="62" class="pk-g-flow"></circle></g><text x="36" y="520" class="pk-g-mono">I</text></svg><span class="pk-g-sheen"></span></div></div></div></div></div></section><section class="pk-sec" aria-labelledby="industries-offer" style="padding-top:0"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap"><div class="pk-head" data-rv=""><h2 class="pk-h2" id="industries-offer">What we make</h2></div><div class="pk-cards pk-bal"><article class="pk-card pk-glass" data-rv="" style="--d:0;--sp:3"><span class="pk-num">01</span><h3 class="pk-h3">LPG cylinders</h3><p>Supplied to oil companies including IOCL, BPCL and HPCL.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:1;--sp:3"><span class="pk-num">02</span><h3 class="pk-h3">MS irrigation pipes</h3><p>Pipes for irrigation projects.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:2;--sp:3"><span class="pk-num">03</span><h3 class="pk-h3">Construction materials</h3><p>Steel materials for building projects.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:0;--sp:3"><span class="pk-num">04</span><h3 class="pk-h3">Galvanizing</h3><p>Our newest line of work.</p></article></div></div></section><section class="pk-sec pk-night" aria-labelledby="industries-num"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap" style="position:relative"><h2 class="pk-eye" id="industries-num">At a glance</h2><div class="pk-stats" data-rv=""><div class="pk-stat"><b>1997</b><span>Founded</span></div><div class="pk-stat"><b data-count="13,000 sq ft">13,000 sq ft</b><span>Fabrication unit</span></div><div class="pk-stat"><b class="pk-stat-w" data-count="6+ acres">6+ acres</b><span>Plant site, Yadadri-Bhongir</span></div><div class="pk-stat"><b data-count="150+">150+</b><span>Skilled workers</span></div></div></div></section><section class="pk-sec" aria-labelledby="industries-visit"><div class="pk-wrap pk-visit"><div data-rv=""><h2 class="pk-h2" id="industries-visit">Reach us</h2><ul class="pk-lines"><li><small>Prathima Group office</small><a class="pk-tel" href="tel:+914023554125">040 2355 4125</a></li><li><small>Plant</small><span class="pk-tel pk-tel-s">Yadadri-Bhongir, Telangana</span></li></ul></div><div class="pk-panel pk-glass pk-form" id="enquire" data-rv="" style="--d:1"><h3 class="pk-h3">Send a product enquiry</h3><form class="pgc"><label>Your name<input required="" autoComplete="name" name="name"/></label><label>Mobile number<span class="pgc-tel"><span aria-hidden="true">+91</span><input required="" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" maxLength="10" title="10 digit mobile number" aria-describedby="pgc-cc" name="mobile"/></span><span id="pgc-cc" class="pgc-sr">Country code +91</span></label><label>Which business is this for?<select name="brand" required=""><option value="Prathima Group">Not sure, the group office</option><option value="Prathima Hospitals">Prathima Hospitals</option><option value="Prathima Cancer Institute">Prathima Cancer Institute</option><option value="Prathima Institute of Medical Sciences">Prathima Institute of Medical Sciences</option><option value="Prathima Relief Institute of Medical Sciences">Prathima Relief Institute of Medical Sciences</option><option value="Prathima Infrastructure">Prathima Infrastructure</option><option value="TTPL, My Home Sayuk">TTPL, My Home Sayuk</option><option value="Hotel Prathima Regency">Hotel Prathima Regency</option><option value="Prathima Multiplex">Prathima Multiplex</option><option value="Serene Bilvani One">Serene Bilvani One</option><option value="Columbian Senior Assisted Living">Columbian Senior Assisted Living</option><option value="Pristine Estates">Pristine Estates</option><option value="Prathima Industries" selected="">Prathima Industries</option><option value="Netxcell Limited">Netxcell Limited</option><option value="Hyderabad Airlines">Hyderabad Airlines</option><option value="Prathima Foundation">Prathima Foundation</option><option value="Prathima Solar">Prathima Solar</option></select></label><label>What do you need?<textarea name="need" required="" rows="2"></textarea></label><p class="pgc-note">We use these details only to answer this enquiry.</p><button type="submit">Send enquiry</button><p class="pgc-state" role="status" data-state="idle"></p></form></div></div></section><section class="pk-sec" style="padding-top:0" aria-labelledby="industries-cta"><div class="pk-wrap"><div class="pk-cta" data-rv=""><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><h2 class="pk-h2" id="industries-cta" style="position:relative">Need cylinders, pipes or materials?</h2><p class="pk-lead" style="position:relative">Tell us the product and the quantity. Our team will get back to you.</p><div class="pk-acts" style="position:relative"><a class="pk-btn" href="#enquire" data-action="enquiry">Send a product enquiry<span class="pk-arr" aria-hidden="true">→</span></a></div><a class="pk-back" href="/prathima/site/" style="position:relative">Part of Prathima Group</a></div></div></section></div></div></div>
+<script src="/prathima/site/app.js?v=202612040450"></script>
+</body>
+</html>

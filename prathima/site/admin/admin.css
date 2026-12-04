@@ -1,0 +1,14 @@
+/* Prathima admin look for Sveltia CMS. Picasso, 4 Dec 2026. Load after the Sveltia script in admin/index.html.
+   Sveltia UI builds every accent from one hue on :root (:root,:host{--sui-base-hue:210}). Gold #B08A1C = hue 45.
+   :root:root beats Sveltia's :root rule, so the accent, links, focus ring and selected rows all turn Prathima gold,
+   in both its light and dark modes. */
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root:root{
+  --sui-base-hue:45;
+  --sui-font-family-default:"Libre Franklin",system-ui,sans-serif;
+}
+/* Field hints a little larger: the office reads them, so they must not be grey whispers. */
+[data-field-type] .hint, [data-field-type] [class*="hint"]{font-size:13px;line-height:1.45}
+/* Headings the editors type (page titles, H1s) shown bigger so they read as headings. */
+[data-key-path$="title"] input,[data-key-path$="h1"] input{font-size:1.15em}
