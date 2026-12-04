@@ -6622,6 +6622,11 @@ collections:
         label: "Tracking and consent"
         file: "site-content/settings.json"
         fields:
+          - name: "lead_url"
+            label: "Enquiries Google Sheet address"
+            required: false
+            hint: "The web app address ending in /exec. Every form and chat enquiry is saved there. Our team sets it."
+            widget: "text"
           - name: "gtm_id"
             label: "Google Tag Manager ID"
             required: false
