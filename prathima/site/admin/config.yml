@@ -1127,10 +1127,8 @@ collections:
                 hint: "As it should appear under the name."
                 widget: "string"
               - name: "above_name"
-                label: "Small line above the name"
-                required: false
-                hint: "Two to five words."
-                widget: "string"
+                label: "Office note (hidden)"
+                widget: "hidden"
               - name: "quote"
                 label: "Quote"
                 required: false
@@ -1226,7 +1224,7 @@ collections:
       preview: false
     files:
       - name: "brands"
-        label: "Brand cards (Brands page)"
+        label: "Brand cards (Sectors page)"
         file: "site-content/brands.json"
         fields:
           - name: "brands"
@@ -5817,159 +5815,8 @@ collections:
                         hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
                         widget: "string"
           - name: "businesses"
-            label: "Our Sectors"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "kind"
-                label: "Code name (hidden)"
-                widget: "hidden"
-              - name: "id"
-                label: "Code name (hidden)"
-                widget: "hidden"
-              - name: "hero"
-                label: "Top of page"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - name: "eyebrow"
-                    label: "Small line above the heading"
-                    required: false
-                    hint: "Two to five words in small capitals above the big heading."
-                    widget: "string"
-                  - name: "h1"
-                    label: "Main heading on the page"
-                    required: false
-                    hint: "The largest line at the top. One per page. Keep it short."
-                    widget: "string"
-                  - name: "lead"
-                    label: "Opening sentence"
-                    required: false
-                    hint: "One or two sentences under the main heading."
-                    widget: "text"
-                  - name: "primary"
-                    label: "Top of page"
-                    widget: "object"
-                    collapsed: true
-                    fields:
-                      - name: "label"
-                        label: "Button or field name"
-                        required: false
-                        hint: "The words people see. Two to four words."
-                        widget: "string"
-                      - name: "action"
-                        label: "What the button does"
-                        required: false
-                        hint: "Pick one: link (opens a page), call (rings the phone), enquiry (opens the form)."
-                        widget: "select"
-                        options:
-                          - "link"
-                      - name: "href"
-                        label: "Link goes to"
-                        required: false
-                        hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
-                        widget: "string"
-                  - name: "secondary"
-                    label: "Top of page"
-                    widget: "object"
-                    collapsed: true
-                    fields:
-                      - name: "label"
-                        label: "Button or field name"
-                        required: false
-                        hint: "The words people see. Two to four words."
-                        widget: "string"
-                      - name: "action"
-                        label: "What the button does"
-                        required: false
-                        hint: "Pick one: link (opens a page), call (rings the phone), enquiry (opens the form)."
-                        widget: "select"
-                        options:
-                          - "link"
-                      - name: "href"
-                        label: "Link goes to"
-                        required: false
-                        hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
-                        widget: "string"
-              - name: "sections"
-                label: "Sections"
-                required: false
-                widget: "list"
-                collapsed: true
-                fields:
-                  - name: "id"
-                    label: "Code name (hidden)"
-                    widget: "hidden"
-                  - name: "heading"
-                    label: "Heading"
-                    required: false
-                    hint: "The big line of this part. Keep it under about 10 words."
-                    widget: "string"
-                  - name: "text"
-                    label: "Text"
-                    required: false
-                    hint: "A few plain sentences. No dashes, no emoji."
-                    widget: "string"
-                  - name: "items"
-                    label: "Items"
-                    required: false
-                    widget: "list"
-                    collapsed: true
-                    fields:
-                      - name: "title"
-                        label: "Heading"
-                        required: false
-                        hint: "The big line of this part. Keep it under about 10 words."
-                        widget: "string"
-                      - name: "text"
-                        label: "Text"
-                        required: false
-                        hint: "A few plain sentences. No dashes, no emoji."
-                        widget: "string"
-                      - name: "link"
-                        label: "Link"
-                        required: false
-                        hint: "Full web address starting with https://"
-                        widget: "string"
-                    summary: "{{fields.title}}"
-                summary: "{{fields.heading}}"
-              - name: "closing"
-                label: "Closing part"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - name: "heading"
-                    label: "Heading"
-                    required: false
-                    hint: "The big line of this part. Keep it under about 10 words."
-                    widget: "string"
-                  - name: "text"
-                    label: "Text"
-                    required: false
-                    hint: "A few plain sentences. No dashes, no emoji."
-                    widget: "string"
-                  - name: "button"
-                    label: "Closing part"
-                    widget: "object"
-                    collapsed: true
-                    fields:
-                      - name: "label"
-                        label: "Button or field name"
-                        required: false
-                        hint: "The words people see. Two to four words."
-                        widget: "string"
-                      - name: "action"
-                        label: "What the button does"
-                        required: false
-                        hint: "Pick one: link (opens a page), call (rings the phone), enquiry (opens the form)."
-                        widget: "select"
-                        options:
-                          - "link"
-                      - name: "href"
-                        label: "Link goes to"
-                        required: false
-                        hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
-                        widget: "string"
+            label: "Office note (hidden)"
+            widget: "hidden"
           - name: "foundation-csr"
             label: "Foundation and CSR"
             widget: "object"
