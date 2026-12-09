@@ -2873,26 +2873,6 @@ collections:
                         widget: "select"
                         options:
                           - "enquiry"
-              - name: "site"
-                label: "Whole site"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - name: "label"
-                    label: "Button or field name"
-                    required: false
-                    hint: "The words people see. Two to four words."
-                    widget: "string"
-                  - name: "href"
-                    label: "Link goes to"
-                    required: false
-                    hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
-                    widget: "string"
-                  - name: "button"
-                    label: "Button words"
-                    required: false
-                    hint: "Two to four words on the button."
-                    widget: "string"
               - name: "back"
                 label: "Back link"
                 widget: "object"
