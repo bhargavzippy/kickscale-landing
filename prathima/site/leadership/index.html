@@ -61,52 +61,42 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 [data-rv]{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease),filter 1.1s var(--ease)}
 [data-rv].in{opacity:1;transform:none;filter:none}
 
-/* ---------- 3D scenes (pages 1 and 2): sticky viewport, real perspective, layers at depth ---------- */
-.scene{position:relative}
-.scene .view{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1400px;perspective-origin:50% 42%}
-.scene .world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.floor{position:absolute;left:50%;bottom:-6vh;width:150vw;height:150vw;margin-left:-75vw;transform-origin:50% 100%;transform:rotateX(84deg);
- background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.4) 45%,rgba(244,238,223,0) 70%),
- repeating-radial-gradient(circle at 50% 100%,transparent 0 58px,rgba(176,138,28,.16) 59px 60px);border-radius:50%;pointer-events:none}
-.dust{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:radial-gradient(#F3D77A,rgba(227,181,60,0) 70%);pointer-events:none;opacity:.7}
-/* person = photo + reflection + contact shadow, positioned in 3D by JS */
-.p3{position:absolute;left:50%;bottom:9vh;height:var(--ph,74svh);aspect-ratio:.5625;transform-style:preserve-3d;transform-origin:50% 100%;will-change:transform,filter,opacity}
-.p3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
-.p3 .refl{transform:scaleY(-1);transform-origin:50% 100%;top:100%;bottom:auto;height:100%;opacity:.16;filter:blur(1.5px);
- -webkit-mask-image:linear-gradient(to bottom,#000,transparent 28%);mask-image:linear-gradient(to bottom,#000,transparent 28%)}
-.p3 .shadow{position:absolute;left:50%;bottom:0;width:130%;height:7%;transform:translate(-50%,50%);filter:blur(3px);pointer-events:none;
- background:radial-gradient(closest-side,rgb(20 16 12/.32),rgb(20 16 12/.12) 45%,rgb(20 16 12/0))}
-/* gold halo ring behind each person */
-.halo{position:absolute;left:50%;bottom:9vh;width:var(--hw,60svh);aspect-ratio:1;transform-origin:50% 100%;pointer-events:none}
-.halo svg{width:100%;height:100%;overflow:visible}
-.halo circle{fill:none;stroke:var(--gold2);stroke-linecap:round}
-.halo .g{fill:url(#glow)}
-/* text cards float in front of the people */
-.c3{position:absolute;will-change:transform,opacity}
-
-/* page 1 */
-.founder{height:210svh}
-.founder .view{background:radial-gradient(ellipse 60% 55% at 32% 78%,#fff 0,rgba(255,255,255,0) 70%)}
-.founder .p3{--ph:min(76svh,860px)}
-.founder .halo{--hw:min(64svh,720px)}
-.founder .c3{right:clamp(20px,5vw,80px);top:50%;width:min(560px,44vw);padding:clamp(24px,3vw,40px)}
+/* ---------- PAGES 1 + 2: depth portraits (11 Dec): cream plate, ground shadow, cut-out; JS moves them apart ---------- */
 .who{display:flex;align-items:center;gap:22px}
-.cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity 1s .6s;z-index:5}
-.founder.said .cue{opacity:1}
-.cue::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:var(--gold);animation:cue 1.8s var(--ease) infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* page 2 */
-.members{height:280svh}
-.members .head{position:absolute;left:0;right:0;top:calc(var(--hdr) + 3vh);text-align:center;z-index:3;padding:0 20px}
-.members .p3{--ph:min(60svh,640px)}
-.members .halo{--hw:min(46svh,520px)}
-.members .c3{bottom:12vh;width:min(290px,21vw);padding:clamp(20px,2.2vw,30px)}
-.members .c3.l{left:calc(50% - min(290px,21vw) - 12px)}
-.members .c3.r{left:calc(50% + 12px);text-align:right}
-.members .c3.r .seal{margin-left:auto}
-.members .c3 .h2{font-size:clamp(24px,2.1vw,32px)}
-.members .c3 .msg{font-size:clamp(16px,1.3vw,19px);margin-top:14px}
+.dps{position:relative;min-height:100svh;padding:calc(var(--hdr) + 2vh) clamp(16px,4vw,64px) 3vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.dps-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px);max-width:1280px;margin:0 auto;width:100%}
+.dp{position:relative;margin:0;justify-self:center;height:var(--dph,min(76svh,820px));aspect-ratio:var(--dpa,.6);display:flex;align-items:flex-end;justify-content:center}
+.dp-plate{position:absolute;left:3%;right:3%;top:10%;bottom:0;border-radius:999px 999px 28px 28px;overflow:hidden;
+ background:radial-gradient(ellipse 85% 55% at 50% 28%,#fff,#F8F2E4 55%,#EEE3C6);box-shadow:inset 0 0 0 1px rgba(176,138,28,.24),0 40px 70px -50px rgba(20,33,61,.45)}
+.dp-plate svg{position:absolute;left:50%;top:4%;width:86%;margin-left:-43%;opacity:.85}
+.dp-shadow{position:absolute;left:20%;right:20%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgb(20 16 12/.36),rgb(20 16 12/.12) 55%,rgb(20 16 12/0))}
+.dp-person{position:relative;height:97%;width:auto;max-width:none;display:block;transform-origin:50% 100%;-webkit-user-drag:none;user-select:none}
+.dp-t{z-index:2;background:#FFFDF9;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (min-width:768px){.founder .dp{height:min(76svh,820px,70vw)}}
+.dps .eye{color:#7D6010}
+@media (min-width:768px){.members .dp-t .eye{white-space:nowrap;letter-spacing:.1em}}.dp-t .pending{align-self:flex-start}.dps-p.r .dp-t .pending{align-self:flex-end}
+.dp-t .h1{text-wrap:balance}.dp-t .msg,.dp-t .pending{text-wrap:pretty}
+.founder .dp-t .h1{font-size:clamp(34px,3.4vw,54px)}
+.founder .dp-t{max-width:560px;padding:clamp(24px,3vw,40px)}
+.dp-js .dp-t{opacity:0;transform:translate3d(-32px,0,0);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.dp-js .dps-p.r .dp-t{transform:translate3d(32px,0,0)}
+.dp-js .dp-on .dp-t{opacity:1;transform:none}
+.members .head{position:relative;z-index:1;text-align:center;margin:0 0 2vh}
+.dps-two{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);max-width:1440px;margin:0 auto;width:100%}
+.dps-p{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(12px,1.6vw,24px)}
+.dps-p.r{grid-template-columns:minmax(0,1fr) auto}.dps-p.r .dp{order:2}
+.members .dp{--dph:min(62svh,640px);--dpa:.48}
+.members .dp-t{padding:clamp(18px,2vw,28px);min-height:12.5em;display:flex;flex-direction:column;justify-content:center}
+.members .dp-t .h2{font-size:clamp(24px,2.1vw,32px)}
+.members .dp-t .msg{font-size:clamp(16px,1.3vw,19px);margin-top:14px}
+.dps-p.r .dp-t{text-align:right}
+@media (max-width:1180px) and (min-width:768px){
+ .dps-p,.dps-p.r{grid-template-columns:1fr;justify-items:center}.dps-p.r .dp{order:0}
+ .members .dp{--dph:min(44svh,520px)}
+ .dps-p,.dps-p.r{grid-template-rows:auto 1fr;align-items:stretch}
+ .dps-p.r .dp-t .pending{align-self:flex-start}
+ .members .dp-t,.dps-p.r .dp-t{margin:-24px 0 0;width:100%;text-align:left;min-height:0}
+}
 /* ---------- PAGE 3: leadership team ring (from the runway code) ---------- */
 .team{position:relative;padding-top:var(--hdr)}
 .rw{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;height:calc(100svh - var(--hdr));padding:0 clamp(12px,2.4vw,28px) 20px}
@@ -220,17 +210,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
  .rw__panel{margin:0 12px}
  .pf__body{margin:0 12px 24px}
  .msg{max-width:none}
- .founder .c3{left:12px;right:12px;width:auto;top:auto;bottom:12px;padding:20px}
- .founder .c3 .h1{font-size:30px}.founder .c3 .msg{font-size:17px;margin-top:12px}
- .founder .seal.big{width:60px;height:60px}.founder .seal.big span{font-size:22px}
- .members .p3{--ph:40svh;bottom:50svh}
- .members .halo{--hw:30svh;bottom:50svh}
- .members .c3{left:12px!important;width:calc(100% - 24px);padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;text-align:left!important}
- .members .c3.r{bottom:12px}.members .c3.l{bottom:150px}
- .members .c3 .seal{grid-row:span 3;margin:0!important;width:44px;height:44px}.members .c3 .seal span{font-size:16px}
- .members .c3 .eye{margin:0 0 3px!important;font-size:9.5px}
- .members .c3 .h2{font-size:21px}.members .c3 .msg{font-size:14px;margin:6px 0 0!important;line-height:1.4}.members .c3 .pending{display:none}
- .founder .p3{--ph:44svh;bottom:44svh}.founder .halo{--hw:38svh;bottom:44svh}.founder .cue{display:none}
  .rw{grid-template-columns:1fr;height:auto}
  .rw__left{height:calc(100svh - var(--hdr))}
  .rw__head{padding:24px 20px 0}
@@ -268,28 +247,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 /* MOB phone (Picasso spec) leadership L1-L4: scenes un-pinned, wheel replaced by the list, profile as a bottom sheet */
 @media (max-width:767px){
-.founder,.members{height:auto}
-.scene .view{position:relative;height:auto;overflow:visible;perspective:none;padding-top:var(--hdr)}
-.scene .world{position:relative;inset:auto;transform:none!important}
-.scene .floor,.scene .dust,.scene .halo,.founder .cue{display:none}
-.founder .p3{position:relative;left:auto;bottom:auto;height:52svh;width:auto;margin:0 auto;transform:none!important;opacity:1!important;filter:none!important}
-.p3 img{object-fit:contain;object-position:50% 100%}
-.p3 .refl,.p3 .shadow{display:none}
-.founder .c3{position:relative;inset:auto;margin:-24px 16px 0;width:auto;padding:20px;border-radius:16px;transform:none!important;opacity:1!important}
-.founder .c3 .h1{font-size:28px}.founder .c3 .role{font-size:15px}.founder .c3 .msg{font-size:17px;line-height:1.5}
-.members{padding-bottom:8px}
-.members .head{position:relative;top:auto;padding:24px 16px 12px;opacity:1!important;transform:none!important;text-align:left}
-.members .world{display:grid;grid-template-columns:repeat(2,calc(100% - 48px));grid-template-rows:40svh auto;column-gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:0 16px;overscroll-behavior-x:contain;scrollbar-width:none}
-.members .world::-webkit-scrollbar{display:none}
-.members .p3{position:relative;left:auto;bottom:auto;height:40svh;width:auto;aspect-ratio:auto;justify-self:stretch;transform:none!important;opacity:1!important;filter:none!important;scroll-snap-align:start}
-.members .p3[data-person="l"]{grid-column:1;grid-row:1}.members .p3[data-person="r"]{grid-column:2;grid-row:1}
-.members .c3{position:relative;inset:auto!important;width:auto;margin:-16px 0 0;transform:none!important;opacity:1!important;align-self:start;border-radius:16px}
-.members .c3.l{grid-column:1;grid-row:2}.members .c3.r{grid-column:2;grid-row:2}
-.members .c3 .seal{width:44px;height:44px}.members .c3 .h2{font-size:22px}.members .c3 .msg{font-size:16px}
-.m-dots{display:flex!important;justify-content:center}
-.m-dots button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
-.m-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(20,33,61,.25)}
-.m-dots button[aria-current="true"]::before{background:var(--gold)}
+.dps{min-height:0;display:block;padding:calc(var(--hdr) + 16px) 16px 28px}
+.dps-in{display:block}
+.dp{--dph:56svh;margin:0 auto}
+.dp-t{margin:-28px 0 0;padding:20px!important;border-radius:16px}
+.dp-js .dp-t,.dp-js .dps-p.r .dp-t{transform:translate3d(0,24px,0)}
+.founder .dp-t .h1{font-size:28px}.founder .dp-t .role{font-size:15px}.founder .dp-t .msg{font-size:17px;line-height:1.5}
+.founder .seal.big{width:60px;height:60px}.founder .seal.big span{font-size:22px}
+.members{padding-top:32px}
+.members .head{text-align:left;margin:0 0 14px}
+.dps-two{display:block}
+.dps-p,.dps-p.r{display:block;margin:0 0 28px}
+.members .dp{--dph:52svh;--dpa:.56}
+.members .dp-t{margin:-28px 0 0;min-height:0}
+.dps-p.r .dp-t{text-align:left}
+.members .dp-t .h2{font-size:22px}.members .dp-t .msg{font-size:16px}
 .team{padding-top:0}
 .rw{display:block;height:auto;padding:0}
 .rw__left{position:static;height:auto!important;overflow:visible;background:none;border-radius:0}
@@ -346,59 +318,60 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 <div class="m-sheet mob-only" id="m-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden><a href="/prathima/site/leadership/" aria-current="page">Leadership</a><a href="/prathima/site/sectors/">Sectors</a><a href="/prathima/site/news/">News</a><a href="/prathima/site/#enquiry">Contact</a><a class="m-enq" href="/prathima/site/#enquiry">Enquire</a></div>
 
 <main>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#F6E7B8" stop-opacity=".35"/><stop offset="1" stop-color="#F6E7B8" stop-opacity="0"/></radialGradient></defs></svg>
 
-<!-- PAGE 1: the Chairman walks out of the depth to the front, then speaks -->
-<section class="founder scene" id="srinivas-rao" aria-labelledby="f-h" data-scene="founder">
- <div class="view">
-  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="world" data-world>
-   <div class="floor" aria-hidden="true"></div>
-   <div class="halo" data-halo aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="g" cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="92" stroke-width=".9" pathLength="1" data-draw/><circle cx="100" cy="100" r="84" stroke-width=".5" stroke-opacity=".5" stroke-dasharray=".6 3"/></svg></div>
-   <div class="p3" data-person data-src="https://reel-ref-try-the-look.vercel.app/assets/original-look-1.webp" aria-hidden="true"></div>
-   <div class="c3 card" data-card>
-    <p class="eye rule">Leadership</p>
-    <div class="who"><span class="seal big" data-seal="Shri Boinipally Srinivas Rao"></span>
-     <div><h1 class="eye" style="margin:0 0 6px">The Prathima Group leadership team</h1><h2 class="h1" id="f-h">Shri Boinipally Srinivas Rao</h2><p class="role">Group Chairman</p></div></div>
-    <p class="msg"><q>Share while you grow.</q></p>
-    <p class="pending">His full message is being written with him and will appear here.</p>
-   </div>
+<!-- PAGE 1: the Chairman. Depth portrait (11 Dec, Bhargav: no 3D walking): cut-out over a cream plate, scroll + pointer parallax, the card slides in. Normal scroll, nothing pinned. -->
+<section class="dps founder" id="srinivas-rao" aria-labelledby="f-h">
+ <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="dps-in">
+  <figure class="dp" data-dp>
+   <div class="dp-plate" data-dpl="plate" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#E3B53C" stroke-width=".9"/><circle cx="100" cy="100" r="84" fill="none" stroke="#E3B53C" stroke-opacity=".5" stroke-width=".5" stroke-dasharray=".6 3"/></svg></div>
+   <span class="dp-shadow" data-dpl="shadow" aria-hidden="true"></span>
+   <img class="dp-person" data-dpl="person" src="/prathima/site/img/leadership/chairman-F3-1280.webp" srcset="/prathima/site/img/leadership/chairman-F3-1280.webp 1x, /prathima/site/img/leadership/chairman-F3-1920.webp 2x" width="422" height="1280" alt="Portrait of Shri Boinipally Srinivas Rao" decoding="async" fetchpriority="high">
+  </figure>
+  <div class="dp-t card" data-card>
+   <p class="eye rule">Leadership</p>
+   <div class="who">
+    <div><h1 class="eye" style="margin:0 0 6px">The Prathima Group leadership team</h1><h2 class="h1" id="f-h">Shri Boinipally Srinivas Rao</h2><p class="role">Group Chairman</p></div></div>
+   <p class="msg"><q>Share while you grow.</q></p>
+   <p class="pending">His full message is being written with him and will appear here.</p>
   </div>
-  <span class="cue">Scroll</span>
  </div>
 </section>
 
-<!-- PAGE 2: the two founding members swing in from left and right as you scroll -->
-<section class="members scene" id="founding-members" aria-labelledby="m-h" data-scene="members">
- <span id="harini" style="position:absolute;top:100svh"></span><span id="usha-rani" style="position:absolute;top:100svh"></span>
- <div class="view">
-  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="head" data-head>
-   <p class="eye rule">Founding members</p>
-   <h2 class="h2" id="m-h">The two who carry the idea forward.</h2>
-  </div>
-  <div class="world" data-world>
-   <div class="floor" aria-hidden="true"></div>
-   <div class="halo" data-halo="l" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="g" cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="92" stroke-width=".9" pathLength="1" data-draw/><circle cx="100" cy="100" r="84" stroke-width=".5" stroke-opacity=".5" stroke-dasharray=".6 3"/></svg></div>
-   <div class="halo" data-halo="r" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="g" cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="92" stroke-width=".9" pathLength="1" data-draw/><circle cx="100" cy="100" r="84" stroke-width=".5" stroke-opacity=".5" stroke-dasharray=".6 3"/></svg></div>
-   <div class="p3" data-person="l" data-src="https://reel-ref-try-the-look.vercel.app/assets/original-look-5.webp" aria-hidden="true"></div>
-   <div class="p3" data-person="r" data-src="https://reel-ref-try-the-look.vercel.app/assets/original-look-3.webp" aria-hidden="true"></div>
-   <article class="c3 card l" data-card="l">
-    <span class="seal" data-seal="Dr. B. Harini"></span>
-    <p class="eye" style="margin-top:14px">Prathima Foundation · Founder-Member</p>
+<!-- PAGE 2: the two founding members, the same depth portrait each, side by side (stacked on phones) -->
+<section class="dps members" id="founding-members" aria-labelledby="m-h">
+ <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="head">
+  <p class="eye rule">Founding members</p>
+  <h2 class="h2" id="m-h">The two who carry the idea forward.</h2>
+ </div>
+ <div class="dps-two">
+  <div class="dps-p l" id="harini">
+   <figure class="dp" data-dp>
+   <div class="dp-plate" data-dpl="plate" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#E3B53C" stroke-width=".9"/><circle cx="100" cy="100" r="84" fill="none" stroke="#E3B53C" stroke-opacity=".5" stroke-width=".5" stroke-dasharray=".6 3"/></svg></div>
+   <span class="dp-shadow" data-dpl="shadow" aria-hidden="true"></span>
+   <img class="dp-person" data-dpl="person" src="/prathima/site/img/leadership/harini-F2-1280.webp" srcset="/prathima/site/img/leadership/harini-F2-1280.webp 1x, /prathima/site/img/leadership/harini-F2-1920.webp 2x" width="470" height="1280" alt="Portrait of Dr. B. Harini" decoding="async" loading="lazy">
+  </figure>
+   <article class="dp-t card" data-card="l">
+    <p class="eye">Prathima Foundation · Founder-Member</p>
     <h3 class="h2">Dr. B. Harini</h3>
     <p class="msg">A doctor by profession and a social worker by choice.</p>
     <p class="pending">Her message will appear here.</p>
    </article>
-   <article class="c3 card r" data-card="r">
-    <span class="seal" data-seal="Dr. B. Usha Rani"></span>
-    <p class="eye" style="margin-top:14px">Founder-Member · Managing Director</p>
+  </div>
+  <div class="dps-p r" id="usha-rani">
+   <figure class="dp" data-dp>
+   <div class="dp-plate" data-dpl="plate" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#E3B53C" stroke-width=".9"/><circle cx="100" cy="100" r="84" fill="none" stroke="#E3B53C" stroke-opacity=".5" stroke-width=".5" stroke-dasharray=".6 3"/></svg></div>
+   <span class="dp-shadow" data-dpl="shadow" aria-hidden="true"></span>
+   <img class="dp-person" data-dpl="person" src="/prathima/site/img/leadership/usha-F3-1280.webp" srcset="/prathima/site/img/leadership/usha-F3-1280.webp 1x, /prathima/site/img/leadership/usha-F3-1920.webp 2x" width="476" height="1280" alt="Portrait of Dr. B. Usha Rani" decoding="async" loading="lazy">
+  </figure>
+   <article class="dp-t card" data-card="r">
+    <p class="eye">Founder-Member · Managing Director</p>
     <h3 class="h2">Dr. B. Usha Rani</h3>
     <p class="msg">Managing Director, Prathima Infrastructure.</p>
     <p class="pending">Her message will appear here.</p>
    </article>
   </div>
-  <div class="m-dots mob-only" data-mdots><button type="button" aria-label="Dr. B. Harini" aria-current="true"></button><button type="button" aria-label="Dr. B. Usha Rani" aria-current="false"></button></div>
  </div>
 </section>
 
@@ -457,76 +430,38 @@ const initials = n => { const w = n.replace(/^(Shri|Smt|Dr)\.?\s+/i, '').split(/
 const sealHTML = n => `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="none" stroke="#E3B53C" stroke-width="1.6"/><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(227,181,60,.45)"/>${Array.from({length:24},(_,i)=>`<circle cx="${60+53.5*Math.cos(i*Math.PI/12)}" cy="${60+53.5*Math.sin(i*Math.PI/12)}" r="1.1" fill="#E3B53C"/>`).join('')}</svg><span>${initials(n)}</span>`;
 document.querySelectorAll('[data-seal]').forEach(el => { el.innerHTML = sealHTML(el.dataset.seal); el.setAttribute('aria-hidden','true'); });
 
-/* ===== PAGES 1 + 2: 3D scenes. Scroll drives them, so nothing blocks the page; the mouse adds parallax. ===== */
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const seg = (p, a, b) => clamp((p - a) / (b - a));
-const easeOut = t => 1 - Math.pow(1 - t, 3);
-const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-document.querySelectorAll('[data-person]').forEach(el => {
- const src = el.dataset.src;
- el.innerHTML = `<span class="shadow"></span><img class="refl" src="${src}" alt="" decoding="async"><img src="${src}" alt="" decoding="async" fetchpriority="high">`;
-});
-// floating gold dust at different depths
-document.querySelectorAll('.scene [data-world]').forEach(w => { for (let i = 0; i < 16; i++) { const d = document.createElement('i'); d.className = 'dust';
- d.dataset.z = Math.round(-900 + Math.random()*1100); d.dataset.x = Math.round((Math.random() - .5)*1300); d.dataset.y = Math.round((Math.random() - .5)*700); d.dataset.s = (Math.random()*.6 + .5).toFixed(2); w.prepend(d); } });
-
-const scenes = [...document.querySelectorAll('[data-scene]')].map(el => ({el, kind: el.dataset.scene, world: el.querySelector('[data-world]'),
- people: [...el.querySelectorAll('[data-person]')], halos: [...el.querySelectorAll('[data-halo]')], cards: [...el.querySelectorAll('[data-card]')],
- dust: [...el.querySelectorAll('.dust')], head: el.querySelector('[data-head]')}));
-let mx = 0, my = 0, tx = 0, ty = 0, intro = reduce ? 1 : 0, introStart = 0;
-addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || reduce) return; mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-
-function place(el, x, y, z, ry, s = 1, op = 1, blur = 0, extra = ''){
- el.style.transform = `translateX(-50%) translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) scale(${s})${extra}`;
- el.style.opacity = op.toFixed(3); el.style.filter = blur > .1 ? `blur(${blur.toFixed(1)}px)` : '';
-}
-function drawHalo(h, k){ const c = h.querySelector('[data-draw]'); c.style.strokeDasharray = '1 1'; c.style.strokeDashoffset = (1 - k).toFixed(3); h.querySelector('.g').style.opacity = k; }
-
-const PHONE = matchMedia('(max-width:767px)').matches; // MOB 3 Dec: phone = static scenes, no 3D loop
-function frame3d(now){
- if (PHONE) return;
- tx += (mx - tx) * .06; ty += (my - ty) * .06;
- const mob = innerWidth < 861;
- if (!introStart) introStart = now;
- if (!reduce) intro = clamp((now - introStart) / 2800);
- for (const s of scenes){
-  const r = s.el.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) continue;
-  const p = clamp(-r.top / Math.max(1, r.height - innerHeight)); // 0..1 through the sticky run
-  s.world.style.transform = `rotateY(${(tx*6).toFixed(2)}deg) rotateX(${(-ty*4).toFixed(2)}deg)`;
-  s.dust.forEach((d, i) => { const z = +d.dataset.z + p*400; d.style.transform = `translate3d(${+d.dataset.x + Math.sin(now/2400 + i)*14}px,${+d.dataset.y + Math.cos(now/3000 + i)*10}px,${z}px) scale(${d.dataset.s})`; });
-
-  if (s.kind === 'founder'){
-   // intro: walks out of the depth to the front (bob + sway fade out as he arrives)
-   const t = easeOut(intro), step = Math.sin(intro*Math.PI*7)*(1 - t);
-   const baseX = mob ? 0 : -innerWidth*.2;
-   const z = -1700*(1 - t) - p*520, y = -Math.abs(step)*14 + p*30;
-   place(s.people[0], baseX - p*innerWidth*.04, y, z, tx*-8 + step*2.4, 1, clamp(intro*3), 9*(1 - t)*(1 - t), ` rotateZ(${(step*1.1).toFixed(2)}deg)`);
-   const hk = easeOut(seg(intro, .55, 1));
-   place(s.halos[0], baseX, p*20, -380 - p*300, 0, .9 + hk*.1, hk, 0, ` rotateZ(${(p*40).toFixed(1)}deg)`); drawHalo(s.halos[0], hk);
-   const ck = easeOut(seg(intro, .72, 1)) * (1 - seg(p, .55, .95));
-   s.cards[0].style.transform = `translateY(-50%) translate3d(${(1 - ck)*60}px,${-p*80}px,${120 + (1 - ck)*-300}px) rotateY(${(1 - ck)*-24 + tx*-5}deg)`;
-   if (mob) s.cards[0].style.transform = `translate3d(0,${(1 - ck)*40 - p*40}px,${(1 - ck)*-200}px) rotateX(${(1 - ck)*18}deg)`;
-   s.cards[0].style.opacity = ck.toFixed(3);
-   s.el.classList.toggle('said', intro >= 1);
-  } else {
-   // founding members: swing in from far left / far right, then their cards flip in
-   const a = easeIO(seg(p, .02, .42)), c = easeOut(seg(p, .3, .58)), out = seg(p, .9, 1);
-   const gap = mob ? innerWidth*.24 : Math.min(innerWidth*.31, 500);
-   [[-1, 0], [1, 1]].forEach(([sd, i]) => {
-    const x = sd*(gap + (1 - a)*innerWidth*.55), z = -1300*(1 - a) - out*300, ry = sd*(-55*(1 - a) - 10) + tx*-6;
-    place(s.people[i], x, (1 - a)*-30, z, ry, 1, clamp(a*1.6) * (1 - out*.6), 7*(1 - a));
-    const hk = easeOut(seg(p, .28, .5));
-    place(s.halos[i], x, 0, z - 320, 0, .9 + hk*.1, hk*(1 - out)); drawHalo(s.halos[i], hk);
-    const card = s.cards[i];
-    card.style.transform = `translate3d(0,${(1 - c)*40 - out*60}px,${(mob ? 0 : 140) - (1 - c)*400}px) rotateY(${sd*(1 - c)*70 + tx*-4}deg)`;
-    card.style.opacity = (c * (1 - out)).toFixed(3);
-   });
-   if (s.head) { const hk = 1 - seg(p, .25, .4); s.head.style.opacity = hk.toFixed(3); s.head.style.transform = `translateY(${(1 - hk)*-30}px)`; }
-  }
+/* ===== PAGES 1 + 2: depth portraits (11 Dec). Each [data-dp] figure: plate, ground shadow and cut-out move at
+   different rates with scroll (and the mouse on desktop), the person scales in a little, the card beside slides in once.
+   transform and opacity only, no pin, no filter. Reduced motion = static portraits, cards shown. Same engine as
+   kit/home/depth.ts (home page). ===== */
+(function(){
+ const figs = [...document.querySelectorAll('[data-dp]')];
+ if (!figs.length || reduce) return;
+ document.documentElement.classList.add('dp-js');
+ const fine = matchMedia('(hover:hover) and (pointer:fine)').matches, vis = new Set();
+ let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+ const kick = () => { if (!raf && vis.size) raf = requestAnimationFrame(tick); };
+ const io = new IntersectionObserver(es => { es.forEach(e => {
+  if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target);
+  if (e.intersectionRatio > .2) (e.target.closest('[data-dp-scope]') || e.target.parentElement).classList.add('dp-on');
+ }); kick(); }, {threshold: [0, .2]});
+ figs.forEach(f => io.observe(f));
+ addEventListener('scroll', kick, {passive: true}); addEventListener('resize', kick);
+ if (fine) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; kick(); }, {passive: true});
+ function tick(){
+  raf = 0; tx += (mx - tx) * .08; ty += (my - ty) * .08;
+  const H = innerHeight;
+  vis.forEach(f => {
+   const r = f.getBoundingClientRect(), k = +(f.dataset.dpk || 1);
+   const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / H)); // -1 below .. 0 centred .. 1 above
+   const L = f._l || (f._l = {plate: f.querySelector('[data-dpl=plate]'), shadow: f.querySelector('[data-dpl=shadow]'), person: f.querySelector('[data-dpl=person]')});
+   L.plate.style.transform = `translate3d(${(-tx * 10 * k).toFixed(2)}px,${(p * 18 * k).toFixed(2)}px,0)`;
+   L.person.style.transform = `translate3d(${(tx * 16 * k).toFixed(2)}px,${(p * -22 * k + ty * 6 * k).toFixed(2)}px,0) scale(${(1 - .045 * Math.abs(p) * k).toFixed(4)})`;
+   L.shadow.style.transform = `translate3d(${(tx * 12 * k).toFixed(2)}px,0,0) scaleX(${(1 - .12 * Math.abs(p) * k).toFixed(4)})`;
+  });
+  if (Math.abs(mx - tx) > .0005 || Math.abs(my - ty) > .0005) kick();
  }
- requestAnimationFrame(frame3d); // ponytail: always-on loop, offscreen scenes skipped; gate with IntersectionObserver if it costs battery
-}
-requestAnimationFrame(frame3d);
+})();
 
 /* ===== PAGE 3: the ring (runway engine: spring, put(), drag, wheel, keys, autoplay, cursor, FLIP popup) ===== */
 const R = (() => {
@@ -729,12 +664,6 @@ addEventListener('hashchange', route); route();
 function set(o){s.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu');document.documentElement.style.overflow=o?'hidden':''}
 b.addEventListener('click',function(){set(s.hidden)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!s.hidden){set(false);b.focus()}});
 s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})();
-</script>
-<script>
-/* MOB 3 Dec: founding-members swipe dots (phone only) */
-(function(){var d=document.querySelector('[data-mdots]');if(!d||!matchMedia('(max-width:767px)').matches)return;var w=document.querySelector('.members [data-world]'),b=d.querySelectorAll('button');
-function cur(){var i=w.scrollLeft>w.clientWidth/3?1:0;b.forEach(function(x,k){x.setAttribute('aria-current',k===i)})}
-w.addEventListener('scroll',cur,{passive:true});b.forEach(function(x,k){x.addEventListener('click',function(){w.scrollTo({left:k?w.scrollWidth:0,behavior:'smooth'})})})})();
 </script>
 <noscript><section style="max-width:760px;margin:0 auto;padding:40px 22px;font-family:'Libre Franklin',sans-serif;color:#14213D"><h2>Leadership team</h2><ul><li><strong>Vivek Chennamaneni</strong>, CEO, Netxcell Limited. Leads strategy, technology and business development at Netxcell.</li><li><strong>Dr. Avinash Tippani</strong>, Director and Chief Surgical Oncologist, Prathima Cancer Institute. Director and Chief Surgical Oncologist at Prathima Cancer Institute.</li><li><strong>I. Savithri</strong>, Director, Prathima Infrastructure. Director at Prathima Infrastructure.</li><li><strong>Dr. Rahul Narayan Maddi</strong>, Director, Chief Medical Oncologist and Hemato Oncologist, Prathima Cancer Institute. Director, Chief Medical Oncologist and Hemato Oncologist at Prathima Cancer Institute.</li></ul></section></noscript>
 </body>
