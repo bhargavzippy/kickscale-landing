@@ -281,6 +281,12 @@ html.js-motion .route.in .st{opacity:1;transition:opacity .4s var(--e-out) var(-
 .facts dd{margin:2px 0 0;font-size:clamp(15px,1.15vw,17px);font-weight:400;color:#fff}
 #about{align-items:center}
 @media (max-width:760px){.tl{columns:2 140px;column-gap:18px;font-size:14px;line-height:1.35}.tl li{padding:2px 0}.tlist{gap:20px;padding-bottom:32px}.facts dl{grid-template-columns:1fr 1fr;column-gap:16px}.facts dl div{padding:7px 0}}
+/* reduced motion (11 Dec): no pin. The stage is two plain screens in the page flow: hero, then the room with the homes. Nothing holds, nothing moves */
+body.rmo .stage{position:relative;height:200vh;height:200svh}
+body.rmo #view,body.rmo #tower{height:50%}
+body.rmo #room::before{display:none}
+body.rmo .shade{bottom:50%;height:17%}
+body.rmo #view{z-index:1}body.rmo #head{z-index:2}body.rmo #tower{z-index:3}body.rmo .tscrim,body.rmo #script,body.rmo .shade,body.rmo #build,body.rmo #para{z-index:4} /* the room plate reaches above its screen: the hero screen stays on top of it */
 .phone #room::before{display:none} /* phone GPU memory (R4): same flat --room-top the stage background already paints above the plate */
 .phone .card{will-change:auto} /* phone GPU memory (R4): the cards paint into the stage layer instead of 4 own layers */
 @media (prefers-reduced-motion:reduce){.trk{scroll-behavior:auto}}
@@ -568,10 +574,10 @@ const box = (el, x, y) => { el.style.left = x + 'px'; el.style.top = y + 'px'; }
 function size(el, x, y, w, h) { box(el, x, y); el.style.width = w + 'px'; el.style.height = h + 'px'; }
 
 function layout() {
-  const W = innerWidth, H = stage.clientHeight, phone = H > 1.15 * W;
+  const rmo = RM.matches; document.body.classList.toggle('rmo', rmo);
+  const W = innerWidth, H = stage.clientHeight / (rmo ? 2 : 1), phone = H > 1.15 * W;
   const s = phone ? Math.min(W / 390, H / 700, 1.9) : clamp(Math.min(W / 1440, H / 900), .62, 1.35);
-  root.style.setProperty('--s', s); root.style.setProperty('--travel', 3.4 * H + 'px');
-  story.style.height = H + 3.4 * H + 'px';
+  root.style.setProperty('--s', s); // travel: set at the end of layout, once the card beats are known (live timeline only, no idle segments)
   document.body.classList.toggle('phone', phone); document.body.classList.toggle('short', !phone && H < 620);
   const P = PLATE, sc = Math.max(W / P.W, H / P.H), pw = P.W * sc, ph = P.H * sc, ox = (W - pw) / 2, oy = (H - ph) / 2;
   size(heroImg, ox, oy, pw, ph); size(towerCv, ox + TB.x * sc, oy + TB.y * sc, TB.w * sc, TB.h * sc);
@@ -663,11 +669,20 @@ function layout() {
   const gyL = g.y - oy, ext = v => Math.max(0, Math.ceil(v / sEnd) + 4) + 'px';
   root.style.setProperty('--ext-t', ext(gyEnd - gyL * sEnd));
   const pb = gyEnd + (ph - gyL) * sEnd;
-  roomBg = `linear-gradient(var(--room-top) ${pb}px, var(--room-floor) ${pb}px, var(--room-floor-2) ${pb + 900 * sEnd}px, var(--room-floor-3))`; bgNow = null;
+  const pbg = pb + (rmo ? H : 0); roomBg = `linear-gradient(var(--room-top) ${pbg}px, var(--room-floor) ${pbg}px, var(--room-floor-2) ${pbg + 900 * sEnd}px, var(--room-floor-3))`; bgNow = null;
+  if (rmo) { // reduced motion: the room window opens on the towers: the hero plate as a stage background (no extra layer; a picture layer here hung the renderer at DPR3)
+    const bw = Math.max(W, H * PLATE.W / PLATE.H), bh = bw * PLATE.H / PLATE.W;
+    roomBg = `url("${heroImg.currentSrc || heroImg.src}") ${(W - bw) / 2}px ${H + (H - bh) / 2}px / ${bw}px ${bh}px no-repeat, ` + roomBg.replace('var(--room-top)', 'var(--sky)'); }
   root.style.setProperty('--ext-s', ext((W - pw * sEnd) / 2));
   $('tscrim').style.height = Math.max(0, sInkTop - 6 * s) + 'px';
   $('rscrim').style.height = (phone ? navBottom + 20 : Math.max(120 * s, navBottom + 30 * s)) + 'px';
-  Object.assign(Lx, { W, H, phone, s, sc, ox, oy, pw, ph, g, sEnd, gyEnd, navBottom, paraX, paraY, scriptX, scriptY, pos, cardW: cw(),
+  // 11 Dec (Bhargav, 'the blank scroll'): the timeline had idle stretches where scrolling moved nothing (after the push until the room
+  // appears, 8.35-8.97; pull-back end to first card, 11.1-11.2; after the last card lands to release, 12.75-13.4). The scroll now runs
+  // only through the live beats, and the pinned height shrinks by the same share, so each beat keeps its old scroll length.
+  const cEnd = Math.max(...pos.map(p => (p.row ? 12.75 : 12.5) + p.d * .7)), beats = [[6.8, 7.42], [7.5, 8.35], [8.97, 11.1], [11.2, cEnd]];
+  const live = beats.reduce((a, [x, y]) => a + y - x, 0), tr = rmo ? H : 3.4 * H * live / 6.6;
+  root.style.setProperty('--travel', tr + 'px'); story.style.height = H + tr + 'px';
+  Object.assign(Lx, { seg: beats, live, W, H, phone, s, sc, ox, oy, pw, ph, g, sEnd, gyEnd, navBottom, paraX, paraY, scriptX, scriptY, pos, cardW: cw(),
     capTop, cap, inkLeft, wordW, sInkLeft, sInkTop, sInkW, sInkH, gapL, gapR, towerL: ox + P.tower.capBand[0] * sc, towerR: ox + P.tower.capBand[1] * sc });
 }
 
@@ -677,16 +692,17 @@ const startIntro = () => { if (t0 === null) t0 = performance.now(); };
 setTimeout(startIntro, 3500);
 const fontsReady = Promise.all(['330 100px Outfit', '100px "Pinyon Script"', '300 16px Poppins', '400 16px Poppins', '500 16px Poppins', '600 16px Poppins'].map(f => document.fonts.load(f)));
 fontsReady.then(() => { layout(); return heroImg.decode ? heroImg.decode().catch(() => {}) : 0; }).then(() => { if (heroImg.complete && heroImg.naturalWidth) cutTower(); else heroImg.addEventListener('load', cutTower, { once: true }); startIntro(); });
-layout(); addEventListener('resize', layout);
+layout(); addEventListener('resize', layout); RM.addEventListener('change', layout);
 
 
 function frame(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   const { W, H, s, g, sEnd, gyEnd, ox, oy, sc } = Lx, rm = RM.matches;
   const r = story.getBoundingClientRect(), pT = clamp(-r.top / (story.offsetHeight - H));
-  if (rm) pCur = pT >= .5 ? 1 : 0;
+  if (rm) pCur = 0; // reduced motion: the hero screen stays the hero; the room screen below is drawn at its end state (see the end of frame)
   else { pCur += (pT - pCur) * (1 - Math.exp(-dt / (pT >= 1 ? .06 : .187))); if (Math.abs(pT - pCur) < 1e-4) pCur = pT; } // R6b: once the stage is at or past its release, catch up fast so the cards are never mid-slide as it scrolls away
-  const T = 6.8 + pCur * 6.6, I = rm ? 99 : (t0 === null ? 0 : (now - t0) / 1000);
+  let u = pCur * Lx.live, T = Lx.seg[0][0]; for (const [x, y] of Lx.seg) { T = x + Math.min(u, y - x); u -= y - x; if (u <= 0) break; } // pCur -> time over the live beats only
+  const I = rm ? 99 : (t0 === null ? 0 : (now - t0) / 1000);
   // R8 root fix (drift on scroll-out f_10, ghost word on scroll back up f_20, unpainted cards): the sticky stage scrolls with the page only
   // at the two ends of the story (top, and release). There nothing animates, so every moving layer drops will-change and paints into the
   // stage's one layer: the stage moves as ONE picture. Headed GPU Chrome under load drew the separate layers at different scroll offsets.
@@ -711,20 +727,25 @@ function frame(now) {
   const vt = `translate(${rcx}px,${rb}px) scale(${push}) translate(${-rcx}px,${-rb}px) translate(${rcx}px,${rcy + panY}px) scale(${kc * panScale}) translate(${-W / 2}px,${-H / 2}px)`;
   view.style.transform = towerL.style.transform = vt;
   const inner = `translateY(${(rise * H - panY) / panScale}px)`; heroImg.style.transform = towerCv.style.transform = inner;
-  room.style.visibility = showRoom ? 'visible' : 'hidden';
-  const bg = showRoom ? roomBg : ''; if (bg !== bgNow) { bgNow = bg; stage.style.background = bg; }
+  room.style.visibility = showRoom || (rm && keyed) ? 'visible' : 'hidden';
+  const bg = showRoom || rm ? roomBg : ''; if (bg !== bgNow) { bgNow = bg; stage.style.background = bg; }
   room.style.transform = `translate(${g.x}px,${gy}px) scale(${S}) translate(${-g.x + ox}px,${-g.y + oy}px)`;
   head.style.transform = `translateY(${wRise + panY + 25 * s * eW}px)`; head.style.opacity = 1 - eW;
   script.style.transform = `translate(${Lx.scriptX}px,${Lx.scriptY + sRise + panY + 25 * s * eS}px)`; script.style.opacity = 1 - eS;
   const bo = bIn * (1 - eB), by = 18 * s * (1 - bIn) + 25 * s * eB;
   build.style.opacity = bo; build.style.transform = `translateY(${by}px)`;
   para.style.opacity = bo; para.style.transform = `translate(${Lx.paraX}px,${Lx.paraY + by}px)`; para.style.left = '0'; para.style.top = '0';
-  shade.style.opacity = bo; $('tscrim').style.opacity = bo; $('rscrim').style.opacity = showRoom ? q : 0;
+  shade.style.opacity = bo; $('tscrim').style.opacity = bo; $('rscrim').style.opacity = rm ? 1 : showRoom ? q : 0;
   for (let i = 0; i < 4; i++) { const p = Lx.pos[i], c = cards[i]; if (!p) continue;
     const a = (p.row ? 11.45 : 11.2) + p.d * .7, b = (p.row ? 12.75 : 12.5) + p.d * .7, // R6b: every card lands by pCur .9, so the stage holds the full set for the last tenth of its travel before it releases
        e = rm ? (pCur >= 1 ? 1 : 0) : seg(T, a, b, E.card);
     const sx = p.side < 0 ? -(Lx.cardW + 40) : W + 40;
     c.style.transform = `translate(${lerp(sx, p.x, e)}px,${p.y}px)`; }
+  if (rm) { // second screen, one viewport below the hero: room at its end scale, cards in place, no animation
+    room.style.transform = `translate(${g.x}px,${gyEnd + H}px) scale(${sEnd}) translate(${-g.x + ox}px,${-g.y + oy}px)`;
+    const rs = $('rscrim'); rs.style.transform = `translateY(${H}px)`;
+    for (let i = 0; i < 4; i++) { const p = Lx.pos[i]; if (p) cards[i].style.transform = `translate(${p.x}px,${p.y + H}px)`; } }
+  else $('rscrim').style.transform = '';
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -757,7 +778,8 @@ function ytFrame(box, title) {
 function openFilm() { ytFrame(lbF, D.name); lb.hidden = false; document.body.classList.add('lock'); lbX.focus(); }
 function closeFilm() { if (lb.hidden) return; lbF.replaceChildren(); lb.hidden = true; document.body.classList.remove('lock'); play.focus(); }
 if (PLATE.film) play.addEventListener('click', openFilm);
-else { play.removeAttribute('aria-haspopup'); play.setAttribute('aria-label', 'Watch the ' + D.name + ' film on the My Home page, opens a new tab'); play.addEventListener('click', () => open(D.filmUrl, '_blank', 'noopener')); } // no YouTube film for this project lbX.addEventListener('click', closeFilm);
+else { play.removeAttribute('aria-haspopup'); play.setAttribute('aria-label', 'Watch the ' + D.name + ' film on the My Home page, opens a new tab'); play.addEventListener('click', () => open(D.filmUrl, '_blank', 'noopener')); } // no YouTube film for this project
+lbX.addEventListener('click', closeFilm);
 lb.addEventListener('click', e => { if (e.target === lb) closeFilm(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeFilm(); else if (e.key === 'Tab' && !lb.hidden) { e.preventDefault(); lbX.focus(); } });
 
