@@ -1,0 +1,120 @@
+/* TTPL hero: hub triptych + project variant. Picasso, 11 Dec 2026. Spec: ttpl-three-projects/DESIGN.txt
+   Rules kept: no backdrop blur, no 3D, photos never move, only transform/opacity animate, min text 12px. */
+:root{
+  --t-navy:#14213D;--t-navy-2:#0C1528;--t-gold:#B08A1C;--t-gold-ink:#7A5E0E;--t-gold-2:#E3B53C;
+  --t-stone:#F6F2EA;--t-paper:#FFFFFF;--t-line:#E4DDCF;--t-muted:#545A6B;--t-on-dark:#F6F2EA;
+  --p-sayuk:#2B3A67;--p-avali:#2F5D4A;--p-akrida:#A24A2A;
+  --t-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --t-sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --t-ease:cubic-bezier(.22,1,.36,1);
+  --t-hdr:64px;
+}
+@media (max-width:719px){:root{--t-hdr:56px}}
+
+.t-hero{height:calc(100svh - var(--t-hdr));min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr);
+  background:var(--t-stone);color:var(--t-navy);font-family:var(--t-sans);overflow:hidden}
+
+/* a) title strip */
+.t-strip{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding:clamp(14px,2.4vh,32px) clamp(16px,3vw,56px) clamp(12px,2vh,28px)}
+.t-label{display:block;font:600 12px/1.3 var(--t-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--t-gold-ink);margin:0 0 6px}
+.t-h1{font:400 clamp(28px,3.4vw,72px)/1.02 var(--t-serif);letter-spacing:-.01em;margin:0}
+.t-hero--project .t-h1{font-size:clamp(36px,5.2vw,96px)}
+.t-jv{font:400 clamp(13px,1vw,16px)/1.45 var(--t-sans);color:var(--t-muted);margin:0;max-width:46ch;text-align:right}
+
+/* b) triptych */
+.t-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;min-height:0}
+.t-panel{position:relative;overflow:hidden;min-height:0;background:var(--t-navy-2);color:var(--t-on-dark);border-radius:2px;isolation:isolate}
+.t-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.t-panel[data-p="sayuk"] img{object-position:50% 40%}
+.t-panel[data-p="avali"] img{object-position:48% 45%}
+.t-panel[data-p="akrida"] img{object-position:100% 40%}
+.t-scrim,.t-scrim2{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.t-scrim{background:linear-gradient(to top,rgba(12,21,40,.88) 0%,rgba(12,21,40,.55) 34%,rgba(12,21,40,0) 62%)}
+.t-scrim2{background:linear-gradient(to top,rgba(12,21,40,.35),rgba(12,21,40,.1));opacity:0;transition:opacity .24s var(--t-ease)}
+
+.t-cap{position:absolute;inset:0;padding:clamp(16px,2.2vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.t-place{font:600 12px/1.3 var(--t-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--t-gold-2)}
+.t-name{font:400 clamp(28px,3.1vw,60px)/1.02 var(--t-serif);margin:0}
+.t-name a{color:inherit;text-decoration:none}
+.t-name a::after{content:"";position:absolute;inset:0;z-index:0}           /* whole panel is the link */
+.t-name a:focus-visible{outline:none}
+.t-panel:has(.t-name a:focus-visible){outline:3px solid var(--t-gold-2);outline-offset:-3px}
+.t-rule{display:block;width:72px;height:3px;background:var(--acc,var(--t-gold-2));transform-origin:left;transform:scaleX(.556);transition:transform .24s var(--t-ease)}
+.t-panel[data-p="sayuk"]{--acc:#8EA2E0}.t-panel[data-p="avali"]{--acc:#86C2A6}.t-panel[data-p="akrida"]{--acc:#E59A72}
+.t-facts{font:400 clamp(14px,.95vw,16px)/1.5 var(--t-sans);margin:0;opacity:.92}
+.t-facts .s{display:none}
+.t-nums{display:none}
+.t-also{display:none}
+.t-acts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px;position:relative;z-index:1}
+.t-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;
+  background:var(--t-stone);color:var(--t-navy);font:600 15px/1 var(--t-sans);text-decoration:none;transition:transform .12s var(--t-ease)}
+.t-btn:active{transform:scale(.97)}
+.t-btn:focus-visible,.t-more:focus-visible{outline:3px solid var(--t-gold-2);outline-offset:3px}
+.t-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--t-on-dark);font:500 15px/1 var(--t-sans);text-decoration:none}
+.t-more i{display:inline-block;font-style:normal;transition:transform .24s var(--t-ease)}
+
+@media (hover:hover){
+  .t-panel:hover .t-scrim2{opacity:1}
+  .t-panel:hover .t-rule{transform:none}
+  .t-panel:hover .t-more i{transform:translateX(4px)}
+}
+.t-panel:focus-within .t-rule{transform:none}
+
+/* phone: three stacked rows */
+@media (max-width:719px){
+  .t-strip{display:block}
+  .t-h1{font-size:28px}
+  .t-jv{text-align:left;margin-top:6px;font-size:13px}
+  .t-tri{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+  .t-panel[data-p="akrida"] img{object-position:50% 45%}
+  .t-panel[data-p="akrida"] .t-scrim{background:linear-gradient(to right,rgba(12,21,40,.92) 0%,rgba(12,21,40,.66) 58%,rgba(12,21,40,.2) 100%)}
+  .t-scrim{background:linear-gradient(to right,rgba(12,21,40,.86) 0%,rgba(12,21,40,.5) 52%,rgba(12,21,40,.05) 100%)}
+  .t-cap{gap:6px;padding:14px 16px;padding-right:150px}
+  .t-name{font-size:26px}
+  .t-rule{display:none}
+  .t-facts{font-size:13px}
+  .t-facts .l{display:none}.t-facts .s{display:inline}
+  .t-acts{position:absolute;right:14px;bottom:14px;margin:0}
+  .t-more{display:none}
+  .t-btn{font-size:14px;padding:0 16px}
+}
+
+/* project variant: the chosen project large, the other two small beside it */
+.t-hero--project .t-tri{grid-template-columns:minmax(0,3fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+.t-hero--project .t-panel.is-main{grid-column:1;grid-row:1 / 3}
+.t-hero--project .t-panel:not(.is-main){grid-column:2}
+.t-hero--project .is-main .t-name{font-size:0;line-height:0;margin:0}   /* H1 already says the name; the link stays for the whole panel */
+.t-hero--project .is-main .t-facts{display:none}
+.t-hero--project .is-main .t-nums{display:flex;gap:clamp(20px,3vw,56px);margin:0;padding:0;list-style:none}
+.t-nums li{display:flex;flex-direction:column;gap:4px;font:500 12px/1.3 var(--t-sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(246,242,234,.86)}
+.t-nums b{font:500 clamp(28px,2.6vw,48px)/1 var(--t-serif);letter-spacing:0;text-transform:none;color:var(--t-on-dark);font-variant-numeric:tabular-nums}
+.t-hero--project .t-panel:not(.is-main) .t-facts,
+.t-hero--project .t-panel:not(.is-main) .t-btn,
+.t-hero--project .t-panel:not(.is-main) .t-rule{display:none}
+.t-hero--project .t-panel:not(.is-main) .t-also{display:block;font:600 12px/1.3 var(--t-sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(246,242,234,.8)}
+.t-hero--project .t-panel:not(.is-main) .t-place{display:none}
+.t-hero--project .t-panel:not(.is-main) .t-name{font-size:clamp(22px,1.8vw,34px)}
+.t-hero--project .t-panel:not(.is-main) .t-cap{padding:clamp(14px,1.4vw,24px);gap:6px}
+@media (max-width:719px){
+  .t-hero--project .t-h1{font-size:38px}
+  .t-hero--project .t-tri{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,62fr) minmax(0,38fr)}
+  .t-hero--project .t-panel.is-main{grid-column:1 / 3;grid-row:1}
+  .t-hero--project .t-panel:not(.is-main){grid-column:auto;grid-row:2}
+  .t-hero--project .is-main .t-cap{padding-right:16px}
+  .t-hero--project .is-main .t-acts{position:static}
+  .t-hero--project .is-main .t-nums{gap:18px;flex-wrap:wrap}
+  .t-hero--project .t-panel:not(.is-main) .t-cap{padding:12px}
+  .t-hero--project .t-panel:not(.is-main) .t-more{display:none}
+  .t-hero--project .t-panel:not(.is-main) .t-name{font-size:20px}
+  .t-hero--project .t-panel:not(.is-main) .t-scrim{background:linear-gradient(to top,rgba(12,21,40,.88),rgba(12,21,40,.2) 70%)}
+}
+
+/* entrance (JS adds .t-js before first paint; .t-in one frame later). Photos are never part of it. */
+.t-js .t-strip,.t-js .t-cap{opacity:0;transform:translateY(24px)}
+.t-js.t-in .t-strip,.t-js.t-in .t-cap{opacity:1;transform:none;transition:opacity .7s var(--t-ease),transform .7s var(--t-ease);transition-delay:calc(var(--i,0) * 80ms)}
+@media (prefers-reduced-motion:reduce){
+  .t-js .t-strip,.t-js .t-cap{opacity:1;transform:none}
+  .t-hero *{transition:none!important}
+}
+

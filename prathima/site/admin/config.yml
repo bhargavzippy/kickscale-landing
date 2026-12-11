@@ -499,7 +499,7 @@ collections:
                     label: "Short line under the heading"
                     required: false
                     hint: "One or two sentences. About 25 words at most."
-                    widget: "string"
+                    widget: "text"
                 summary: "{{fields.year}}"
           - name: "usp"
             label: "Numbers part"
@@ -965,7 +965,7 @@ collections:
                     label: "Short line under the heading"
                     required: false
                     hint: "One or two sentences. About 25 words at most."
-                    widget: "string"
+                    widget: "text"
                   - name: "source_ref"
                     label: "Office note (hidden)"
                     widget: "hidden"
@@ -1090,7 +1090,7 @@ collections:
                 label: "Short line under the heading"
                 required: false
                 hint: "One or two sentences. About 25 words at most."
-                widget: "string"
+                widget: "text"
               - name: "source"
                 label: "Office note (hidden)"
                 widget: "hidden"
@@ -2666,7 +2666,7 @@ collections:
                     hint: "A page on this site such as /hospitals/, or a full web address starting with https://"
                     widget: "string"
           - name: "ttpl"
-            label: "TTPL, My Home Sayuk"
+            label: "Ttpl (group data)"
             widget: "object"
             collapsed: true
             fields:
@@ -2700,7 +2700,7 @@ collections:
                     label: "Opening sentence"
                     required: false
                     hint: "One or two sentences under the main heading."
-                    widget: "string"
+                    widget: "text"
                   - name: "primary"
                     label: "Top of page"
                     widget: "object"
@@ -5500,7 +5500,7 @@ collections:
                             label: "Short line under the heading"
                             required: false
                             hint: "One or two sentences. About 25 words at most."
-                            widget: "string"
+                            widget: "text"
                           - name: "href"
                             label: "Link goes to"
                             required: false
