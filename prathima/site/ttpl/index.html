@@ -45,11 +45,11 @@ a{color:inherit;text-decoration:none}
 .lb .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:300 26px/1 Poppins,system-ui,sans-serif;cursor:pointer}
 body.lock,html.lock{overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.nav.solid::before{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--navb) + 10px);background:rgba(21,31,63,.88);backdrop-filter:blur(10px)}
+.nav.solid::before{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--navb) + 10px);background:rgba(21,31,63,.94)} /* R7: no backdrop-filter in the fixed nav. In GPU Chrome (Mac, DPR 2) the band's and the pill's backdrop-filters over the moving stage layers left the logo, the pill words, the CTA and the window view under the nav undrawn after a trackpad scroll (reproduced headed, gone without them) */
 .logo{display:flex;flex-direction:column;line-height:1.05}
 .logo b{font-weight:600;font-size:max(14px,calc(22px*var(--s)*var(--lf,1)));letter-spacing:.12em}
 .logo small{font-weight:400;font-size:max(11px,calc(10px*var(--s)));letter-spacing:.3em;opacity:.8;margin-top:2px}
-.pill{display:flex;gap:calc(4px*var(--s));padding:calc(5px*var(--s));border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px)}
+.pill{display:flex;gap:calc(4px*var(--s));padding:calc(5px*var(--s));border-radius:999px;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)),rgba(16,22,48,.38);border:1px solid rgba(255,255,255,.35)}
 .pill a{font-size:max(11px,calc(15px*var(--s)));padding:calc(10px*var(--s)) calc(20px*var(--s));line-height:1.1;border-radius:999px}
 .pill a[aria-current]{background:#fff;color:var(--ink)}
 .cta{background:#fff;color:var(--ink);border-radius:999px;font-size:max(11px,calc(15px*var(--s)));padding:calc(12px*var(--s)) calc(21px*var(--s));line-height:1.1}
@@ -412,10 +412,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <div class="rscrim" id="rscrim"></div>
     <div class="L" id="build"><button class="thumb" id="play" type="button" aria-label="Play video" aria-haspopup="dialog"><svg viewBox="0 0 34 38"><path d="M4 5.5C4 2.4 7.3.6 9.9 2.2l20.5 12.9c2.5 1.6 2.5 5.2 0 6.8L9.9 34.8C7.3 36.4 4 34.6 4 31.5z" fill="#fff"/></svg></button><p>See it<br>for yourself.</p></div>
     <p class="L" id="para"><span>My Home Sayuk stands on 25.37 acres at Tellapur, Hyderabad, with</span> <span>12 towers of G+39 floors set around a green central courtyard.</span> <span>Choose a 2, 2.5 or 3 BHK home, from 1355 sft up to 2262 sft, and</span> <span>come and see it first. We will share prices and set up your visit.</span></p>
-    <article class="card" data-q="0" data-home="2bhk"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="2 BHK, view home">2 BHK</button></h3><span class="sub">The smallest plan</span></div><span class="price">Price on request</span></div><ul><li>1355 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
-    <article class="card" data-q="1" data-home="25bhk"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="2.5 BHK, view home">2.5 BHK</button></h3><span class="sub">Three bedrooms</span></div><span class="price">Price on request</span></div><ul><li>1573 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
-    <article class="card" data-q="2" data-home="3bhk"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="3 BHK, view home">3 BHK</button></h3><span class="sub">Three bathrooms</span></div><span class="price">Price on request</span></div><ul><li>1926 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
-    <article class="card" data-q="3" data-home="3bhkl"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="3 BHK Large, view home">3 BHK Large</button></h3><span class="sub">The largest plan</span></div><span class="price">Price on request</span></div><ul><li>2262 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+    <article class="card" data-q="0" data-home="2bhk"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="2 BHK, view home">2 BHK</button></h3><span class="sub">2 bed, 2 bath</span></div><span class="price">Price on request</span></div><ul><li>1355 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+    <article class="card" data-q="1" data-home="25bhk"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="2.5 BHK, view home">2.5 BHK</button></h3><span class="sub">3 bed, 2 bath</span></div><span class="price">Price on request</span></div><ul><li>1573 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+    <article class="card" data-q="2" data-home="3bhk"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="3 BHK, view home">3 BHK</button></h3><span class="sub">3 bed, 3 bath</span></div><span class="price">Price on request</span></div><ul><li>1926 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+    <article class="card" data-q="3" data-home="3bhkl"><div class="ph"><i>Artist's impression</i><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="#1d2440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="row"><div><h3><button class="open" type="button" aria-haspopup="dialog" aria-controls="home-dlg" aria-label="3 BHK Large, view home">3 BHK Large</button></h3><span class="sub">2 dress areas</span></div><span class="price">Price on request</span></div><ul><li>2262 sft</li><li>G+39</li></ul><span class="more" aria-hidden="true">View home<svg viewBox="0 0 12 12"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
   </div>
 </section>
 
@@ -693,7 +693,7 @@ function frame(now) {
   const { W, H, s, g, sEnd, gyEnd, ox, oy, sc } = Lx, rm = RM.matches;
   const r = story.getBoundingClientRect(), pT = clamp(-r.top / (story.offsetHeight - H));
   if (rm) pCur = pT >= .5 ? 1 : 0;
-  else { pCur += (pT - pCur) * (1 - Math.exp(-dt / .187)); if (Math.abs(pT - pCur) < 1e-4) pCur = pT; }
+  else { pCur += (pT - pCur) * (1 - Math.exp(-dt / (pT >= 1 ? .06 : .187))); if (Math.abs(pT - pCur) < 1e-4) pCur = pT; } // R6b: once the stage is at or past its release, catch up fast so the cards are never mid-slide as it scrolls away
   const T = 6.8 + pCur * 6.6, I = rm ? 99 : (t0 === null ? 0 : (now - t0) / 1000);
 
   // intro
@@ -725,7 +725,8 @@ function frame(now) {
   para.style.opacity = bo; para.style.transform = `translate(${Lx.paraX}px,${Lx.paraY + by}px)`; para.style.left = '0'; para.style.top = '0';
   shade.style.opacity = bo; $('tscrim').style.opacity = bo; $('rscrim').style.opacity = showRoom ? q : 0;
   for (let i = 0; i < 4; i++) { const p = Lx.pos[i], c = cards[i]; if (!p) continue;
-    const a = (p.row ? 11.55 : 11.25) + p.d, b = (p.row ? 13.3 : 13.1) + p.d, e = rm ? (pCur >= 1 ? 1 : 0) : seg(T, a, b, E.card);
+    const a = (p.row ? 11.45 : 11.2) + p.d * .7, b = (p.row ? 12.75 : 12.5) + p.d * .7, // R6b: every card lands by pCur .9, so the stage holds the full set for the last tenth of its travel before it releases
+       e = rm ? (pCur >= 1 ? 1 : 0) : seg(T, a, b, E.card);
     const sx = p.side < 0 ? -(Lx.cardW + 40) : W + 40;
     c.style.visibility = e > 0 ? 'visible' : 'hidden'; c.style.transform = `translate(${lerp(sx, p.x, e)}px,${p.y}px)`; }
   nav.classList.toggle('solid', -r.top > story.offsetHeight - H * .6);
@@ -866,16 +867,16 @@ form.addEventListener('submit', submitBooking);
 // home popup: one native dialog filled per home type; images are created only when it opens
 const IMG = (n, w, h) => ({ n, w, h });
 const HOMES = {
-  '2bhk':  { t: '2 BHK', sub: 'The smallest plan', size: '1355 sft', preset: '2 BHK, 1355 sft', plan: ['plan-2bhk', 843, 1541, 1872],
+  '2bhk':  { t: '2 BHK', sub: '2 bed, 2 bath', size: '1355 sft', preset: '2 BHK, 1355 sft', plan: ['plan-2bhk', 843, 1541, 1872],
     lines: ['Carpet area 915 sft', 'Master bedroom and one more bedroom', 'Two bathrooms', 'Drawing, dining and kitchen', 'Puja room, utility and sit out', 'East or West facing'],
     g: [['home-03', 'Drawing room'], ['home-06', 'Master bedroom'], ['home-10', 'Guest bedroom']] },
-  '25bhk': { t: '2.5 BHK', sub: 'Three bedrooms', size: '1573 sft', preset: '2.5 BHK, 1573 sft', plan: ['plan-25bhk', 990, 1670, 1728],
+  '25bhk': { t: '2.5 BHK', sub: '3 bed, 2 bath', size: '1573 sft', preset: '2.5 BHK, 1573 sft', plan: ['plan-25bhk', 990, 1670, 1728],
     lines: ['Carpet area 1075 sft', 'Master bedroom and two more bedrooms', 'Two bathrooms', 'Drawing, living and dining, kitchen', 'Puja room, utility and sit out', 'East or West facing'],
     g: [['home-12', 'Balcony view'], ['home-04', 'Drawing and dining'], ['home-09', "Children's bedroom"]] },
-  '3bhk':  { t: '3 BHK', sub: 'Three bathrooms', size: '1926 sft', preset: '3 BHK, 1926 sft', plan: ['plan-3bhk', 1024, 1651, 1650],
+  '3bhk':  { t: '3 BHK', sub: '3 bed, 3 bath', size: '1926 sft', preset: '3 BHK, 1926 sft', plan: ['plan-3bhk', 1024, 1651, 1650],
     lines: ['Carpet area 1335 sft', 'Master bedroom and two more bedrooms', 'Three bathrooms', 'Drawing, living and dining, kitchen', 'Puja room, utility and sit out', 'East or West facing'],
     g: [['home-07', 'Master bedroom'], ['home-05', 'Living area'], ['home-11', 'Guest bedroom']] },
-  '3bhkl': { t: '3 BHK Large', sub: 'The largest plan', size: '2262 sft', preset: '3 BHK, 2262 sft', plan: ['plan-3bhkl', 1002, 1714, 1752],
+  '3bhkl': { t: '3 BHK Large', sub: '2 dress areas', size: '2262 sft', preset: '3 BHK, 2262 sft', plan: ['plan-3bhkl', 1002, 1714, 1752],
     lines: ['Carpet area 1579 sft', 'Master bedroom and two more bedrooms', 'Three bathrooms, two dress areas', 'Drawing, living, dining and kitchen', 'Puja room, store, utility and balcony', 'East or West facing'],
     g: [['home-08', "Children's bedroom"], ['home-06', 'Master bedroom'], ['home-11', 'Guest bedroom']] }
 };
