@@ -4,364 +4,154 @@
 if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='sectors'}location.replace("/prathima/site/"+(id?id+'/':'')+(a?'#'+a:''))})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/prathima/site/img/brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/prathima/site/img/brand/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/prathima/site/img/brand/apple-touch-icon-180.png">
-<link rel="preload" href="/prathima/site/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/prathima/site/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-/* round 13 (Picasso M): theme by the visitor's IST clock, set before first paint. DAY 06:00-17:59, NIGHT 18:00-05:59.
-   ?theme=day|night wins. Re-checked every 5 min; a change crossfades (View Transition) and fires window 'pgtheme'. */
-(function(){var d=document.documentElement,q=(location.search.match(/[?&]theme=(day|night)/)||[])[1];
-function ist(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;
-p.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}
-function pick(){var m=ist();return{theme:q||(m>=360&&m<1080?'day':'night'),minutes:m,forced:!!q}}
-function apply(s,fade){var old=d.dataset.theme;window.__pgTheme=s;if(old===s.theme){dispatchEvent(new CustomEvent('pgtheme',{detail:s}));return}
-var set=function(){d.dataset.theme=s.theme};
-if(fade&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(set);else set();
-dispatchEvent(new CustomEvent('pgtheme',{detail:s}))}
-apply(pick(),false);setInterval(function(){apply(pick(),true)},300000)})();
-</script>
-<style>
-@font-face{font-family:"Newsreader";src:url(/prathima/site/fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
-html,body,#root{margin:0;background:#060B1A}
-html[data-theme=day],html[data-theme=day] body,html[data-theme=day] #root{background:#F4EEE0}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.9s}
-body{font-family:"Libre Franklin",system-ui,sans-serif}
-/* Locked fonts on the Overstory home without editing its file */
-#root .ovs-root{--ovs-sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ovs-serif:"Newsreader",Georgia,serif}
-</style>
-<title>Prathima Cancer Institute | Cancer Hospital, Warangal</title>
-<meta name="description" content="Prathima Cancer Institute, Warangal. Call 0870 691 3333 or 9345 108 108, or send an enquiry. Visit the institute's own website for more.">
+<meta name="theme-color" content="#14051A">
+<link rel="icon" href="/prathima/site/cancer-institute/img/favicon.png" type="image/png">
+<link rel="preload" href="/prathima/site/cancer-institute/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/prathima/site/cancer-institute/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/prathima/site/cancer-institute/video/hero-poster.jpg" as="image" fetchpriority="high" media="(orientation: landscape)"><link rel="preload" href="/prathima/site/cancer-institute/video/hero-portrait-poster.jpg" as="image" fetchpriority="high" media="(orientation: portrait)">
+<link rel="stylesheet" href="/prathima/site/cancer-institute/pci.css?v=202612120734">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("scrub","js-motion")</script>
+
+<title>Cancer Hospital in Warangal | Prathima Cancer Institute</title>
+<meta name="description" content="Prathima Cancer Institute, Warangal: cancer surgery, chemotherapy, radiation and PET-CT on one campus. 300 beds, NABH accredited. 24/7 helpline 93451 08108.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prathima Group">
-<meta property="og:title" content="Prathima Cancer Institute | Cancer Hospital, Warangal">
-<meta property="og:description" content="Prathima Cancer Institute, Warangal. Call 0870 691 3333 or 9345 108 108, or send an enquiry. Visit the institute's own website for more.">
-<meta property="og:image" content="/prathima/site/img/share/cancer-building-warangal-1280-1200x630.jpg">
+<meta property="og:title" content="Cancer Hospital in Warangal | Prathima Cancer Institute">
+<meta property="og:description" content="Prathima Cancer Institute, Warangal: cancer surgery, chemotherapy, radiation and PET-CT on one campus. 300 beds, NABH accredited. 24/7 helpline 93451 08108.">
+<meta property="og:image" content="/prathima/site/cancer-institute/img/01-2-building-elevation-1280.webp">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Prathima Cancer Institute building in Warangal">
 <meta name="twitter:card" content="summary_large_image">
-<script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Hospital","name":"Prathima Cancer Institute","url":"https://prathimacancerinstitute.com","telephone":["+919345108108","+919949499959","+918706913333","+918706913300"],"address":{"@type":"PostalAddress","streetAddress":"Arepally, Paidipally Road, Warangal 506006","addressCountry":"IN"},"parentOrganization":{"@id":"/prathima/site/#org","name":"Prathima Group"}},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
+<script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Hospital","MedicalOrganization"],"@id":"/prathima/site/cancer-institute/#hospital","name":"Prathima Cancer Institute","alternateName":"PCI Hospital","description":"Cancer hospital in Warangal with surgical, medical and radiation oncology, PET-CT, emergency care and hospice and palliative care. 300 beds and 7 operation theatres.","telephone":["+919345108108","+919949499959","+918706913300","+918706913333"],"email":"prathimacancerinstitute@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Arepally, Paidipally Road","addressLocality":"Warangal","postalCode":"506006","addressRegion":"Telangana","addressCountry":"IN"},"medicalSpecialty":["Oncologic","Gastroenterologic","Radiography","Emergency"],"numberOfBeds":300,"foundingDate":"2022-10-01","availableService":[{"@type":"MedicalTherapy","name":"Surgical oncology"},{"@type":"MedicalTherapy","name":"Chemotherapy and daycare"},{"@type":"MedicalTherapy","name":"Radiation oncology"},{"@type":"MedicalTherapy","name":"PET-CT and diagnostics"},{"@type":"MedicalTherapy","name":"Gastroenterology and endoscopy"},{"@type":"MedicalTherapy","name":"Hospice and palliative care"}],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"sameAs":["https://prathimacancerinstitute.com/","https://www.facebook.com/prathimacancerhospital","https://www.instagram.com/prathimacancerinstitute/","https://www.linkedin.com/company/prathima-cancer-institute/","https://twitter.com/PCIWarangal","https://www.youtube.com/@prathimacancerinstitute7003"],"parentOrganization":{"@id":"/prathima/site/#org","name":"Prathima Group"}},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
 <style>.pgf{position:fixed;z-index:70;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--pgf-lift,0px) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;transition:opacity .2s}.pgf[data-away]{opacity:0;visibility:hidden;pointer-events:none}.pgf-b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}.pgf-b svg{width:28px;height:28px}.pgf-wa{background:#25D366}.pgf-call{background:var(--pgf-call,#14213D)}.pgf-b:hover{transform:translateY(-2px)}.pgf-b:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--pgf-call,#14213D)}@media (max-width:767px){.pgf-b{width:52px;height:52px}.pgf-b svg{width:26px;height:26px}}@media (prefers-reduced-motion:reduce){.pgf,.pgf-b{transition:none}.pgf-b:hover{transform:none}}</style>
 </head>
-<body>
-<div id="root"><link rel="preload" as="image" href="/prathima/site/img/logos/cancer.webp"/><link rel="preload" as="image" imageSrcSet="/prathima/site/img/cancer/01-2--building-elevation-ph-640.webp 640w, /prathima/site/img/cancer/01-2--building-elevation-ph-1280.webp 1280w, /prathima/site/img/cancer/01-2--building-elevation-ph-1920.webp 1920w" imageSizes="(max-width: 760px) 100vw, 50vw" fetchPriority="high"/><style>
-.pgs-kit{padding-top:64px}
-/* R6c (9 Dec): every group and brand page runs edge to edge above 1280, with the home's gutter (--gut, 40px). The kit's 1200px --wrap is what made the narrow column. Phone and up to 1280 are untouched. */
-@media (min-width:1281px){.pgs-kit{--wrap:calc(100vw - 2 * var(--gut))}
- /* R7 (10 Dec): the column is wide now, so text keeps its own measure (about 70 characters a line); grids, cards and images use the full width */
- .pgs-kit p{max-width:34em}.pgs-kit .pk-state{max-width:30em}}
-.pgs-kit .pk-sec{scroll-margin-top:72px}
-.pgs-head{position:fixed;inset:0 0 auto 0;z-index:60;height:64px;display:flex;align-items:center;gap:16px;padding:0 22px;background:var(--pg-head-bg,rgba(250,247,240,.86));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 10%,transparent);color:var(--pg-head-ink,#14213D);font-family:"Libre Franklin",system-ui,sans-serif;box-sizing:border-box}
-.pgs-head a{color:inherit}
-.pgs-logo{display:flex;align-items:center;text-decoration:none;min-width:0}
-.pgs-logo img{height:40px;width:auto;display:block}
-.pgs-word{font:600 19px/1 Newsreader,Georgia,serif;letter-spacing:-.01em}
-.pgs-nav{margin-left:auto;display:flex;gap:4px;order:2}
-.pgs-cta{order:3;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--pg-head-ink,#14213D);color:var(--pg-page,#FAF7F0)!important;font-size:14.5px;font-weight:550;text-decoration:none;white-space:nowrap;transition:box-shadow .3s}
-.pgs-cta:hover{box-shadow:0 12px 30px -12px color-mix(in srgb,var(--pg-head-ink,#14213D) 70%,transparent)}
-.pgs-menu{order:4}
-.pgs-nav a,.pgs-back{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
-.pgs-nav a[aria-current]{color:var(--pg-accent-text,#B08A1C)}
-.pgs-back{margin-left:auto;border:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 20%,transparent)}
-.pgs-menu{display:none;margin-left:auto;border:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 20%,transparent);background:transparent;color:inherit;border-radius:999px;padding:10px 16px;font:600 15px/1 "Libre Franklin",sans-serif;cursor:pointer}
-.pgs-enq{max-width:640px;margin:0 auto;padding:48px 22px 110px;scroll-margin-top:72px;color:#14213D;font-family:"Libre Franklin",system-ui,sans-serif;box-sizing:border-box}
-.pgs-enq h2{font:500 32px/1.1 Newsreader,Georgia,serif;margin:0 0 14px}
-.pgc{display:grid;gap:10px;max-width:520px;font-family:"Libre Franklin",system-ui,sans-serif}
-.pgc *{box-sizing:border-box}
-.pgc label{display:grid;gap:4px;font-size:14px;font-weight:600}
-.pgc input,.pgc select,.pgc textarea{width:100%;font:16px/1.3 "Libre Franklin",sans-serif;padding:10px 12px;border:1px solid rgba(20,33,61,.25);border-radius:10px;background:#fff;color:#14213D}
-.pgc-tel{display:flex;align-items:center;gap:8px}
-.pgc-tel>span{font-weight:500}
-.pgc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pgc-note{margin:0;font-size:13px;opacity:.75}
-.pgc button{justify-self:start;border:0;border-radius:999px;background:#14213D;color:#FAF7F0;padding:13px 22px;font:600 15px/1 "Libre Franklin",sans-serif;cursor:pointer}
-.pgc-state{margin:0;font-weight:600;min-height:1.5em}
-.pgc-state[data-state="saved"]{color:#1d6b3a}
-.pgc-state[data-state="failed"]{color:#a1261b}
-@media (max-width:860px){
-  .pgs-menu{display:block;margin-left:0}
-  .pgs-cta{margin-left:auto;height:40px;padding:0 16px}
-  .pgs-nav{display:none;position:fixed;top:64px;left:0;right:0;flex-direction:column;padding:10px 14px 18px;background:var(--pg-page,#FAF7F0);border-bottom:1px solid color-mix(in srgb,var(--pg-head-ink,#14213D) 10%,transparent)}
-  .pgs-nav[data-open="true"]{display:flex}
-  .pgs-nav a{font-size:17px;padding:12px}
-  .pgs-head{padding:0 14px}
-  .pgs-back{font-size:14px;padding:9px 12px}
-  .pgs-logo img{max-width:52vw;object-fit:contain;object-position:left}
-}
-</style><div class="pgs-kit"><header class="pgs-head"><span class="pgs-logo"><img src="/prathima/site/img/logos/cancer.webp" alt="Prathima Cancer Institute" height="40"/></span><a class="pgs-back" href="/prathima/site/">Prathima Group</a></header><div class="pk" style="--bg:#F0FBF8;--ink:#0F2A2E;--acc:#0F766E;--soft:#FFFFFF;--night:#0F2A2E;--nink:#F0FBF8" data-brand="cancer-institute"><style>
-/* ONE scale for the whole site (round 5). Every page, the home sections and the Overstory hero read these.
-   Display sizes are capped (they stop growing near 1440), so 1920 and 2560 look like 1440 with more air. */
-:root{--fs-xs:13px;--fs-sm:14px;--fs-body:clamp(15px,calc(12.5px + .55vw),17px);--fs-lead:clamp(16px,calc(13px + .35vw),18px);
- --fs-h3:clamp(18px,calc(14px + .55vw),22px);--fs-h2:clamp(28px,calc(18px + 1.6vw),40px);--fs-h1:clamp(34px,calc(20px + 2.3vw),54px);
- --fs-num:clamp(34px,calc(20px + 1.8vw),46px);--fs-quote:clamp(22px,calc(14px + 1.3vw),32px);
- --sp-sec:clamp(64px,calc(30px + 5vw),112px);--sp-head:clamp(28px,3vw,44px);--wrap:1200px;--gut:clamp(20px,4vw,40px);--card-max:380px}
-@font-face{font-family:"Newsreader";src:url(/prathima/site/fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Libre Franklin";src:url(/prathima/site/fonts/libre-franklin-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
-/* round 9 (Picasso G): shared glass tokens. Light frosted glass, the hero header's family. Webby's enquiry form reads these. */
-:root{--pg-glass-bg:rgba(250,247,240,.74);--pg-glass-bg-2:rgba(251,246,234,.96);--pg-glass-line:rgba(255,255,255,.55);--pg-glass-hl:rgba(255,255,255,.75);
- --pg-glass-shadow:0 30px 80px -30px rgba(8,14,32,.5);--pg-glass-blur:18px;
- --pg-glass-navy:rgba(16,26,50,.62);--pg-glass-navy-2:rgba(255,255,255,.07);--pg-glass-navy-line:rgba(255,255,255,.14);
- /* round 11 (Picasso J): the night world carried down the page. Deep and lighter navy glass, cream type, rich gold, logo teal. */
- --pg-night-0:#060B1A;--pg-night-1:rgba(9,16,36,.9);--pg-night-2:rgba(18,30,62,.84);--pg-night-3:rgba(30,44,86,.72);
- --pg-night-line:rgba(224,194,65,.22);--pg-night-hl:rgba(255,240,200,.16);--pg-cream:#F6EEDC;--pg-cream-2:#E4DAC4;
- --pg-gold:#E0C241;--pg-gold-deep:#B08A1C;--pg-teal:#72C4CF;--pg-indigo:#393185;
- --pg-night-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 12px 30px -12px rgba(0,0,0,.5);
- /* speech bubble (B, Webby's presenter reads these): ivory bubble, navy ink, gold hairline, tail toward the speaker */
- --pg-bubble-bg:#FBF6EA;--pg-bubble-ink:#0E1A36;--pg-bubble-ink-2:#3A4562;--pg-bubble-line:1px solid #B08A1C;
- --pg-bubble-radius:22px;--pg-bubble-pad:clamp(14px,1.6vw,22px) clamp(16px,2vw,26px);--pg-bubble-max:min(440px,82vw);
- --pg-bubble-font:400 clamp(16px,calc(12px + .6vw),20px)/1.45 "Newsreader",Georgia,serif;
- --pg-bubble-name:600 11.5px/1 "Libre Franklin",system-ui,sans-serif;--pg-bubble-name-ink:#7A5A0A;
- --pg-bubble-shadow:0 24px 50px -18px rgba(0,0,0,.6),0 0 0 6px rgba(224,194,65,.08);
- --pg-bubble-tail:16px;--pg-bubble-ease:cubic-bezier(.22,1,.36,1);--pg-bubble-in:.35s}
-/* round 13 (Picasso M): SHARED SEMANTIC TOKENS. The whole site reads ONLY these. index.html sets <html data-theme> before first paint
-   by the IST clock (day 06:00 to 17:59). Night = the round 11/12 values, unchanged. Day = ivory and cream glass, navy ink, rich gold. */
-:root,:root[data-theme="night"]{color-scheme:dark;
- --pg-page:#060B1A;--pg-surface:rgba(9,16,36,.9);--pg-surface-2:rgba(18,30,62,.84);--pg-surface-3:rgba(30,44,86,.72);
- --pg-surface-line:rgba(224,194,65,.22);--pg-surface-hl:rgba(255,240,200,.16);
- --pg-surface-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 12px 30px -12px rgba(0,0,0,.5);--pg-blur:18px;
- --pg-ink:#F6EEDC;--pg-ink-2:#E4DAC4;--pg-ink-3:rgba(246,238,220,.74);
- --pg-accent:#E0C241;--pg-accent-text:#E0C241;--pg-accent-ink:#0E1A36;--pg-accent-2:#72C4CF;--pg-accent-2-text:#72C4CF;
- --pg-link:#E0C241;--pg-focus:#E0C241;--pg-glow:rgba(224,194,65,.18);
- --pg-backdrop-img:url(/prathima/site/img/city-vector/city-blur-128.webp);--pg-backdrop-veil:rgba(6,11,26,.55);
- --pg-head-bg:rgba(9,16,36,.78);--pg-head-ink:#F6EEDC;--pg-chip-bg:#FBF6EA;
- --pg-glow-2:rgba(57,49,133,.45);--pg-field:#fff;--pg-danger:#a1261b;--pg-road:#2C3D6E;--pg-bot-bg:#14213D;--pg-bot-ink:#FBF6EA;--pg-ink-muted:rgba(246,238,220,.62);--pg-enq-head:#FFFFFF}
-:root[data-theme="day"]{color-scheme:light;
- --pg-page:#F4EEE0;--pg-surface:rgba(255,252,245,.84);--pg-surface-2:rgba(250,243,227,.95);--pg-surface-3:rgba(255,255,255,.7);
- --pg-surface-line:rgba(138,106,18,.32);--pg-surface-hl:rgba(255,255,255,.95);
- --pg-surface-shadow:0 40px 90px -32px rgba(14,26,54,.42),0 14px 32px -14px rgba(14,26,54,.26);--pg-blur:18px;
- --pg-ink:#0E1A36;--pg-ink-2:#22304F;--pg-ink-3:#46506B;
- --pg-accent:#B08A1C;--pg-accent-text:#7A5A0A;--pg-accent-ink:#0E1A36;--pg-accent-2:#2C8C99;--pg-accent-2-text:#1B6873;
- --pg-link:#7A5A0A;--pg-focus:#0E1A36;--pg-glow:rgba(176,138,28,.16);
- --pg-backdrop-img:url(/prathima/site/img/city-vector/city-day-blur-128.webp);--pg-backdrop-veil:rgba(244,238,224,.5);
- --pg-head-bg:rgba(255,252,245,.82);--pg-head-ink:#0E1A36;--pg-chip-bg:#FFFFFF;
- --pg-glow-2:rgba(44,140,153,.08);--pg-field:#fff;--pg-danger:#a1261b;--pg-road:#2C3D6E;--pg-bot-bg:#0E1A36;--pg-bot-ink:#FBF6EA;--pg-ink-muted:#46506B;--pg-enq-head:#0E1A36;
- --pg-glass-bg:rgba(255,252,245,.86);--pg-glass-bg-2:rgba(255,253,248,.97);--pg-glass-line:rgba(138,106,18,.28);
- --pg-glass-shadow:0 30px 80px -30px rgba(14,26,54,.38);
- --pg-glass-navy:rgba(255,252,245,.8);--pg-glass-navy-2:rgba(14,26,54,.05);--pg-glass-navy-line:rgba(14,26,54,.14);
- --pg-bubble-shadow:0 24px 50px -18px rgba(14,26,54,.38),0 0 0 6px rgba(176,138,28,.1)}
-html{background:var(--pg-page)}
-.pk{--serif:"Newsreader",Georgia,serif;--sans:"Libre Franklin",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--r:28px;
- --line:color-mix(in oklab,var(--ink) 14%,transparent);--mute:color-mix(in oklab,var(--ink) 74%,var(--bg));
- background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.62 var(--sans);overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
-.pk *,.pk *::before,.pk *::after{box-sizing:border-box}
-/* site header (site/views.tsx) lines up with the content column on wide screens */
-header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
-.pk img{display:block;max-width:100%}
-:where(.pk) a{color:inherit}
-.pk :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-.pk-wrap{width:100%;max-width:calc(var(--wrap) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
-.pk-sec{padding:var(--sp-sec) 0;position:relative}
-.pk-h1,.pk-h2,.pk-h3{font-family:var(--serif);font-weight:500;letter-spacing:-.018em;margin:0;text-wrap:balance}
-.pk-h1{font-size:var(--fs-h1);line-height:1.05}
-.pk-h2{font-size:var(--fs-h2);line-height:1.1}
-.pk-h3{font-size:var(--fs-h3);line-height:1.22}
-.pk-h1 em,.pk-h2 em{font-style:italic;color:var(--acc)}
-.pk-eye{display:inline-flex;align-items:center;gap:12px;font:600 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 22px}
-.pk-eye::before{content:"";width:28px;height:1px;background:var(--acc)}
-.pk-lead{font-size:var(--fs-lead);line-height:1.55;color:var(--mute);max-width:36em;margin:22px 0 0}
-.pk-p{color:var(--mute);margin:0 0 1em;max-width:40em}
-.pk-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:var(--sp-head)}
-.pk-head .pk-p{margin:0}
+<body class="pg-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <nav class="nav-in" aria-label="Cancer Institute">
+    <a class="brand" href="/prathima/site/cancer-institute/" aria-label="Prathima Cancer Institute home"><img src="/prathima/site/cancer-institute/img/pci-logo-white.webp" alt="Prathima Cancer Institute" width="651" height="140"></a>
+    <ul class="links"><li><a href="/prathima/site/cancer-institute/" aria-current="page">Home</a></li><li><a href="/prathima/site/cancer-institute/about/">About</a></li><li><a href="/prathima/site/cancer-institute/specialities/">Specialities</a></li><li><a href="/prathima/site/cancer-institute/doctors/">Doctors</a></li><li><a href="/prathima/site/cancer-institute/patients/">Patients &amp; insurance</a></li><li><a href="/prathima/site/cancer-institute/contact/">Contact</a></li><li><a class="pg" href="/prathima/site/">Prathima Group</a></li></ul>
+    <div class="nav-r"><button class="pill pill-nav" type="button" data-book>Book an appointment</button><button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <ul class="menu" id="menu" hidden><li><a href="/prathima/site/cancer-institute/" aria-current="page">Home</a></li><li><a href="/prathima/site/cancer-institute/about/">About</a></li><li><a href="/prathima/site/cancer-institute/specialities/">Specialities</a></li><li><a href="/prathima/site/cancer-institute/doctors/">Doctors</a></li><li><a href="/prathima/site/cancer-institute/patients/">Patients &amp; insurance</a></li><li><a href="/prathima/site/cancer-institute/contact/">Contact</a></li><li><a class="pg" href="/prathima/site/">Prathima Group</a></li><li><button class="pill pill-l mq" type="button" data-book>Book an appointment</button></li></ul>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="track" data-track>
+  <div class="stage" data-stage>
+    <picture><source media="(orientation: portrait)" srcset="/prathima/site/cancer-institute/video/hero-portrait-poster.jpg"><img class="poster" src="/prathima/site/cancer-institute/video/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+    <video id="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" data-src="/prathima/site/cancer-institute/video/hero.mp4" data-src-p="/prathima/site/cancer-institute/video/hero-portrait.mp4"></video>
+    <div class="glow" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="boot" id="boot" aria-hidden="true"><span class="bar"><i id="bootBar"></i></span><p id="bootPct">LOADING 0%</p></div>
+  </div>
+  <div class="panels">
+    <div class="panel" data-panel="0">
+      <p class="eyebrow"><span>01</span>Prathima Cancer Institute, Warangal</p>
+      <h1 id="h1"><span class="sr">Prathima Cancer Institute, cancer hospital in Warangal. </span>Found early,<br>many cancers can be treated.</h1>
+      <p class="sub">A screening or a first visit to a cancer specialist is where it starts. We are here to help you take that step.</p>
+      <div class="cta"><button class="pill pill-l" type="button" data-book>Book an appointment</button></div>
+    </div>
+    <div class="panel" data-panel="1">
+      <p class="eyebrow"><span>02</span>One roof, one team</p>
+      <h2>Surgery, chemotherapy<br>and radiation, together.</h2>
+      <p class="sub">Surgical, medical and radiation oncologists work as one team in Warangal, with PET-CT, labs and a blood bank in the same campus.</p>
+      <div class="cta"><a class="pill pill-l" href="/prathima/site/cancer-institute/doctors/">Meet our doctors</a></div>
+    </div>
+    <div class="panel" data-panel="2">
+      <p class="eyebrow"><span>03</span>Day and night</p>
+      <h2>Care close to home,<br>at any hour.</h2>
+      <p class="sub">300 beds, 7 operation theatres and helplines that answer 24/7, so families do not have to travel far for cancer care.</p>
+      <div class="cta"><button class="pill pill-l" type="button" data-book>Book an appointment</button><a class="pill pill-g" href="tel:+919345108108" data-ev="call_click">Call 93451 08108</a></div>
+    </div>
+  </div>
+  </div>
+  <i class="meter" id="meter" aria-hidden="true"></i>
+</section><section class="walk" id="intro" aria-labelledby="intro-h">
+  <div class="walk-track" data-walk>
+  <div class="walk-stage">
+    <div class="walk-frames"><figure class="wf on" data-cap="Arrival, Arepally" style="--x:50%;--y:42%"><img src="/prathima/site/cancer-institute/img/building-warangal-1280.webp" srcset="/prathima/site/cancer-institute/img/building-warangal-640.webp 640w, /prathima/site/cancer-institute/img/building-warangal-1280.webp 1280w, /prathima/site/cancer-institute/img/building-warangal-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Prathima Cancer Institute building at dusk, Arepally, Warangal" loading="lazy" decoding="async"></figure><figure class="wf" data-cap="The institute" style="--x:62%;--y:40%"><img src="/prathima/site/cancer-institute/img/01-2-building-elevation-1280.webp" srcset="/prathima/site/cancer-institute/img/01-2-building-elevation-640.webp 640w, /prathima/site/cancer-institute/img/01-2-building-elevation-1280.webp 1280w, /prathima/site/cancer-institute/img/01-2-building-elevation-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Front of Prathima Cancer Institute with its sign" loading="lazy" decoding="async"></figure><figure class="wf" data-cap="Main entrance" style="--x:50%;--y:55%"><img src="/prathima/site/cancer-institute/img/03-2-building-elevation-1280.webp" srcset="/prathima/site/cancer-institute/img/03-2-building-elevation-640.webp 640w, /prathima/site/cancer-institute/img/03-2-building-elevation-1280.webp 1280w, /prathima/site/cancer-institute/img/03-2-building-elevation-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Main entrance porch of Prathima Cancer Institute" loading="lazy" decoding="async"></figure><figure class="wf" data-cap="Reception" style="--x:50%;--y:55%"><img src="/prathima/site/cancer-institute/img/04-5-main-reception-1280.webp" srcset="/prathima/site/cancer-institute/img/04-5-main-reception-640.webp 640w, /prathima/site/cancer-institute/img/04-5-main-reception-1280.webp 1280w, /prathima/site/cancer-institute/img/04-5-main-reception-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Main reception of Prathima Cancer Institute" loading="lazy" decoding="async"></figure><figure class="wf" data-cap="Patient lobby" style="--x:45%;--y:50%"><img src="/prathima/site/cancer-institute/img/08-lobby-1280.webp" srcset="/prathima/site/cancer-institute/img/08-lobby-640.webp 640w, /prathima/site/cancer-institute/img/08-lobby-1280.webp 1280w, /prathima/site/cancer-institute/img/08-lobby-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Patient waiting lobby at Prathima Cancer Institute" loading="lazy" decoding="async"></figure></div>
+    <div class="walk-shade" aria-hidden="true"></div>
+    <div class="wrap walk-in">
+      <div class="walk-copy"><p class="eye"><span>02</span>About the institute</p><h2 id="intro-h">Cancer care in Warangal, from the first test to recovery.</h2>
+        <p class="lead">Prathima Cancer Institute is a cancer hospital in Warangal, part of Prathima Group. It was opened on 1 October 2022 by the then Chief Minister of Telangana, Shri K. Chandrashekar Rao.</p><a class="more" href="/prathima/site/cancer-institute/about/">About the institute<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="walk-foot">
+        <p class="walk-cap" aria-hidden="true"><span class="n" data-walk-n>01 / 05</span><span data-walk-cap>Arrival, Arepally</span><span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i></span></p>
+        <ul class="wstats"><li><b data-count="300">300</b><span>Beds</span></li><li><b data-count="7">7</b><span>Operation theatres</span></li><li><b>24/7</b><span>Helplines and emergency care</span></li><li><b>NABH</b><span>Accredited hospital. NBEMS for DNB training</span></li></ul>
+      </div>
+    </div>
+  </div>
+  </div></section><section class="cat" id="care" aria-labelledby="care-h"><div class="wrap cat-head">
+  <div><p class="eye"><span>03</span>Treatment under one roof</p><h2 id="care-h">Every part of cancer treatment, in one place.</h2></div>
+  <div class="rail-nav"><button class="rbtn" type="button" data-rail-prev aria-label="Previous treatment"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" data-rail-next aria-label="Next treatment"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="more" href="/prathima/site/cancer-institute/specialities/">All specialities<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+  <ul class="rail" data-rail aria-label="Treatments"><li class="tc" id="surgery"><figure class="tc-pic"><img src="/prathima/site/cancer-institute/img/09-ot-1280.webp" srcset="/prathima/site/cancer-institute/img/09-ot-640.webp 640w, /prathima/site/cancer-institute/img/09-ot-1280.webp 1280w, /prathima/site/cancer-institute/img/09-ot-1920.webp 1920w" sizes="(max-width: 760px) 80vw, 360px" width="1920" height="1280" alt="Surgical oncology" loading="lazy" decoding="async" style="object-position:55% 50%"></figure>
+    <div class="tc-body"><span class="tc-n">01</span><h3>Surgical oncology</h3><div class="tc-more"><p>Cancer surgery by specialist onco-surgeons, including organ and limb preserving operations, in 7 operation theatres.</p><button class="pill pill-l pill-s" type="button" data-book data-concern="Surgery" data-msg="About: Surgical oncology.">Book for this</button></div></div></li><li class="tc" id="chemo"><figure class="tc-pic"><img src="/prathima/site/cancer-institute/img/icu-1280.webp" srcset="/prathima/site/cancer-institute/img/icu-640.webp 640w, /prathima/site/cancer-institute/img/icu-1280.webp 1280w, /prathima/site/cancer-institute/img/icu-1920.webp 1920w" sizes="(max-width: 760px) 80vw, 360px" width="1920" height="1280" alt="Chemotherapy and daycare" loading="lazy" decoding="async" style="object-position:45% 50%"></figure>
+    <div class="tc-body"><span class="tc-n">02</span><h3>Chemotherapy and daycare</h3><div class="tc-more"><p>Medical and haemato-oncology, with daycare chemotherapy so many patients can go home the same day.</p><button class="pill pill-l pill-s" type="button" data-book data-concern="Chemotherapy" data-msg="About: Chemotherapy and daycare.">Book for this</button></div></div></li><li class="tc" id="radiation"><figure class="tc-pic"><img src="/prathima/site/cancer-institute/img/06-6-radiology-1280.webp" srcset="/prathima/site/cancer-institute/img/06-6-radiology-640.webp 640w, /prathima/site/cancer-institute/img/06-6-radiology-1280.webp 1280w, /prathima/site/cancer-institute/img/06-6-radiology-1920.webp 1920w" sizes="(max-width: 760px) 80vw, 360px" width="1920" height="1280" alt="Radiation oncology" loading="lazy" decoding="async" style="object-position:62% 50%"></figure>
+    <div class="tc-body"><span class="tc-n">03</span><h3>Radiation oncology</h3><div class="tc-more"><p>Radiation treatment planned by radiation oncologists, including IMRT, IGRT, VMAT, SBRT, SRS and brachytherapy.</p><button class="pill pill-l pill-s" type="button" data-book data-concern="Radiation" data-msg="About: Radiation oncology.">Book for this</button></div></div></li><li class="tc" id="petct"><figure class="tc-pic"><img src="/prathima/site/cancer-institute/img/07-4-pet-ct-1280.webp" srcset="/prathima/site/cancer-institute/img/07-4-pet-ct-640.webp 640w, /prathima/site/cancer-institute/img/07-4-pet-ct-1280.webp 1280w, /prathima/site/cancer-institute/img/07-4-pet-ct-1920.webp 1920w" sizes="(max-width: 760px) 80vw, 360px" width="1920" height="1280" alt="PET-CT and diagnostics" loading="lazy" decoding="async" style="object-position:70% 50%"></figure>
+    <div class="tc-body"><span class="tc-n">04</span><h3>PET-CT and diagnostics</h3><div class="tc-more"><p>PET-CT with time-of-flight, CT, digital mammogram, X-ray, ultrasound, laboratory and onco-pathology.</p><button class="pill pill-l pill-s" type="button" data-book data-concern="Screening" data-msg="About: PET-CT and diagnostics.">Book for this</button></div></div></li><li class="tc" id="gastro"><figure class="tc-pic"><img src="/prathima/site/cancer-institute/img/gastro-1280.webp" srcset="/prathima/site/cancer-institute/img/gastro-640.webp 640w, /prathima/site/cancer-institute/img/gastro-1280.webp 1280w, /prathima/site/cancer-institute/img/gastro-1920.webp 1920w" sizes="(max-width: 760px) 80vw, 360px" width="1920" height="1280" alt="Gastroenterology and endoscopy" loading="lazy" decoding="async" style="object-position:38% 50%"></figure>
+    <div class="tc-body"><span class="tc-n">05</span><h3>Gastroenterology and endoscopy</h3><div class="tc-more"><p>Endoscopy, colonoscopy, ERCP and endoscopic ultrasound, with surgical gastroenterology.</p><button class="pill pill-l pill-s" type="button" data-book data-concern="Consultation" data-msg="About: Gastroenterology and endoscopy.">Book for this</button></div></div></li><li class="tc" id="palliative"><figure class="tc-pic"><img src="/prathima/site/cancer-institute/img/08-lobby-1280.webp" srcset="/prathima/site/cancer-institute/img/08-lobby-640.webp 640w, /prathima/site/cancer-institute/img/08-lobby-1280.webp 1280w, /prathima/site/cancer-institute/img/08-lobby-1920.webp 1920w" sizes="(max-width: 760px) 80vw, 360px" width="1920" height="1280" alt="Hospice and palliative care" loading="lazy" decoding="async" style="object-position:30% 50%"></figure>
+    <div class="tc-body"><span class="tc-n">06</span><h3>Hospice and palliative care</h3><div class="tc-more"><p>A dedicated wing focused on comfort, pain relief and support for the patient and the family.</p><button class="pill pill-l pill-s" type="button" data-book data-concern="Consultation" data-msg="About: Hospice and palliative care.">Book for this</button></div></div></li></ul>
+  </section><section class="sec dark" id="leaders" aria-labelledby="team-h"><div class="aura" aria-hidden="true"></div><div class="wrap">
+  <div class="sec-head"><p class="eye"><span>04</span>Our doctors</p><h2 id="team-h">Led by specialists who work here full time.</h2><p class="lead">The institute's directors, with surgical, medical and radiation oncologists, nuclear medicine, radiology, anaesthesia and emergency medicine.</p></div>
+  <ul class="docs"><li><a class="doc" href="/prathima/site/cancer-institute/doctors/#harini-boinipally"><span class="doc-pic"><img src="/prathima/site/cancer-institute/img/doctors/harini-boinipally.webp" alt="Dr. Harini Boinipally" width="640" height="800" loading="lazy" decoding="async"></span><span class="doc-t"><b>Dr. Harini Boinipally</b><small>Director</small></span><span class="doc-go" aria-hidden="true"><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="doc" href="/prathima/site/cancer-institute/doctors/#prateek-boinipalli"><span class="doc-pic"><span class="mono" role="img" aria-label="Dr. Prateek Boinipalli"><svg class="mono-svg" viewBox="0 0 160 200" aria-hidden="true"><rect width="160" height="200" fill="#2A0730"/><circle cx="80" cy="80" r="78" fill="#C2389E" opacity=".16"/><circle cx="80" cy="80" r="52" fill="#C2389E" opacity=".12"/><circle cx="80" cy="84" r="44" fill="none" stroke="rgba(255,255,255,.22)"/><g fill="#E8343C"><circle cx="80" cy="150" r="3"/><circle cx="72" cy="158" r="3"/><circle cx="88" cy="158" r="3"/><circle cx="80" cy="166" r="3"/></g><text x="80" y="98" text-anchor="middle" font-family="Geist,Inter,sans-serif" font-weight="300" font-size="40" letter-spacing="1" fill="#fff">PB</text></svg></span></span><span class="doc-t"><b>Dr. Prateek Boinipalli</b><small>Director</small></span><span class="doc-go" aria-hidden="true"><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="doc" href="/prathima/site/cancer-institute/doctors/#avinash-tippani"><span class="doc-pic"><img src="/prathima/site/cancer-institute/img/doctors/avinash-tippani.webp" alt="Dr. Avinash Tippani" width="640" height="800" loading="lazy" decoding="async"></span><span class="doc-t"><b>Dr. Avinash Tippani</b><small>Director and Chief Surgical Oncologist</small></span><span class="doc-go" aria-hidden="true"><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="doc" href="/prathima/site/cancer-institute/doctors/#rahul-narayan-maddi"><span class="doc-pic"><img src="/prathima/site/cancer-institute/img/doctors/rahul-narayan-maddi.webp" alt="Dr. Rahul Narayan Maddi" width="640" height="800" loading="lazy" decoding="async"></span><span class="doc-t"><b>Dr. Rahul Narayan Maddi</b><small>Director, Chief Medical Oncologist and Hemato-Oncologist</small></span><span class="doc-go" aria-hidden="true"><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
+  <a class="more" href="/prathima/site/cancer-institute/doctors/">Meet all 14 doctors<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section><section class="sec light" id="schemes" aria-labelledby="sch-h"><div class="wrap">
+  <div class="sec-head row"><p class="eye"><span>05</span>Insurance and schemes</p><h2 id="sch-h">Aarogyasri, PM-JAY, CGHS and 25 insurers and TPAs.</h2><p class="lead">Choose your scheme or insurer to see what to bring and how cover works here. ESI is not accepted.</p></div>
+  <ul class="lgs gov" aria-label="Government schemes"><li><button class="lg lg-big lg-noimg" type="button" data-cover="aarogyasri" data-name="Aarogyasri" data-type="scheme" data-card="Aarogyasri health card" aria-haspopup="dialog"><span class="lg-t"><b>Aarogyasri</b><small>Telangana</small></span></button></li><li><button class="lg lg-big" type="button" data-cover="pmjay" data-name="Ayushman Bharat PM-JAY" data-type="scheme" data-card="Ayushman card (PM-JAY e-card)" data-img="/prathima/site/cancer-institute/img/cover/pmjay.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/pmjay.webp" alt="Ayushman Bharat PM-JAY" loading="lazy" decoding="async"><span class="lg-t"><b>Ayushman Bharat PM-JAY</b><small>Government scheme</small></span></button></li><li><button class="lg lg-big" type="button" data-cover="cghs" data-name="CGHS" data-type="scheme" data-card="CGHS beneficiary card" data-img="/prathima/site/cancer-institute/img/cover/cghs.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/cghs.webp" alt="CGHS" loading="lazy" decoding="async"><span class="lg-t"><b>CGHS</b><small>Central Government Health Scheme</small></span></button></li></ul>
+  <div class="lgs-2"><div><p class="lgs-h">Insurers</p><ul class="lgs" aria-label="Insurers"><li><button class="lg" type="button" data-cover="sbi-general" data-name="SBI General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/sbi-general.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/sbi-general.webp" alt="SBI General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="aditya-birla-health" data-name="Aditya Birla Health Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/aditya-birla-health.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/aditya-birla-health.webp" alt="Aditya Birla Health Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="digit" data-name="Go Digit" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/digit.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/digit.webp" alt="Go Digit" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="universal-sompo" data-name="Universal Sompo General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/universal-sompo.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/universal-sompo.webp" alt="Universal Sompo General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="bajaj-allianz" data-name="Bajaj Allianz General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/bajaj-allianz.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/bajaj-allianz.webp" alt="Bajaj Allianz General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="navi-general" data-name="Navi General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/navi-general.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/navi-general.webp" alt="Navi General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="iffco-tokio" data-name="IFFCO-Tokio General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/iffco-tokio.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/iffco-tokio.webp" alt="IFFCO-Tokio General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="reliance-general" data-name="Reliance General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/reliance-general.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/reliance-general.webp" alt="Reliance General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="future-generali" data-name="Future Generali" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/future-generali.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/future-generali.webp" alt="Future Generali" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="niva-bupa" data-name="Niva Bupa Health Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/niva-bupa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/niva-bupa.webp" alt="Niva Bupa Health Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="liberty-general" data-name="Liberty General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/liberty-general.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/liberty-general.webp" alt="Liberty General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="manipal-cigna" data-name="ManipalCigna Health Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/manipal-cigna.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/manipal-cigna.webp" alt="ManipalCigna Health Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="star-health" data-name="Star Health Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/star-health.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/star-health.webp" alt="Star Health Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="chola-ms" data-name="Cholamandalam MS General Insurance" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/chola-ms.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/chola-ms.webp" alt="Cholamandalam MS General Insurance" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="icici-lombard" data-name="ICICI Lombard" data-type="insurer" data-img="/prathima/site/cancer-institute/img/cover/icici-lombard.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/icici-lombard.webp" alt="ICICI Lombard" loading="lazy" decoding="async"></button></li></ul></div>
+  <div><p class="lgs-h">TPAs</p><ul class="lgs tpa" aria-label="Third party administrators"><li><button class="lg" type="button" data-cover="medi-assist" data-name="Medi Assist (MediBuddy)" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/medi-assist.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/medi-assist.webp" alt="Medi Assist (MediBuddy)" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="fhpl" data-name="FHPL" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/fhpl.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/fhpl.webp" alt="FHPL" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="good-health-tpa" data-name="Good Health TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/good-health-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/good-health-tpa.webp" alt="Good Health TPA" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="east-west-tpa" data-name="East West Healthcare TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/east-west-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/east-west-tpa.webp" alt="East West Healthcare TPA" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="vidal-health-tpa" data-name="Vidal Health TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/vidal-health-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/vidal-health-tpa.webp" alt="Vidal Health TPA" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="paramount-tpa" data-name="Paramount Health TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/paramount-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/paramount-tpa.webp" alt="Paramount Health TPA" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="heritage-tpa" data-name="Heritage Health TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/heritage-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/heritage-tpa.webp" alt="Heritage Health TPA" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="safeway-tpa" data-name="Safeway Insurance TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/safeway-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/safeway-tpa.webp" alt="Safeway Insurance TPA" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="ericson-tpa" data-name="Ericson Insurance TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/ericson-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/ericson-tpa.webp" alt="Ericson Insurance TPA" loading="lazy" decoding="async"></button></li><li><button class="lg" type="button" data-cover="volo-tpa" data-name="Volo Health Insurance TPA" data-type="tpa" data-img="/prathima/site/cancer-institute/img/cover/volo-tpa.webp" aria-haspopup="dialog"><img src="/prathima/site/cancer-institute/img/cover/volo-tpa.webp" alt="Volo Health Insurance TPA" loading="lazy" decoding="async"></button></li></ul></div></div>
+  <p class="links"><a class="more" href="/prathima/site/cancer-institute/patients/">Patients and insurance<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div></section><section class="sec dark" id="outreach" aria-labelledby="out-h"><div class="aura" aria-hidden="true"></div><div class="wrap">
+  <div class="sec-head"><p class="eye"><span>06</span>Outreach and academics</p><h2 id="out-h">Finding cancer early, and training the next specialists.</h2></div>
+  <div class="bento2"><div class="bx"><p class="bx-h">Outreach</p><ul class="rows"><li><span class="rn">01</span><b>Free screening camps</b><span>Cancer screening camps in towns and villages, open to walk-ins.</span></li><li><span class="rn">02</span><b>Awareness and education</b><span>Talks and health-day programmes on early signs and prevention.</span></li><li><span class="rn">03</span><b>Rural outreach</b><span>Early detection and preventive oncology for communities far from a city hospital.</span></li></ul></div><div class="bx"><p class="bx-h">Academics</p><ul class="rows"><li><span class="rn">04</span><b>DNB training</b><span>Postgraduate DNB training recognised by NBEMS.</span></li><li><span class="rn">05</span><b>Clinical research and trials</b><span>Clinical research and clinical trials at the institute.</span></li><li><span class="rn">06</span><b>CME and conferences</b><span>Continuing medical education, plus nursing and paramedical training.</span></li></ul></div></div></div></section><section class="sec light bk" id="book" aria-labelledby="book-h"><div class="wrap two">
+  <div><p class="eye"><span>07</span>Appointments</p><h2 id="book-h">Book an appointment</h2><p class="lead">Tell us who the appointment is for and what you need. Our team calls you back to confirm the doctor and the time.</p><ul class="clist">
+  <li><span>24/7 helpline</span><a href="tel:+919345108108" data-ev="call_click">93451 08108</a></li><li><span>24/7 helpline</span><a href="tel:+919949499959" data-ev="call_click">99494 99959</a></li>
+  <li><span>Hospital</span><a href="tel:+918706913300" data-ev="call_click">0870 691 3300</a></li><li><span>Hospital</span><a href="tel:+918706913333" data-ev="call_click">0870 691 3333</a></li>
+  <li><span>Email</span><a href="mailto:prathimacancerinstitute@gmail.com">prathimacancerinstitute@gmail.com</a></li>
+  <li><span>Address</span><span>Arepally, Paidipally Road, Warangal, Telangana 506006</span></li></ul></div>
+  <div class="qcard" id="q-home" role="region" aria-labelledby="book-h"><div id="qbody">
+<form id="qf" novalidate>
+  <div class="fg">
+    <div class="f full"><label for="q-name">Patient name</label><input id="q-name" name="name" required maxlength="120" autocomplete="name" aria-describedby="q-name-e"><span class="e" id="q-name-e"></span></div>
+    <div class="f full"><label for="q-mob">Mobile</label><div class="tel">
+      <select id="q-cc" name="cc" aria-label="Country code"><option value="91">+91 India</option><option value="971">+971 UAE</option><option value="966">+966 Saudi</option><option value="974">+974 Qatar</option><option value="968">+968 Oman</option><option value="965">+965 Kuwait</option><option value="973">+973 Bahrain</option><option value="1">+1 US, Canada</option><option value="44">+44 UK</option><option value="65">+65 Singapore</option><option value="61">+61 Australia</option></select>
+      <input id="q-mob" name="mobile" type="tel" required inputmode="numeric" autocomplete="tel-national" maxlength="14" aria-describedby="q-mob-e"></div><span class="e" id="q-mob-e"></span></div>
+    <div class="f"><label for="q-mail">Email <i>(optional)</i></label><input id="q-mail" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="q-mail-e"><span class="e" id="q-mail-e"></span></div>
+    <div class="f"><label for="q-date">Preferred date</label><input id="q-date" name="date" type="date" required aria-describedby="q-date-e"><span class="e" id="q-date-e"></span></div>
+    <div class="f"><label for="q-why">How can we help?</label><select id="q-why" name="concern" required aria-describedby="q-why-e"><option value="">Choose</option><option>Consultation</option><option>Second opinion</option><option>Screening</option><option>Chemotherapy</option><option>Radiation</option><option>Surgery</option><option>Insurance or scheme question</option><option>Other</option></select><span class="e" id="q-why-e"></span></div>
+    <div class="f"><label for="q-doc">Preferred doctor <i>(optional)</i></label><select id="q-doc" name="doctor"><option value="">No preference</option><option>Dr. Avinash Tippani</option><option>Dr. Rahul Narayan Maddi</option><option>Dr. Priyanka Korepu</option><option>Dr. Abhilash Madhavan</option><option>Dr. M.V.J. Prasanth</option><option>Dr. Saiteja Adepu</option><option>Dr. Sushmitha Pittala</option><option>Dr. Rohith Orimetla</option><option>Dr. Abhinay Rajarao P.</option><option>Dr. Dara Sridhar</option><option>Dr. D. Nishanth</option><option>Dr. Shankaranath Erukala</option></select></div>
+    <div class="f full"><label for="q-msg">Message <i>(optional)</i></label><textarea id="q-msg" name="message" rows="3" maxlength="1000"></textarea></div>
+  </div>
+  <p class="q-note">We use these details only to answer this enquiry. This form is not for emergencies: call 93451 08108 at any hour.</p>
+  <div class="q-foot"><button class="pill" type="submit">Request appointment</button><p class="q-state" id="q-state" role="status" aria-live="polite"></p></div>
+</form>
+<div class="done" id="q-done" hidden tabindex="-1"><h3>Thank you.</h3><p>Your request is with our team. We will call you to confirm the doctor and the time.</p><button class="pill pill-o" type="button" data-again>Send another request</button></div>
+</div></div></div></section>
+</main>
+<footer class="foot">
+  <div class="aura" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <div><img class="foot-logo" src="/prathima/site/cancer-institute/img/pci-logo-white.webp" alt="Prathima Cancer Institute" width="651" height="140" loading="lazy"><p>Arepally, Paidipally Road, Warangal, Telangana 506006</p><p class="fine">Information on this website is general and is not medical advice. For an emergency, call a 24/7 helpline.</p></div>
+    <div><p class="ft">24/7 helplines</p><p><a href="tel:+919345108108" data-ev="call_click">93451 08108</a><br><a href="tel:+919949499959" data-ev="call_click">99494 99959</a></p><p class="ft">Hospital</p><p><a href="tel:+918706913300" data-ev="call_click">0870 691 3300</a><br><a href="tel:+918706913333" data-ev="call_click">0870 691 3333</a></p></div>
+    <div><p class="ft">Pages</p><ul><li><a href="/prathima/site/cancer-institute/" aria-current="page">Home</a></li><li><a href="/prathima/site/cancer-institute/about/">About</a></li><li><a href="/prathima/site/cancer-institute/specialities/">Specialities</a></li><li><a href="/prathima/site/cancer-institute/doctors/">Doctors</a></li><li><a href="/prathima/site/cancer-institute/patients/">Patients &amp; insurance</a></li><li><a href="/prathima/site/cancer-institute/contact/">Contact</a></li></ul></div>
+    <div><p class="ft">Part of</p><p><a href="/prathima/site/">Prathima Group</a></p><p><a href="/prathima/site/hospitals/">Prathima Hospitals</a></p></div>
+  </div>
+</footer>
+<dialog class="q" id="quote" aria-labelledby="q-h">
+  <div class="q-in">
+    <div class="q-head"><div><h2 id="q-h">Book an appointment</h2><p>We will call you back to confirm the doctor and the time.</p></div>
+      <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div id="q-slot"></div>
+  </div>
+</dialog>
+<dialog class="cover" id="cover" aria-labelledby="cv-h"><div class="cv-in">
+  <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="cv-logo" data-cv-logo></div><p class="eye" data-cv-type></p><h2 id="cv-h" data-cv-name></h2>
+  <p class="cv-p" data-cv-how></p>
+  <p class="cv-h">What to bring</p><ul class="ticks" data-cv-bring></ul>
+  <p class="cv-note">ESI is not accepted. Cover depends on your scheme or policy, so please check with us before admission.</p>
+  <div class="btns"><button class="pill" type="button" data-cv-check>Check my cover</button><a class="pill pill-o" href="tel:+919345108108" data-ev="call_click">Call 93451 08108</a></div>
+</div></dialog>
 
-/* glass */
-.pk-glass{background:color-mix(in oklab,var(--soft) 52%,transparent);border:1px solid color-mix(in oklab,var(--soft) 60%,color-mix(in oklab,var(--ink) 10%,transparent));
- -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
- box-shadow:inset 0 1px 0 color-mix(in oklab,#fff 45%,transparent),0 24px 60px -30px color-mix(in oklab,var(--ink) 45%,transparent)}
-
-/* buttons: 48px tall, ink fill, never accent-only for small white text */
-.pk-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.pk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;
- background:var(--ink);color:var(--bg);border:1px solid var(--ink);transition:transform .35s var(--ease),box-shadow .35s var(--ease);touch-action:manipulation;cursor:pointer}
-.pk-btn:hover{box-shadow:0 0 0 4px color-mix(in oklab,var(--acc) 30%,transparent),0 14px 30px -14px var(--acc);transform:translateY(-2px)}
-.pk-btn:active{transform:scale(.97)}
-.pk-btn.pk-ghost{background:color-mix(in oklab,var(--soft) 40%,transparent);color:var(--ink);border-color:var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.pk-btn .pk-arr{transition:transform .35s var(--ease)}
-.pk-btn:hover .pk-arr{transform:translateX(4px)}
-
-/* ambient aura: pre-blurred gradients, transform-only drift, cheap on phones */
-.pk-aura{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
-.pk-aura i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--acc) 26%,transparent),transparent);animation:pk-drift 22s ease-in-out infinite alternate}
-.pk-aura i:nth-child(1){top:-20%;right:-18%}
-.pk-aura i:nth-child(2){top:30%;left:-30%;width:48vmax;height:48vmax;animation-duration:28s;animation-direction:alternate-reverse;opacity:.7}
-@keyframes pk-drift{to{transform:translate3d(-8%,10%,0) scale(1.12)}}
-
-/* hero */
-.pk-hero{padding:clamp(112px,13vw,150px) 0 clamp(56px,7vw,96px);position:relative;isolation:isolate}
-.pk-hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative;z-index:1}
-.pk-hero .pk-logo{display:flex;width:fit-content;margin-bottom:30px}
-.pk-media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--night);box-shadow:0 40px 90px -50px color-mix(in oklab,var(--ink) 70%,transparent)}
-.pk-media>img,.pk-media>.pk-py>img{width:100%;height:100%;object-fit:cover}
-.pk-py{position:absolute;inset:-9% 0;will-change:transform}
-.pk-py>img,.pk-py>.pk-graphic{width:100%;height:100%;object-fit:cover}
-.pk-float{position:absolute;left:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);right:auto;max-width:min(320px,80%);padding:18px 20px;border-radius:20px;z-index:2;color:var(--ink)}
-.pk-float b{display:block;font:500 clamp(24px,2vw,30px)/1 var(--serif);color:var(--ink)}
-.pk-float span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
-
-/* logo chip and wordmark */
-.pk-logo{display:inline-flex;align-items:center;padding:10px 18px;border-radius:16px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);
- -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35);color:#14213D}
-.pk-logo img{height:44px;width:auto;max-width:220px;object-fit:contain}
-.pk-logo img.pk-logo-sq{height:76px}
-@media (max-width:760px){.pk-logo img.pk-logo-sq{height:60px}}
-.pk-wm{display:inline-flex;flex-direction:column;line-height:1;font-family:var(--serif)}
-.pk-wm-a{font:600 11px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.72;margin-bottom:5px}
-.pk-wm-b{font-size:28px;font-weight:500;letter-spacing:-.01em;border-bottom:2px solid var(--acc);padding-bottom:3px}
-
-/* graphic composition */
-.pk-graphic{position:relative;width:100%;height:100%;min-height:100%;overflow:hidden;background:var(--night)}
-.pk-graphic svg{position:absolute;inset:0;width:100%;height:100%}
-.pk-graphic path,.pk-graphic circle{fill:none;stroke:color-mix(in oklab,var(--nink) 34%,transparent);stroke-width:1.4;vector-effect:non-scaling-stroke}
-.pk-g-rings circle{stroke:color-mix(in oklab,var(--nink) 12%,transparent)}
-.pk-graphic .pk-g-flow{stroke:var(--acc);stroke-width:2.6;stroke-dasharray:14 10;animation:pk-flow 6s linear infinite;filter:drop-shadow(0 0 6px var(--acc))}
-.pk-graphic .pk-g-dash{stroke-dasharray:3 9}
-.pk-graphic .pk-g-solid{fill:color-mix(in oklab,var(--acc) 70%,var(--nink));stroke:none}
-.pk-graphic .pk-g-soft{fill:color-mix(in oklab,var(--acc) 40%,transparent)}
-.pk-graphic .pk-g-thick{stroke-width:7;stroke-linecap:round;stroke:color-mix(in oklab,var(--nink) 26%,transparent)}
-.pk-g-motif{transform-origin:300px 300px;animation:pk-sway 16s ease-in-out infinite alternate}
-.pk-g-mono{font:500 220px/1 var(--serif);fill:color-mix(in oklab,var(--nink) 10%,transparent);letter-spacing:-.04em}
-.pk-g-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,color-mix(in oklab,#fff 16%,transparent) 50%,transparent 65%);transform:translateX(-100%);animation:pk-sheen 7s var(--ease) 1.2s infinite}
-@keyframes pk-flow{to{stroke-dashoffset:-240}}
-@keyframes pk-sway{to{transform:rotate(4deg) scale(1.05)}}
-@keyframes pk-sheen{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
-
-/* about */
-.pk-about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:start}
-.pk-state{font:400 clamp(20px,calc(14px + 1vw),28px)/1.3 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:pretty}
-.pk-about .pk-media{aspect-ratio:4/3;margin-top:34px}
-@media (min-width:761px){.pk-hero .pk-media{aspect-ratio:auto;height:min(70svh,580px)}}
-
-/* services */
-.pk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;position:relative;z-index:1}
-.pk-card{border-radius:22px;padding:30px 28px 32px;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .5s}
-.pk-card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--acc) 30%,transparent),transparent);opacity:0;transition:opacity .6s}
-.pk-card.in::after{opacity:.35}
-.pk-num{font:500 15px/1 var(--serif);color:var(--acc);letter-spacing:.04em;display:block;margin-bottom:28px}
-.pk-card .pk-h3{margin-bottom:12px}
-.pk-card p{margin:0;color:var(--mute);font-size:var(--fs-body)}
-@media (hover:hover){.pk-card:hover{transform:translateY(-6px);border-color:color-mix(in oklab,var(--acc) 50%,transparent)}}
-
-/* highlights: night band */
-.pk-night{background:var(--night);color:var(--nink);--ink:var(--nink);--mute:color-mix(in oklab,var(--nink) 74%,var(--night));--line:color-mix(in oklab,var(--nink) 16%,transparent);overflow:hidden;isolation:isolate}
-.pk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);position:relative;z-index:1}
-.pk-stat{padding:34px 26px 10px 0;border-right:1px solid var(--line);margin-right:26px}
-.pk-stat:last-child{border-right:0}
-.pk-stat b{display:block;font:500 var(--fs-num)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.pk-stat span{display:block;margin-top:14px;color:var(--mute);font-size:15px}
-
-/* places */
-.pk-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.pk-place{border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-.pk-place .pk-media{aspect-ratio:4/3;border-radius:0;box-shadow:none}
-.pk-place-b{padding:24px 26px 28px}
-.pk-place-b p{margin:10px 0 0;color:var(--mute);font-size:16px}
-
-/* gallery: bento on desktop, 2 columns on phones */
-.pk-gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:14px}
-.pk-gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative;grid-column:span 4;grid-row:span 2;background:var(--night)}
-.pk-gal figure:nth-child(1){grid-column:span 7;grid-row:span 3}
-.pk-gal figure:nth-child(2){grid-column:span 5;grid-row:span 3}
-.pk-gal figure:nth-child(6),.pk-gal figure:nth-child(7){grid-column:span 6}
-.pk-gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-@media (hover:hover){.pk-gal figure:hover img{transform:scale(1.05)}}
-
-/* visit */
-.pk-visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.pk-lines{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
-.pk-visit1{display:block}
-.pk-visit1 .pk-panel{margin-top:clamp(28px,4vw,48px)}
-.pk-visit1 .pk-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:32px;border-top:0}
-.pk-visit1 .pk-lines li{border-top:1px solid var(--line)}
-.pk-lines li{padding:16px 0;border-bottom:1px solid var(--line);font-size:var(--fs-body)}
-.pk-panel{border-radius:26px;padding:clamp(26px,3vw,38px)}
-.pk-panel .pk-acts{margin-top:22px}
-.pk-panel small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-.pk-tel{font:500 clamp(24px,2vw,32px)/1.05 var(--serif);text-decoration:none;display:inline-block;margin-top:8px}
-
-/* closing call */
-.pk-cta{border-radius:clamp(24px,3vw,40px);background:var(--night);color:var(--nink);--ink:var(--nink);--mute:color-mix(in oklab,var(--nink) 76%,var(--night));--line:color-mix(in oklab,var(--nink) 18%,transparent);
- padding:clamp(44px,7vw,96px) clamp(24px,6vw,88px);position:relative;overflow:hidden;isolation:isolate;text-align:left}
-.pk-cta .pk-btn{background:var(--nink);color:var(--night);border-color:var(--nink)}
-.pk-cta .pk-btn.pk-ghost{background:transparent;color:var(--nink);border-color:var(--line)}
-.pk-back{display:inline-block;margin-top:26px;font-size:15px;color:var(--mute)}
-
-/* group page items */
-.pk-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.pk-item{border-radius:22px;padding:26px 26px 28px;text-decoration:none;display:block;transition:transform .5s var(--ease)}
-.pk-item .pk-meta{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:22px}
-.pk-item .pk-h3.pk-year{color:var(--acc);font-size:clamp(24px,2vw,30px)}
-.pk-item p{margin:10px 0 0;color:var(--mute);font-size:16px}
-.pk-item .pk-go{display:inline-block;margin-top:18px;font-weight:600;font-size:15px}
-@media (hover:hover){a.pk-item:hover{transform:translateY(-5px)}}
-.pk-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:start}
-.pk-quote{font:italic 400 var(--fs-quote)/1.2 var(--serif);margin:0;letter-spacing:-.01em}
-.pk-quote::before{content:"";display:block;width:56px;height:2px;background:var(--acc);margin-bottom:26px}
-
-/* enquiry form inside a kit page (Webby's ContactForm, .pgc) */
-.pk-form{scroll-margin-top:84px}
-.pk-form .pk-h3{margin-bottom:18px}
-.pk-form .pgc{max-width:none;gap:12px}
-.pk-form .pgc label{color:var(--ink)}
-.pk-form .pgc input,.pk-form .pgc select,.pk-form .pgc textarea{background:color-mix(in oklab,var(--soft) 85%,transparent);color:var(--ink);border-color:var(--line);min-height:46px}
-.pk-form .pgc button{background:var(--ink);color:var(--bg);min-height:48px;padding:0 26px}
-.pk-form .pgc-note{color:var(--mute);opacity:1}
-.pk-lines small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
-.pk-tel-s{font-size:clamp(18px,1.6vw,24px);overflow-wrap:anywhere}
-.pk-place-n{padding:24px 26px 0;margin-bottom:0}
-.pk-stat b.pk-stat-w{font-size:clamp(24px,2vw,32px);overflow-wrap:normal;word-break:normal}
-.pk-visit .pk-lines li:first-child{border-top:0}
-/* balanced grids: --sp is set per card from the count, so no card sits alone on a row */
-.pk-bal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
-.pk-bal>*{grid-column:span var(--sp,4)}
-@media (max-width:1100px){.pk-bal>*{grid-column:span 6}.pk-bal>*:last-child:nth-child(odd){grid-column:span 12}}
-@media (max-width:760px){.pk-bal>*,.pk-bal>*:last-child:nth-child(odd){grid-column:span 12}}
-
-/* reveal: hidden only when JS has run and motion is allowed */
-.pk-js:not(.pk-still) [data-rv]{transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path 1.1s var(--ease)}
-.pk-js:not(.pk-still) [data-rv]:not(.in){opacity:0;transform:translate3d(0,32px,0)}
-.pk-js:not(.pk-still) [data-rv="clip"]:not(.in){opacity:1;transform:none;clip-path:inset(14% 10% 14% 10% round 28px)}
-.pk-js:not(.pk-still) [data-rv="clip"].in{clip-path:inset(0 0 0 0 round 0)}
-.pk-js:not(.pk-still) [data-rv].in{transition-delay:calc(var(--d,0) * 90ms)}
-.pk-js:not(.pk-still) .pk-hl>span{display:block;overflow:hidden;padding-bottom:.08em}
-.pk-js:not(.pk-still) .pk-hl>span>span{display:block;transition:transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 110ms + 120ms)}
-.pk-js:not(.pk-still):not(.pk-ready) .pk-hl>span>span{transform:translate3d(0,105%,0)}
-.pk-js:not(.pk-still) .pk-hero .pk-media{transition:clip-path 1.4s var(--ease) .2s,transform 1.6s var(--ease) .2s}
-.pk-js:not(.pk-still):not(.pk-ready) .pk-hero .pk-media{clip-path:inset(10% 8% 10% 8% round 28px);transform:scale(.96)}
-.pk-js:not(.pk-still) .pk-hero .pk-float{transition:opacity .9s var(--ease) 1s,transform .9s var(--ease) 1s}
-.pk-js:not(.pk-still):not(.pk-ready) .pk-hero .pk-float{opacity:0;transform:translate3d(0,18px,0)}
-
-/* phones: same language, tighter */
-@media (max-width:760px){
- .pk-hero{padding-top:108px}
- .pk-hero-g,.pk-about,.pk-visit,.pk-head,.pk-split{grid-template-columns:1fr}
- .pk-head{gap:14px}
- .pk-media{aspect-ratio:4/3.4}
- .pk-hero .pk-logo{margin-bottom:22px}
- .pk-logo img{height:34px;max-width:180px}
- .pk-acts .pk-btn{flex:1 1 auto}
- .pk-stats{grid-template-columns:1fr 1fr}
- .pk-stat{margin-right:0;padding:24px 14px 8px 0;border-right:0;border-bottom:1px solid var(--line)}
- .pk-stat:nth-child(odd){padding-right:14px;border-right:1px solid var(--line);margin-right:0}
- .pk-stat:nth-child(even){padding-left:16px}
- .pk-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}
- .pk-gal figure,.pk-gal figure:nth-child(n){grid-column:span 1;grid-row:span 1}
- .pk-gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
- .pk-gal figure:nth-child(n+6){display:none}
- .pk-aura i{width:90vmax;height:90vmax}
-}
-@media (prefers-reduced-motion:reduce){
- .pk *,.pk *::before,.pk *::after{animation:none!important;transition:none!important}
- .pk [data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}
- .pk [data-py]{transform:none!important}
-}
-</style><header class="pk-hero"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap pk-hero-g"><div><span class="pk-logo"><img src="/prathima/site/img/logos/cancer.webp" alt="Prathima Cancer Institute logo" decoding="async"/></span><p class="pk-eye">Prathima Cancer Institute</p><h1 class="pk-h1 pk-hl"><span><span style="--d:0">Prathima Cancer Institute, Warangal</span></span></h1><p class="pk-lead">Cancer care in Warangal, from screening to surgery, with an oncologist and emergency care available day and night.</p><div class="pk-acts"><a class="pk-btn" href="tel:+919345108108" data-action="call">Call 9345 108 108<span class="pk-arr" aria-hidden="true">→</span></a><a class="pk-btn pk-ghost" href="https://wa.me/919345108108" target="_blank" rel="noopener" data-action="whatsapp">WhatsApp us</a><a class="pk-btn pk-ghost" href="https://prathimacancerinstitute.com" target="_blank" rel="noopener" data-action="site">Visit website<span class="pk-arr" aria-hidden="true">↗</span></a></div></div><div class="pk-media"><div class="pk-py" data-py=".07"><img src="/prathima/site/img/cancer/01-2--building-elevation-ph-1280.webp" srcSet="/prathima/site/img/cancer/01-2--building-elevation-ph-640.webp 640w, /prathima/site/img/cancer/01-2--building-elevation-ph-1280.webp 1280w, /prathima/site/img/cancer/01-2--building-elevation-ph-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw" alt="The institute building" loading="eager" decoding="async" fetchPriority="high"/></div><div class="pk-float pk-glass"><b>24/7</b><span>Emergency care</span></div></div></div></header><section class="pk-sec" aria-labelledby="cancer-institute-about"><div class="pk-wrap pk-about"><div data-rv=""><h2 class="pk-eye" id="cancer-institute-about">About the institute</h2><p class="pk-state">Prathima Cancer Institute is a cancer hospital on Paidipally Road, Arepally, in Warangal.</p></div><div data-rv="" style="--d:1"><p class="pk-p">Patients and families from Warangal and nearby districts can find tests, treatment and follow up in one place, closer to home.</p><p class="pk-p">Our phones are answered day and night. If you have a report and a question, call us.</p><div class="pk-media" data-rv="clip"><div class="pk-py" data-py=".07"><img src="/prathima/site/img/cancer/04-5--main-reception-1280.webp" srcSet="/prathima/site/img/cancer/04-5--main-reception-640.webp 640w, /prathima/site/img/cancer/04-5--main-reception-1280.webp 1280w, /prathima/site/img/cancer/04-5--main-reception-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw" alt="Our doctors" loading="lazy" decoding="async"/></div></div></div></div></section><section class="pk-sec" aria-labelledby="cancer-institute-offer" style="padding-top:0"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap"><div class="pk-head" data-rv=""><h2 class="pk-h2" id="cancer-institute-offer">What we do</h2></div><div class="pk-cards pk-bal"><article class="pk-card pk-glass" data-rv="" style="--d:0;--sp:4"><span class="pk-num">01</span><h3 class="pk-h3">Cancer screening</h3><p>Health packages that check for cancer early.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:1;--sp:4"><span class="pk-num">02</span><h3 class="pk-h3">Surgical oncology</h3><p>Cancer surgery, including head and neck surgery.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:2;--sp:4"><span class="pk-num">03</span><h3 class="pk-h3">Medical oncology</h3><p>Chemotherapy and treatment for blood cancers.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:0;--sp:4"><span class="pk-num">04</span><h3 class="pk-h3">Radiation oncology</h3><p>Radiation treatment for cancer.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:1;--sp:4"><span class="pk-num">05</span><h3 class="pk-h3">Gastroenterology</h3><p>Care for stomach, liver and bowel conditions, including cancers.</p></article><article class="pk-card pk-glass" data-rv="" style="--d:2;--sp:4"><span class="pk-num">06</span><h3 class="pk-h3">Emergency care</h3><p>Open 24 hours, every day.</p></article></div></div></section><section class="pk-sec pk-night" aria-labelledby="cancer-institute-num"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap" style="position:relative"><h2 class="pk-eye" id="cancer-institute-num">Always open</h2><div class="pk-stats" data-rv=""><div class="pk-stat"><b>24/7</b><span>Emergency care</span></div><div class="pk-stat"><b>24/7</b><span>Phone lines</span></div></div></div></section><section class="pk-sec" aria-labelledby="cancer-institute-gal"><div class="pk-wrap"><div class="pk-head" data-rv=""><h2 class="pk-h2" id="cancer-institute-gal">At the institute</h2></div><div class="pk-gal"><figure data-rv="clip" style="--d:0"><img src="/prathima/site/img/cancer/07-4--pet-ct-1280.webp" srcSet="/prathima/site/img/cancer/07-4--pet-ct-640.webp 640w, /prathima/site/img/cancer/07-4--pet-ct-1280.webp 1280w, /prathima/site/img/cancer/07-4--pet-ct-1920.webp 1920w" sizes="(max-width: 760px) 50vw, 40vw" alt="Prathima Cancer Institute, photo 1" loading="lazy" decoding="async"/></figure><figure data-rv="clip" style="--d:1"><img src="/prathima/site/img/cancer/06-6--radiology-1280.webp" srcSet="/prathima/site/img/cancer/06-6--radiology-640.webp 640w, /prathima/site/img/cancer/06-6--radiology-1280.webp 1280w, /prathima/site/img/cancer/06-6--radiology-1920.webp 1920w" sizes="(max-width: 760px) 50vw, 40vw" alt="Prathima Cancer Institute, photo 2" loading="lazy" decoding="async"/></figure><figure data-rv="clip" style="--d:2"><img src="/prathima/site/img/cancer/09-ot-1280.webp" srcSet="/prathima/site/img/cancer/09-ot-640.webp 640w, /prathima/site/img/cancer/09-ot-1280.webp 1280w, /prathima/site/img/cancer/09-ot-1920.webp 1920w" sizes="(max-width: 760px) 50vw, 40vw" alt="Prathima Cancer Institute, photo 3" loading="lazy" decoding="async"/></figure><figure data-rv="clip" style="--d:0"><img src="/prathima/site/img/cancer/08-lobby-1280.webp" srcSet="/prathima/site/img/cancer/08-lobby-640.webp 640w, /prathima/site/img/cancer/08-lobby-1280.webp 1280w, /prathima/site/img/cancer/08-lobby-1920.webp 1920w" sizes="(max-width: 760px) 50vw, 40vw" alt="Prathima Cancer Institute, photo 4" loading="lazy" decoding="async"/></figure><figure data-rv="clip" style="--d:1"><img src="/prathima/site/img/cancer/05-5--main-reception-1280.webp" srcSet="/prathima/site/img/cancer/05-5--main-reception-640.webp 640w, /prathima/site/img/cancer/05-5--main-reception-1280.webp 1280w, /prathima/site/img/cancer/05-5--main-reception-1920.webp 1920w" sizes="(max-width: 760px) 50vw, 40vw" alt="Prathima Cancer Institute, photo 5" loading="lazy" decoding="async"/></figure><figure data-rv="clip" style="--d:2"><img src="/prathima/site/img/cancer/03-2--building-elevation-ph-1280.webp" srcSet="/prathima/site/img/cancer/03-2--building-elevation-ph-640.webp 640w, /prathima/site/img/cancer/03-2--building-elevation-ph-1280.webp 1280w, /prathima/site/img/cancer/03-2--building-elevation-ph-1920.webp 1920w" sizes="(max-width: 760px) 50vw, 40vw" alt="Prathima Cancer Institute, photo 6" loading="lazy" decoding="async"/></figure></div></div></section><section class="pk-sec" aria-labelledby="cancer-institute-visit" style="padding-top:0"><div class="pk-wrap pk-visit"><div data-rv=""><h2 class="pk-h2" id="cancer-institute-visit">Reach us</h2><ul class="pk-lines"><li><small>24 hours</small><a class="pk-tel" href="tel:+919345108108">9345 108 108</a></li><li><small>24 hours</small><a class="pk-tel" href="tel:+919949499959">9949 499 959</a></li><li><small>Hospital</small><a class="pk-tel" href="tel:+918706913333">0870 691 3333</a></li><li><small>Hospital</small><a class="pk-tel" href="tel:+918706913300">0870 691 3300</a></li><li><small>WhatsApp</small><a class="pk-tel pk-tel-s" href="https://wa.me/919345108108" target="_blank" rel="noopener">9345 108 108 or 9949 499 959</a></li><li><small>Address</small><span class="pk-tel pk-tel-s">Arepally, Paidipally Road, Warangal 506006</span></li></ul><div class="pk-acts"><a class="pk-btn pk-ghost" href="https://prathimacancerinstitute.com" target="_blank" rel="noopener" data-action="site">Visit website<span class="pk-arr" aria-hidden="true">↗</span></a></div></div><div class="pk-panel pk-glass pk-form" id="enquire" data-rv="" style="--d:1"><h3 class="pk-h3">Send an enquiry</h3><form class="pgc"><label>Your name<input required="" autoComplete="name" name="name"/></label><label>Mobile number<span class="pgc-tel"><span aria-hidden="true">+91</span><input required="" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" maxLength="10" title="10 digit mobile number" aria-describedby="pgc-cc" name="mobile"/></span><span id="pgc-cc" class="pgc-sr">Country code +91</span></label><label>Which business is this for?<select name="brand" required=""><option value="Prathima Group">Not sure, the group office</option><option value="Prathima Hospitals">Prathima Hospitals</option><option value="Prathima Cancer Institute" selected="">Prathima Cancer Institute</option><option value="Prathima Institute of Medical Sciences">Prathima Institute of Medical Sciences</option><option value="Prathima Relief Institute of Medical Sciences">Prathima Relief Institute of Medical Sciences</option><option value="Prathima Infrastructure">Prathima Infrastructure</option><option value="TTPL: Sayuk, Avali, Akrida">TTPL: Sayuk, Avali, Akrida</option><option value="Hotel Prathima Regency">Hotel Prathima Regency</option><option value="Prathima Multiplex">Prathima Multiplex</option><option value="Serene Bilvani One">Serene Bilvani One</option><option value="Columbian Senior Assisted Living">Columbian Senior Assisted Living</option><option value="Pristine Estates">Pristine Estates</option><option value="Prathima Industries">Prathima Industries</option><option value="Netxcell Limited">Netxcell Limited</option><option value="Hyderabad Airlines">Hyderabad Airlines</option><option value="Prathima Foundation">Prathima Foundation</option><option value="Prathima Solar">Prathima Solar</option></select></label><label>What do you need?<textarea name="need" required="" rows="2"></textarea></label><p class="pgc-note">We use these details only to answer this enquiry.</p><button type="submit">Send enquiry</button><p class="pgc-state" role="status" data-state="idle"></p></form></div></div></section><section class="pk-sec" style="padding-top:0" aria-labelledby="cancer-institute-cta"><div class="pk-wrap"><div class="pk-cta" data-rv=""><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><h2 class="pk-h2" id="cancer-institute-cta" style="position:relative">Talk to us before you decide</h2><p class="pk-lead" style="position:relative">Send your question or your report. A member of our team will call you back.</p><div class="pk-acts" style="position:relative"><a class="pk-btn" href="#enquire" data-action="enquiry">Send an enquiry<span class="pk-arr" aria-hidden="true">→</span></a><a class="pk-btn pk-ghost" href="https://prathimacancerinstitute.com" target="_blank" rel="noopener" data-action="site">Visit website<span class="pk-arr" aria-hidden="true">↗</span></a></div><a class="pk-back" href="/prathima/site/" style="position:relative">Part of Prathima Group</a></div></div></section></div></div></div>
-<script src="/prathima/site/app.js?v=202612120517"></script>
+<script src="/prathima/site/cancer-institute/pci.js?v=202612120734" defer></script>
 <script>(function (C) {
   var d = document, w = window
   if (!C || !C.call) return
@@ -407,6 +197,6 @@ header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
     check()
   }
   if (d.body) mount(); else d.addEventListener("DOMContentLoaded", mount)
-})({"name":"Prathima Cancer Institute","call":"919345108108","wa":"919345108108","color":"","lift":68})</script>
+})({"name":"Prathima Cancer Institute","call":"919345108108","wa":"919345108108","color":"#720F73","lift":0})</script>
 </body>
 </html>
