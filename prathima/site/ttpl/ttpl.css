@@ -20,7 +20,7 @@ body.lock{overflow:hidden}
 /* header: fixed, SOLID navy */
 .t-hd{position:fixed;inset:0 0 auto;z-index:30;height:var(--hd);display:flex;align-items:center;gap:16px;padding:0 max(16px,3vw);background:var(--t-navy);color:var(--t-on-dark)}
 .t-brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.t-brand img{height:40px;width:auto;background:#fff;border-radius:4px;padding:3px 6px}
+.t-brand img{height:40px;width:auto;filter:brightness(0) invert(1)} /* white mono group mark on the navy header, no white box */
 .t-sep{width:1px;height:28px;background:rgba(246,242,234,.35)}
 .t-lab{font:600 13px/1 var(--sans);letter-spacing:.12em}
 .t-nav{display:none;gap:6px;margin:0 auto}

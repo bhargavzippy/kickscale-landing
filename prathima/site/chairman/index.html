@@ -130,6 +130,8 @@ body{font-family:"Libre Franklin",system-ui,sans-serif}
  --pg-link:#E0C241;--pg-focus:#E0C241;--pg-glow:rgba(224,194,65,.18);
  --pg-backdrop-img:url(/prathima/site/img/city-vector/city-blur-128.webp);--pg-backdrop-veil:rgba(6,11,26,.55);
  --pg-head-bg:rgba(9,16,36,.78);--pg-head-ink:#F6EEDC;--pg-chip-bg:#FBF6EA;
+ /* 12 Dec: logo tiles. No white boxes: dark glass + cream mono marks at night, light glass + full colour by day */
+ --pg-logo-tile:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));--pg-logo-line:rgba(255,240,200,.2);--pg-logo-ink:#F6EEDC;--pg-logo-filter:brightness(0) invert(.93) sepia(.25);
  --pg-glow-2:rgba(57,49,133,.45);--pg-field:#fff;--pg-danger:#a1261b;--pg-road:#2C3D6E;--pg-bot-bg:#14213D;--pg-bot-ink:#FBF6EA;--pg-ink-muted:rgba(246,238,220,.62);--pg-enq-head:#FFFFFF}
 :root[data-theme="day"]{color-scheme:light;
  --pg-page:#F4EEE0;--pg-surface:rgba(255,252,245,.84);--pg-surface-2:rgba(250,243,227,.95);--pg-surface-3:rgba(255,255,255,.7);
@@ -140,6 +142,7 @@ body{font-family:"Libre Franklin",system-ui,sans-serif}
  --pg-link:#7A5A0A;--pg-focus:#0E1A36;--pg-glow:rgba(176,138,28,.16);
  --pg-backdrop-img:url(/prathima/site/img/city-vector/city-day-blur-128.webp);--pg-backdrop-veil:rgba(244,238,224,.5);
  --pg-head-bg:rgba(255,252,245,.82);--pg-head-ink:#0E1A36;--pg-chip-bg:#FFFFFF;
+ --pg-logo-tile:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.06));--pg-logo-line:rgba(20,33,61,.12);--pg-logo-ink:#0E1A36;--pg-logo-filter:none;
  --pg-glow-2:rgba(44,140,153,.08);--pg-field:#fff;--pg-danger:#a1261b;--pg-road:#2C3D6E;--pg-bot-bg:#0E1A36;--pg-bot-ink:#FBF6EA;--pg-ink-muted:#46506B;--pg-enq-head:#0E1A36;
  --pg-glass-bg:rgba(255,252,245,.86);--pg-glass-bg-2:rgba(255,253,248,.97);--pg-glass-line:rgba(138,106,18,.28);
  --pg-glass-shadow:0 30px 80px -30px rgba(14,26,54,.38);
@@ -204,8 +207,7 @@ header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
 .pk-float span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
 
 /* logo chip and wordmark */
-.pk-logo{display:inline-flex;align-items:center;padding:10px 18px;border-radius:16px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);
- -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35);color:#14213D}
+.pk-logo{display:inline-flex;align-items:center;color:#14213D} /* 12 Dec (Bhargav): no white box behind logos; the mark sits on the section */
 .pk-logo img{height:44px;width:auto;max-width:220px;object-fit:contain}
 .pk-logo img.pk-logo-sq{height:76px}
 @media (max-width:760px){.pk-logo img.pk-logo-sq{height:60px}}
@@ -360,6 +362,6 @@ header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
  .pk [data-py]{transform:none!important}
 }
 </style><header class="pk-hero"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap pk-hero-g"><div><p class="pk-eye">Leadership</p><h1 class="pk-h1 pk-hl"><span><span style="--d:0">Shri Boinipally Srinivas Rao, Chairman</span></span></h1><p class="pk-lead">The Chairman of Prathima Group, and the person behind its idea of Share while you grow.</p><div class="pk-acts"><a class="pk-btn" href="/prathima/site/about/" data-action="link">Read our story<span class="pk-arr" aria-hidden="true">→</span></a><a class="pk-btn pk-ghost" href="/prathima/site/foundation-csr/" data-action="link">See the Foundation</a></div></div><div class="pk-media"><div class="pk-py" data-py=".06"><img src="/prathima/site/img/group/building-group-1280.webp" srcSet="/prathima/site/img/group/building-group-640.webp 640w, /prathima/site/img/group/building-group-1280.webp 1280w, /prathima/site/img/group/building-group-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw" alt="Prathima Group office, Film Nagar, Hyderabad" loading="eager" decoding="async" fetchPriority="high"/></div></div></div></header><section class="pk-sec pk-night" id="idea" aria-labelledby="chairman-idea"><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><div class="pk-wrap pk-split" style="position:relative"><div data-rv=""><h2 class="pk-quote" id="chairman-idea">Share while you grow</h2></div><div data-rv="" style="--d:1"><p class="pk-state">Shri Boinipally Srinivas Rao asked one thing of every Prathima business: that it shares what it earns with the people around it. That idea runs through the hospitals, the colleges and the villages where the group works.</p></div></div></section><section class="pk-sec" id="foundation" aria-labelledby="chairman-foundation" style="padding-top:0"><div class="pk-wrap pk-split"><div data-rv=""><h2 class="pk-h2" id="chairman-foundation">He set up Prathima Foundation</h2></div><div data-rv="" style="--d:1"><p class="pk-p" style="font-size:clamp(18px,1.5vw,21px)">Under his lead, the group set up Prathima Foundation to carry out the social work of all its companies. Health camps, free ambulances, free heart surgeries and help for schools all come through it.</p></div></div></section><section class="pk-sec" id="message" aria-labelledby="chairman-message" style="padding-top:0"><div class="pk-wrap pk-split"><div data-rv=""><h2 class="pk-h2" id="chairman-message">A word from the Chairman</h2></div><div data-rv="" style="--d:1"><p class="pk-p" style="font-size:clamp(18px,1.5vw,21px)">His message to visitors is being written with him and will appear here.</p></div></div></section><section class="pk-sec" style="padding-top:0" aria-labelledby="chairman-cta"><div class="pk-wrap"><div class="pk-cta" data-rv=""><div class="pk-aura" aria-hidden="true"><i></i><i></i></div><h2 class="pk-h2" id="chairman-cta" style="position:relative">Write to the group</h2><p class="pk-lead" style="position:relative">For a meeting request or a media question, send us a note.</p><div class="pk-acts" style="position:relative"><a class="pk-btn" href="/prathima/site/contact/" data-action="link">Contact us<span class="pk-arr" aria-hidden="true">→</span></a></div></div></div></section></div></div></div>
-<script src="/prathima/site/app.js?v=202612120734"></script>
+<script src="/prathima/site/app.js?v=202612120807"></script>
 </body>
 </html>
