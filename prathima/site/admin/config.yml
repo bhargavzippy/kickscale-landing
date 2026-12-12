@@ -1324,6 +1324,14 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -1625,6 +1633,14 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -1899,6 +1915,14 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -2168,6 +2192,14 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -2410,6 +2442,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"
@@ -2681,6 +2721,70 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
+              - name: "projects"
+                label: "Projects"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - name: "sayuk"
+                    label: "Sayuk"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - name: "name"
+                        label: "Name"
+                        required: false
+                        widget: "string"
+                      - name: "call"
+                        label: "Call"
+                        required: false
+                        widget: "string"
+                      - name: "whatsapp"
+                        label: "Whatsapp"
+                        required: false
+                        widget: "string"
+                  - name: "avali"
+                    label: "Avali"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - name: "name"
+                        label: "Name"
+                        required: false
+                        widget: "string"
+                      - name: "call"
+                        label: "Call"
+                        required: false
+                        widget: "string"
+                      - name: "whatsapp"
+                        label: "Whatsapp"
+                        required: false
+                        widget: "string"
+                  - name: "akrida"
+                    label: "Akrida"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - name: "name"
+                        label: "Name"
+                        required: false
+                        widget: "string"
+                      - name: "call"
+                        label: "Call"
+                        required: false
+                        widget: "string"
+                      - name: "whatsapp"
+                        label: "Whatsapp"
+                        required: false
+                        widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -2903,6 +3007,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"
@@ -3152,6 +3264,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"
@@ -3406,6 +3526,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"
@@ -3703,6 +3831,14 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -3926,6 +4062,14 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -4148,6 +4292,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"
@@ -4398,6 +4550,14 @@ collections:
                 required: false
                 hint: "Write it exactly as it should appear on the site."
                 widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
+                widget: "string"
               - name: "hero"
                 label: "Top of page"
                 widget: "object"
@@ -4640,6 +4800,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"
@@ -4909,6 +5077,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"
@@ -5205,6 +5381,14 @@ collections:
                 label: "Name"
                 required: false
                 hint: "Write it exactly as it should appear on the site."
+                widget: "string"
+              - name: "call"
+                label: "Call"
+                required: false
+                widget: "string"
+              - name: "whatsapp"
+                label: "Whatsapp"
+                required: false
                 widget: "string"
               - name: "hero"
                 label: "Top of page"

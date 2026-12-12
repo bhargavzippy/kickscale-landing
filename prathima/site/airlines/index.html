@@ -48,6 +48,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .menu a:hover{background:var(--g100);color:var(--g700)}
 .menu .pg{font-size:.875rem;color:var(--g500);border-top:1px solid var(--g200);border-radius:0 0 .75rem .75rem;margin-top:.25rem}
 @media (min-width:768px){.links{display:flex}.burger,.menu{display:none!important}}
+/* Header "Get a quote" pill (12 Dec): navy on the sky and on the solid nav; compact next to the burger on phones. */
+.btn-q{display:inline-flex;align-items:center;min-height:40px;padding:0 1.25rem;border:0;border-radius:9999px;background:var(--blue);color:#fff;font:600 .9375rem/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s}
+.btn-q:hover{background:var(--blue-h)}
+.btn-q:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--blue)}
+.nav-r{display:flex;align-items:center;gap:.5rem}
+.btn-q-m{min-height:36px;padding:0 .9rem;font-size:.875rem}
+.menu .mq{width:100%;justify-content:center;min-height:44px;margin-top:.25rem;font-size:1rem}
+@media (min-width:768px){.btn-q-m{display:none}}
+@media (max-width:767px){.brand{font-size:1.25rem}}
+@media (max-width:380px){.brand{font-size:1.0625rem}.btn-q-m{padding:0 .7rem;font-size:.8125rem}.nav-r{gap:.25rem}}
+@media (max-width:359px){.nav-in{gap:.5rem}.brand{font-size:.95rem}.btn-q-m{padding:0 .55rem;font-size:.75rem}}
+@media (min-width:768px) and (max-width:1023px){.brand{font-size:1.25rem}.links{gap:.9rem;font-size:.9375rem}.links .pg{padding-left:.9rem}.btn-q{padding:0 1rem;font-size:.875rem}}
 
 /* ---- hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#3368cf,#bcd4f5 60%,#eef4fd)}
@@ -117,7 +129,9 @@ section.s + section.s{border-top:1px solid var(--blue-100)}
 .ticks li::before{content:"";position:absolute;left:0;top:.35em;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/62% no-repeat}
 
 .cards3{display:grid;gap:1.25rem;grid-template-columns:1fr;margin-top:3rem}
-@media (min-width:768px){.cards3{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:768px){.cards3{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1200px){.cards3{grid-template-columns:repeat(4,1fr)}}
+.price.jet{margin-top:2.5rem;font-size:clamp(2rem,4.5vw,3.25rem)}
 .cards3 .card h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin:1.25rem 0 .5rem}
 .cards3 .card p{color:var(--g600);line-height:1.6}
 .ico{width:44px;height:44px;border-radius:12px;background:var(--blue-50);display:grid;place-items:center;color:var(--blue)}
@@ -176,21 +190,26 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
 .q-state{font-size:.9375rem;line-height:1.5}
 .q-state[data-s=ok]{color:var(--ok)}.q-state[data-s=fail]{color:var(--err)}
 .done{text-align:center;padding:1rem 0}
+/* Inline quote card in Contact (12 Dec): the SAME form node; it moves into the dialog while the dialog is open. */
+.qcard{background:#fff;color:var(--g900);border-radius:1.5rem;padding:2rem;box-shadow:0 30px 80px -30px rgba(5,15,50,.6)}
+@media (max-width:480px){.qcard{padding:1.5rem 1.25rem}}
+.qcard .btn-g{background:var(--blue-50);color:var(--blue)}.qcard .btn-g:hover{background:var(--blue-100)}
 .done h3{font-size:1.5rem;font-weight:500;color:var(--ink);margin-bottom:.5rem}
 .done p{color:var(--g600);line-height:1.6;margin-bottom:1.25rem}
 </style>
-<title>Hyderabad Airlines | Charter Flights from Hyderabad</title>
-<meta name="description" content="Hyderabad Airlines, the charter business of Prathima Group. Tell us the trip you have in mind, or call 83338 13782.">
+<title>Hyderabad Airlines | Private Jet and Helicopter Charter, Hyderabad</title>
+<meta name="description" content="Hyderabad Airlines, the charter business of Prathima Group: helicopter charters from Begumpet Airport and private jets arranged on request. Call 83338 13782.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prathima Group">
-<meta property="og:title" content="Hyderabad Airlines | Charter Flights from Hyderabad">
-<meta property="og:description" content="Hyderabad Airlines, the charter business of Prathima Group. Tell us the trip you have in mind, or call 83338 13782.">
+<meta property="og:title" content="Hyderabad Airlines | Private Jet and Helicopter Charter, Hyderabad">
+<meta property="og:description" content="Hyderabad Airlines, the charter business of Prathima Group: helicopter charters from Begumpet Airport and private jets arranged on request. Call 83338 13782.">
 <meta property="og:image" content="/prathima/site/img/share/group-building-group-1280-1200x630.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Prathima Group office building with the Prathima sign, behind palm trees">
 <meta name="twitter:card" content="summary_large_image">
-<script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","name":"Hyderabad Airlines","legalName":"Hyderabad Airlines Private Limited","foundingDate":"2022","description":"Private helicopter charter from Begumpet Airport, Hyderabad: corporate travel, VIP transportation and hourly hire.","telephone":["+918333813782","+919059782798"],"email":"info@hyderabadairlines.com","priceRange":"From INR 4,00,000 per hour","address":{"@type":"PostalAddress","streetAddress":"Plot No. 213, Road No. 1, Film Nagar, Jubilee Hills","addressLocality":"Hyderabad","postalCode":"500096","addressRegion":"Telangana","addressCountry":"IN"},"founder":{"@type":"Person","name":"B. Srinivas Rao"},"parentOrganization":{"@id":"/prathima/site/#org","name":"Prathima Group"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I book a flight for today?","acceptedAnswer":{"@type":"Answer","text":"No. Same-day bookings are not possible. Book well in advance; every charter is subject to availability."}},{"@type":"Question","name":"How far can the helicopter fly?","acceptedAnswer":{"@type":"Answer","text":"We operate from airports across India, except hilltop regions. Hyderabad is our base, and flying from another base carries ferry charges."}},{"@type":"Question","name":"How many passengers can fly?","acceptedAnswer":{"@type":"Answer","text":"Up to 5 passengers, in our Airbus EC135 P3H."}},{"@type":"Question","name":"How is payment made?","acceptedAnswer":{"@type":"Answer","text":"The full amount is paid before the charter date, by bank transfer."}},{"@type":"Question","name":"What do I need to bring?","acceptedAnswer":{"@type":"Answer","text":"We share the ID you need, your reporting time, baggage limits and the safety briefing before the flight."}},{"@type":"Question","name":"Do you arrange ground transport?","acceptedAnswer":{"@type":"Answer","text":"No. Ground transport is not arranged by us."}},{"@type":"Question","name":"What if I need to cancel?","acceptedAnswer":{"@type":"Answer","text":"Cancellation and refund terms are discussed with our Accountable Manager when you book."}}]},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
+<script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","name":"Hyderabad Airlines","legalName":"Hyderabad Airlines Private Limited","foundingDate":"2022","description":"Private helicopter charter from Begumpet Airport, Hyderabad: corporate travel, VIP transportation and hourly hire.","telephone":["+918333813782","+919059782798"],"email":"info@hyderabadairlines.com","priceRange":"From INR 4,00,000 per hour","address":{"@type":"PostalAddress","streetAddress":"Plot No. 213, Road No. 1, Film Nagar, Jubilee Hills","addressLocality":"Hyderabad","postalCode":"500096","addressRegion":"Telangana","addressCountry":"IN"},"founder":{"@type":"Person","name":"B. Srinivas Rao"},"parentOrganization":{"@id":"/prathima/site/#org","name":"Prathima Group"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you offer private jets?","acceptedAnswer":{"@type":"Answer","text":"Yes. We arrange private jet charters on request. Tell us your route, date and how many are flying, and we will come back with a quote."}},{"@type":"Question","name":"Can I book a flight for today?","acceptedAnswer":{"@type":"Answer","text":"No. Same-day bookings are not possible. Book well in advance; every charter is subject to availability."}},{"@type":"Question","name":"How far can the helicopter fly?","acceptedAnswer":{"@type":"Answer","text":"We operate from airports across India, except hilltop regions. Hyderabad is our base, and flying from another base carries ferry charges."}},{"@type":"Question","name":"How many passengers can fly?","acceptedAnswer":{"@type":"Answer","text":"Up to 5 passengers in our Airbus EC135 P3H helicopter. For a private jet, it depends on the aircraft we arrange for you."}},{"@type":"Question","name":"How is payment made?","acceptedAnswer":{"@type":"Answer","text":"The full amount is paid before the charter date, by bank transfer."}},{"@type":"Question","name":"What do I need to bring?","acceptedAnswer":{"@type":"Answer","text":"We share the ID you need, your reporting time, baggage limits and the safety briefing before the flight."}},{"@type":"Question","name":"Do you arrange ground transport?","acceptedAnswer":{"@type":"Answer","text":"No. Ground transport is not arranged by us."}},{"@type":"Question","name":"What if I need to cancel?","acceptedAnswer":{"@type":"Answer","text":"Cancellation and refund terms are discussed with our Accountable Manager when you book."}}]},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
+<style>.pgf{position:fixed;z-index:70;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--pgf-lift,0px) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;transition:opacity .2s}.pgf[data-away]{opacity:0;visibility:hidden;pointer-events:none}.pgf-b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}.pgf-b svg{width:28px;height:28px}.pgf-wa{background:#25D366}.pgf-call{background:var(--pgf-call,#14213D)}.pgf-b:hover{transform:translateY(-2px)}.pgf-b:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--pgf-call,#14213D)}@media (max-width:767px){.pgf-b{width:52px;height:52px}.pgf-b svg{width:26px;height:26px}}@media (prefers-reduced-motion:reduce){.pgf,.pgf-b{transition:none}.pgf-b:hover{transform:none}}</style>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -203,11 +222,15 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
       <li><a href="#benefits">Benefits</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a class="pg" href="/prathima/site/">Prathima Group</a></li>
+      <li><button class="btn-q" type="button" data-quote>Get a quote</button></li>
     </ul>
+    <div class="nav-r">
+    <button class="btn-q btn-q-m" type="button" data-quote>Get a quote</button>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
       <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
+    </div>
     <ul class="menu" id="menu" hidden>
       <li><a href="#start">Start</a></li>
       <li><a href="#story">Story</a></li>
@@ -215,6 +238,7 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
       <li><a href="#benefits">Benefits</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a class="pg" href="/prathima/site/">Prathima Group</a></li>
+      <li><button class="btn-q mq" type="button" data-quote>Get a quote</button></li>
     </ul>
   </nav>
 </header>
@@ -226,8 +250,8 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
   <div class="hero-in">
     <div class="hero-main">
       <div class="hero-copy">
-        <p class="label">Private helicopter charter</p>
-        <h1 class="h1" id="h1"><span class="sr">Hyderabad Airlines, private helicopter charter. </span><span class="a">Premium.</span><span class="b">Accessible.</span></h1>
+        <p class="label">Private jet and helicopter charter</p>
+        <h1 class="h1" id="h1"><span class="sr">Hyderabad Airlines, private jet and helicopter charter. </span><span class="a">Premium.</span><span class="b">Accessible.</span></h1>
         <p class="sub">Your dedication deserves recognition.</p>
         <div class="btns">
           <a class="btn btn-g" href="#story">Discover</a>
@@ -243,7 +267,7 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
     <div>
       <p class="eyebrow">Our story</p>
       <h2 class="h2" id="story-h"><span class="a">Flying from Hyderabad</span> since 2022.</h2>
-      <p class="lede">Hyderabad Airlines was established in 2022 by B. Srinivas Rao, its founder and Managing Director, and is part of Prathima Group. We fly private helicopter charters from our base at Begumpet Airport, Hyderabad.</p>
+      <p class="lede">Hyderabad Airlines was established in 2022 by B. Srinivas Rao, its founder and Managing Director, and is part of Prathima Group. We fly private helicopter charters from our base at Begumpet Airport, Hyderabad, and arrange private jet charters on request.</p>
       <ul class="facts">
         <li><b>Base</b><span>Begumpet Airport, Hyderabad</span></li>
         <li><b>Head office</b><span>Plot No. 213, Road No. 1, Film Nagar, Jubilee Hills, Hyderabad 500096</span></li>
@@ -251,7 +275,7 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
       </ul>
     </div>
     <div class="card">
-      <p class="eyebrow">The aircraft</p>
+      <p class="eyebrow">Our helicopter</p>
       <dl class="spec">
         <dt>Helicopter</dt><dd>Airbus EC135 P3H</dd>
         <dt>Registration</dt><dd>VT-BHH</dd>
@@ -270,6 +294,8 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
       <h2 class="sr" id="rates-h">Charter rates</h2>
       <p class="price"><small>Helicopter charter</small>From ₹4 lakh per hour</p>
       <p class="price-note">Plus administration and other applicable charges. Ask us for an exact quote for your trip.</p>
+      <p class="price jet"><small>Private jet charter</small>Quoted per trip</p>
+      <p class="price-note">Tell us your route, date and passengers, and we will arrange the jet and send you a quote.</p>
       <div class="btns" style="justify-content:flex-start;margin-top:2rem">
         <button class="btn btn-d" type="button" data-quote>Ask for a quote</button>
       </div>
@@ -288,8 +314,13 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
 <section class="s" id="benefits" aria-labelledby="benefits-h">
   <div class="wrap">
     <p class="eyebrow">Benefits</p>
-    <h2 class="h2" id="benefits-h"><span class="a">One helicopter.</span> Your schedule.</h2>
+    <h2 class="h2" id="benefits-h"><span class="a">Jet or helicopter.</span> Your schedule.</h2>
     <div class="cards3">
+      <div class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
+        <h3>Private jet charter</h3>
+        <p>Private jets arranged on request, for the route, date and group you need.</p>
+      </div>
       <div class="card">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
         <h3>Corporate helicopter travel</h3>
@@ -310,12 +341,13 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
       <div class="card">
         <h3>Where we fly</h3>
         <ul class="ticks">
-          <li>From airports across India, except hilltop regions.</li>
-          <li>Hyderabad is our base. Flying from another base for a period carries ferry charges.</li>
+          <li>Helicopter: from airports across India, except hilltop regions.</li>
+          <li>Hyderabad is our base. Flying the helicopter from another base for a period carries ferry charges.</li>
+          <li>Private jets: arranged for your route. Ask us for a quote.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Safety</h3>
+        <h3>Safety on our helicopter</h3>
         <ul class="ticks">
           <li>Pre-flight checks are completed before every flight.</li>
           <li>The Pilot in Command releases the aircraft and decides it is safe to fly.</li>
@@ -332,9 +364,10 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
     <p class="eyebrow">FAQ</p>
     <h2 class="h2" id="faq-h"><span class="a">Questions</span> before you fly.</h2>
     <div class="faq">
+      <details><summary>Do you offer private jets?</summary><p>Yes. We arrange private jet charters on request. Tell us your route, date and how many are flying, and we will come back with a quote.</p></details>
       <details><summary>Can I book a flight for today?</summary><p>No. Same-day bookings are not possible. Book well in advance; every charter is subject to availability.</p></details>
       <details><summary>How far can the helicopter fly?</summary><p>We operate from airports across India, except hilltop regions. Hyderabad is our base, and flying from another base carries ferry charges.</p></details>
-      <details><summary>How many passengers can fly?</summary><p>Up to 5 passengers, in our Airbus EC135 P3H.</p></details>
+      <details><summary>How many passengers can fly?</summary><p>Up to 5 passengers in our Airbus EC135 P3H helicopter. For a private jet, it depends on the aircraft we arrange for you.</p></details>
       <details><summary>How is payment made?</summary><p>The full amount is paid before the charter date, by bank transfer.</p></details>
       <details><summary>What do I need to bring?</summary><p>We share the ID you need, your reporting time, baggage limits and the safety briefing before the flight.</p></details>
       <details><summary>Do you arrange ground transport?</summary><p>No. Ground transport is not arranged by us.</p></details>
@@ -349,39 +382,24 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
       <p class="eyebrow">Contact</p>
       <h2 class="h2" id="contact-h"><span class="a">Plan your</span> charter.</h2>
       <p class="lede" style="color:var(--g300)">Tell us the date, the route and how many are flying. We will come back with a quote.</p>
-      <div class="btns" style="justify-content:flex-start;margin-top:2rem">
-        <button class="btn btn-g" type="button" data-quote>Book Now</button>
-      </div>
       <ul class="people">
         <li><b>Prathyuha Reddy</b>Accountable Manager</li>
         <li><b>V. Abhinay P. Rao</b>Operations Manager</li>
       </ul>
-    </div>
-    <ul class="clist">
+      <ul class="clist">
       <li><span>Call or WhatsApp</span><a href="tel:+918333813782" data-ev="call_click">83338 13782</a><a class="wa" data-wa="918333813782" href="https://wa.me/918333813782" data-ev="whatsapp_click">WhatsApp 83338 13782</a></li>
       <li><span>Call or WhatsApp</span><a href="tel:+919059782798" data-ev="call_click">90597 82798</a><a class="wa" data-wa="919059782798" href="https://wa.me/919059782798" data-ev="whatsapp_click">WhatsApp 90597 82798</a></li>
       <li><span>Email</span><a href="mailto:info@hyderabadairlines.com">info@hyderabadairlines.com</a></li>
       <li><span>Base</span><strong>Begumpet Airport, Hyderabad</strong></li>
-    </ul>
-  </div>
-</section>
-</main>
-
-<footer class="wrap foot">
-  <span>Hyderabad Airlines Private Limited, Plot No. 213, Road No. 1, Film Nagar, Jubilee Hills, Hyderabad 500096</span>
-  <a href="/prathima/site/">Part of Prathima Group</a>
-</footer>
-
-<dialog class="q" id="quote" aria-labelledby="q-h">
-  <div class="q-in">
-    <div class="q-head">
-      <div><h2 id="q-h">Ask for a quote</h2><p>Tell us about the trip. We will call you back with an exact quote.</p></div>
-      <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </ul>
     </div>
+    <div class="qcard" id="q-home" role="region" aria-label="Ask for a quote">
+  <div id="qbody">
     <form id="qf" novalidate>
       <div class="fg">
+        <div class="f full"><label for="q-craft">Aircraft</label><select id="q-craft" name="craft" required aria-describedby="q-craft-e"><option value="">Choose</option><option>Helicopter</option><option>Private jet</option><option>Not sure yet</option></select><span class="e" id="q-craft-e"></span></div>
         <div class="f"><label for="q-date">Travel date</label><input id="q-date" name="date" type="date" required aria-describedby="q-date-e q-date-h"><span class="e" id="q-date-e"></span><span class="sr" id="q-date-h">Same-day bookings are not possible.</span></div>
-        <div class="f"><label for="q-pax">Passengers</label><select id="q-pax" name="pax" required aria-describedby="q-pax-e"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span class="e" id="q-pax-e"></span></div>
+        <div class="f"><label for="q-pax">Passengers</label><select id="q-pax" name="pax" required aria-describedby="q-pax-e"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 to 8</option><option>9 to 12</option><option>13 or more</option></select><span class="e" id="q-pax-e"></span></div>
         <div class="f"><label for="q-from">Pickup location</label><input id="q-from" name="from" required maxlength="120" autocomplete="off" aria-describedby="q-from-e"><span class="e" id="q-from-e"></span></div>
         <div class="f"><label for="q-to">Destination</label><input id="q-to" name="to" required maxlength="120" autocomplete="off" aria-describedby="q-to-e"><span class="e" id="q-to-e"></span></div>
         <div class="f"><label for="q-hrs">Flying hours</label><input id="q-hrs" name="hours" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" required aria-describedby="q-hrs-e"><span class="e" id="q-hrs-e"></span></div>
@@ -403,8 +421,26 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
     <div class="done" id="q-done" hidden tabindex="-1">
       <h3>Thank you.</h3>
       <p>Your request is with our team. We will call you to confirm the quote.</p>
-      <button class="btn btn-g" type="button" data-close>Close</button>
+      <button class="btn btn-g" type="button" data-again>Send another request</button>
     </div>
+  </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>Hyderabad Airlines Private Limited, Plot No. 213, Road No. 1, Film Nagar, Jubilee Hills, Hyderabad 500096</span>
+  <a href="/prathima/site/">Part of Prathima Group</a>
+</footer>
+
+<dialog class="q" id="quote" aria-labelledby="q-h">
+  <div class="q-in">
+    <div class="q-head">
+      <div><h2 id="q-h">Ask for a quote</h2><p>Tell us about the trip. We will call you back with an exact quote.</p></div>
+      <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div id="q-slot"></div>
   </div>
 </dialog>
 
@@ -446,7 +482,7 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
   addEventListener("scroll", onScroll, { passive: true }); onScroll()
   function setMenu(open) { burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Close menu" : "Open menu"); menu.hidden = !open; if (open) nav.classList.add("solid"); else onScroll() }
   burger.addEventListener("click", function () { setMenu(menu.hidden) })
-  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false) })
+  menu.addEventListener("click", function (e) { if (e.target.closest("a,[data-quote]")) setMenu(false) })
   d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus() } })
   d.addEventListener("click", function (e) { if (!menu.hidden && !nav.contains(e.target)) setMenu(false) })
 
@@ -459,18 +495,24 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
   var dlg = d.getElementById("quote"), form = d.getElementById("qf"), state = d.getElementById("q-state"), done = d.getElementById("q-done"), started = false
   function istDate(add) { var t = new Date(Date.now() + 5.5 * 3600e3 + add * 864e5); return t.toISOString().slice(0, 10) }
   var date = d.getElementById("q-date"); date.min = istDate(1)
+  // ONE form: it lives in the Contact card (#q-home) and moves into the dialog (#q-slot) while the dialog is open.
+  var qbody = d.getElementById("qbody"), home = d.getElementById("q-home"), slot = d.getElementById("q-slot")
+  function fresh() { form.hidden = false; done.hidden = true; state.textContent = ""; state.removeAttribute("data-s") }
   function openQuote() {
-    form.hidden = false; done.hidden = true; state.textContent = ""; state.removeAttribute("data-s")
+    fresh(); slot.appendChild(qbody)
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "")
-    setTimeout(function () { date.focus() }, 30)
+    setTimeout(function () { d.getElementById("q-craft").focus() }, 30)
   }
   d.querySelectorAll("[data-quote]").forEach(function (b) { b.addEventListener("click", openQuote) })
   dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close() })
+  dlg.addEventListener("close", function () { home.appendChild(qbody); fresh() })
+  done.querySelector("[data-again]").addEventListener("click", function () { if (dlg.open) dlg.close(); else { fresh(); d.getElementById("q-craft").focus() } })
   form.addEventListener("input", function () { if (!started) { started = true; ev("form_start", { form: "airlines_quote" }) } })
 
   var MSG = {
     date: function (el) { return !el.value ? "Choose the travel date." : el.value < el.min ? "Same-day bookings are not possible. Choose a later date." : "" },
-    pax: function (el) { return el.value ? "" : "Choose how many are flying (1 to 5)." },
+    craft: function (el) { return el.value ? "" : "Choose helicopter or private jet." },
+    pax: function (el) { return !el.value ? "Choose how many are flying." : (d.getElementById("q-craft").value === "Helicopter" && !/^[1-5]$/.test(el.value)) ? "Our helicopter seats up to 5. Choose 5 or fewer, or pick a private jet." : "" },
     from: function (el) { return el.value.trim() ? "" : "Enter the pickup location." },
     to: function (el) { return el.value.trim() ? "" : "Enter the destination." },
     hours: function (el) { var n = parseFloat(el.value); return !el.value ? "Enter the flying hours." : !(n >= 0.5 && n <= 24) ? "Enter between 0.5 and 24 hours." : "" },
@@ -495,11 +537,11 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
     if (bad) { bad.focus(); state.dataset.s = "fail"; state.textContent = "Please check the highlighted fields."; return }
     var f = form.elements, mob = f.mobile.value.replace(/\D/g, ""), cc = f.cc.value, full = "+" + cc + " " + mob
     var need = "Charter quote. Travel date: " + f.date.value + ". Pickup: " + f.from.value.trim() + ". Destination: " + f.to.value.trim() +
-      ". Passengers: " + f.pax.value + ". Flying hours: " + f.hours.value + ". Purpose: " + f.purpose.value + ". Mobile: " + full + "."
+      ". Aircraft: " + f.craft.value + ". Passengers: " + f.pax.value + ". Flying hours: " + f.hours.value + ". Purpose: " + f.purpose.value + ". Mobile: " + full + "."
     var q = new URLSearchParams(location.search)
     var row = { lead_id: leadId(), name: f.name.value.trim(), mobile: cc === "91" ? mob : cc + mob, email: f.email.value.trim(), need: need,
       brand: BRAND, sheet: BRAND, page: "airlines", source: "contact-form", at: new Date().toISOString(),
-      travel_date: f.date.value, pickup: f.from.value.trim(), destination: f.to.value.trim(), passengers: f.pax.value, flying_hours: f.hours.value, purpose: f.purpose.value, mobile_full: full,
+      travel_date: f.date.value, pickup: f.from.value.trim(), destination: f.to.value.trim(), aircraft: f.craft.value, passengers: f.pax.value, flying_hours: f.hours.value, purpose: f.purpose.value, mobile_full: full,
       utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "", utm_campaign: q.get("utm_campaign") || "", utm_term: q.get("utm_term") || "", referrer: d.referrer || "" }
     var btn = form.querySelector("[type=submit]"); btn.disabled = true; state.removeAttribute("data-s"); state.textContent = "Sending"
     try {
@@ -514,5 +556,51 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
   })
 })()
 </script>
+<script>(function (C) {
+  var d = document, w = window
+  if (!C || !C.call) return
+  var g = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 3C7.3 3 3.46 6.84 3.46 11.58c0 1.5.4 2.96 1.15 4.25L3 21l5.32-1.4a8.6 8.6 0 0 0 3.72.85h.01c4.74 0 8.58-3.84 8.58-8.58C20.63 6.84 16.78 3 12.04 3zm4.96 12.16c-.2.58-1.18 1.1-1.64 1.16-.42.06-.96.08-1.55-.1-.36-.1-.82-.26-1.41-.5-2.48-1.07-4.1-3.57-4.22-3.74-.12-.16-1.02-1.36-1.02-2.6 0-1.23.64-1.84.87-2.09.22-.26.49-.32.65-.32h.47c.15 0 .35-.06.55.42.2.5.7 1.72.76 1.84.06.13.1.27.02.44-.08.16-.12.27-.24.41-.12.15-.25.33-.36.44-.12.12-.24.25-.1.48.14.23.62 1.02 1.33 1.66.92.82 1.69 1.07 1.93 1.2.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.14 1.16z"/></svg>'
+  var p = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'
+  var msg = "Hi, I found " + C.name + " on the Prathima Group website and would like to know more."
+  var box = d.createElement("div")
+  box.className = "pgf"
+  box.setAttribute("role", "group")
+  box.setAttribute("aria-label", "Contact " + C.name)
+  if (C.lift) box.style.setProperty("--pgf-lift", C.lift + "px")
+  box.innerHTML = (C.wa ? '<a class="pgf-b pgf-wa" data-ev="whatsapp_click" target="_blank" rel="noopener" href="https://wa.me/' + C.wa + "?text=" + encodeURIComponent(msg) + '" aria-label="WhatsApp ' + C.name + '" title="WhatsApp ' + C.name + '">' + g + "</a>" : "") +
+    '<a class="pgf-b pgf-call" data-ev="call_click" href="tel:+' + C.call + '" aria-label="Call ' + C.name + '" title="Call ' + C.name + '">' + p + "</a>"
+  function mount() {
+    d.body.appendChild(box)
+    var col = C.color, pk = d.querySelector(".pk")
+    if (!col && pk) col = getComputedStyle(pk).getPropertyValue("--night").trim()
+    if (col) box.style.setProperty("--pgf-call", col)
+    box.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-ev]"); if (!a) return
+      e.stopPropagation() // the page's own [data-ev] listener would count it twice
+      try { (w.dataLayer = w.dataLayer || []).push({ event: a.dataset.ev, brand: C.name, location: "float" }) } catch (x) {}
+    })
+    var q = 0
+    function hit(a, b) { return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top && b.width > 0 }
+    function check() {
+      q = 0
+      var away = !!d.querySelector('dialog[open],.pbot-panel,.pgs-nav[data-open="true"],#menu:not([hidden]),details.t-menu[open],.lb:not([hidden])')
+      if (!away) {
+        box.removeAttribute("data-away")
+        var r = box.getBoundingClientRect(), c = d.querySelector(".pg-consent:not([hidden])")
+        if (c && hit(r, c.getBoundingClientRect())) away = true
+        // step aside for anything you can tap or type in under it (Send buttons, links, fields), never the fixed header
+        var s = d.querySelectorAll('main a[href],main button,main input,main select,main textarea,section a[href],section button,section input,section select,section textarea,form button,form input,form select,form textarea')
+        for (var i = 0; !away && i < s.length; i++) if (!box.contains(s[i]) && hit(r, s[i].getBoundingClientRect())) away = true
+      }
+      if (away) box.setAttribute("data-away", "") ; else box.removeAttribute("data-away")
+    }
+    function soon() { if (!q) q = requestAnimationFrame(check) }
+    w.addEventListener("scroll", soon, { passive: true })
+    w.addEventListener("resize", soon)
+    new MutationObserver(soon).observe(d.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "hidden", "data-open", "class"] })
+    check()
+  }
+  if (d.body) mount(); else d.addEventListener("DOMContentLoaded", mount)
+})({"name":"Hyderabad Airlines","call":"918333813782","wa":"918333813782","color":"#1E3A8A","lift":0})</script>
 </body>
 </html>
