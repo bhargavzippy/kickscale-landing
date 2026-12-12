@@ -196,6 +196,33 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
 .qcard .btn-g{background:var(--blue-50);color:var(--blue)}.qcard .btn-g:hover{background:var(--blue-100)}
 .done h3{font-size:1.5rem;font-weight:500;color:var(--ink);margin-bottom:.5rem}
 .done p{color:var(--g600);line-height:1.6;margin-bottom:1.25rem}
+/* ---- 12 Dec (Bhargav: dark only). Night: the grey scale flips (g50 = page, g900 = text), blue as TEXT lifts to a
+   light sky blue, blue as a FILL stays deep so white labels keep AA. Layout and content unchanged. */
+:root{--g50:#070F24;--g100:#0E1A3A;--g200:#16254D;--g300:#2A3B66;--g400:#8E9CBC;--g500:#AAB5CD;--g600:#C3CBDC;--g700:#D3D9E6;--g800:#E4E8F0;--g900:#F3F5FA;
+  --ink:#EEF2FA;--ink-h:#fff;--blue:#9DBDFF;--blue-h:#C2D5FF;--blue-50:rgba(157,189,255,.12);--blue-100:rgba(157,189,255,.18);--blue-300:#A9C3FF;--sky:#0A1530;--err:#FF8A80;--ok:#7FD6A0;--fill:#2B4FB3;--fill-h:#1E3A8A}
+html{color-scheme:dark}
+.nav.solid{background:rgba(7,15,36,.8);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--blue-100)}
+.menu{background:rgba(9,18,42,.96)}
+.btn-q,.btn-d{background:var(--fill);color:#fff}.btn-q:hover,.btn-d:hover{background:var(--fill-h)}
+.btn-q:focus-visible{box-shadow:0 0 0 4px var(--fill)}
+.hero{background:linear-gradient(#060B1A,#0F1D45 60%,#1A2A55)}
+.hero .label{text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero .sub{color:#DCE6FF;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.hero .btn-g{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.hero .btn-g:hover{background:rgba(255,255,255,.2)}
+#story,#benefits{background:#0B1530}
+.card{background:rgba(18,32,70,.72);box-shadow:inset 0 1px 0 rgba(200,220,255,.08),0 20px 50px -24px rgba(0,0,0,.7)}
+#story .card{background:linear-gradient(160deg,rgba(24,40,86,.9) 40%,rgba(43,79,179,.28))}
+.cards3 .card{border-top-color:var(--fill)}
+.ticks li::before{background-color:var(--fill)}
+.btn-o{background:transparent;color:var(--g900);box-shadow:inset 0 0 0 1px var(--g300)}.btn-o:hover{background:var(--g100)}
+.contact{background:radial-gradient(120% 140% at 85% 0%,#1E3A8A 0%,#12265F 45%,#070F24 100%)}
+.contact .btn-g{background:#E8EEFB;color:#1E3A8A}.contact .btn-g:hover{background:#fff}
+dialog.q,.qcard{background:#0E1A3A;color:var(--g900);box-shadow:inset 0 1px 0 rgba(200,220,255,.1),0 30px 80px -30px rgba(0,0,0,.8)}
+.qcard{border:1px solid var(--blue-100)}
+dialog.q::backdrop{background:rgba(2,6,18,.7)}
+.f input,.f select{background:rgba(7,15,36,.7);color:var(--g900);color-scheme:dark}
+.f input:focus,.f select:focus{outline-color:var(--blue);border-color:var(--blue)}
+.qcard .btn-g{background:var(--blue-50);color:var(--blue)}.qcard .btn-g:hover{background:var(--blue-100)}
 </style>
 <title>Hyderabad Airlines | Private Jet and Helicopter Charter, Hyderabad</title>
 <meta name="description" content="Hyderabad Airlines, the charter business of Prathima Group: helicopter charters from Begumpet Airport and private jets arranged on request. Call 83338 13782.">

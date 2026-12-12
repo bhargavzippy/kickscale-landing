@@ -4,7 +4,7 @@
 if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='sectors'}location.replace("/prathima/site/"+(id?id+'/':'')+(a?'#'+a:''))})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAF7F0">
+<meta name="theme-color" content="#060B1A">
 <link rel="icon" href="/prathima/site/img/brand/favicon.svg">
 <style>
 @font-face{font-family:Newsreader;src:url(/prathima/site/fonts/newsreader-latin.woff2) format('woff2');font-weight:300 700;font-display:swap}
@@ -286,6 +286,27 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .pf__nav button{min-height:44px}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){.pf,.rw--zoom .pf{transition:none}}
+/* 12 Dec (Bhargav: dark only). Night backdrop and type only: people, plates' shape and layout unchanged.
+   Same language as the home: deep navy glass, cream type, rich gold. */
+:root{--ink:#F6EEDC;--muted:#CFC5AE;--line:rgba(224,194,65,.22);--cream:#060B1A;--cream2:#1A2850;--gold:#E0C241;--navy:#0B1430}
+html,body{background:radial-gradient(70% 50% at 80% 10%,rgba(57,49,133,.32),transparent 70%),radial-gradient(60% 50% at 10% 90%,rgba(114,196,207,.1),transparent 70%),#060B1A;color:var(--ink)}
+.blobs i{opacity:.4}.blobs i:nth-child(1){background:#1F2E62}.blobs i:nth-child(2){background:#4A3B12}.blobs i:nth-child(3){background:#123A40}
+.card,.rw__row{background:rgba(18,30,62,.74);border-color:rgba(224,194,65,.18);box-shadow:inset 0 1px 0 rgba(255,240,200,.1),0 30px 60px -40px rgba(0,0,0,.8)}
+.dp-plate{background:radial-gradient(ellipse 85% 55% at 50% 28%,#2C3F78,#18264F 55%,#0E1836);box-shadow:inset 0 0 0 1px rgba(224,194,65,.28),0 40px 70px -50px #000}
+.dp-plate svg{opacity:.5}
+.dp-shadow{background:radial-gradient(closest-side,rgb(0 0 0/.6),rgb(0 0 0/.2) 55%,rgb(0 0 0/0))}
+.dp-t{background:#101B3A}
+.dps .eye{color:var(--gold)}
+.rw__left{background:radial-gradient(ellipse 70% 60% at 50% 80%,rgba(44,63,120,.75) 0,rgba(24,38,79,.35) 60%,rgba(24,38,79,0) 100%)}
+.rw__cursor-in{border-color:rgba(246,238,220,.3);background:rgba(246,238,220,.1)}
+.rw__cursor.link .rw__cursor-in,.is-dragging .rw__cursor-in{background:var(--gold);border-color:var(--gold);color:#0B1430}
+.rw__row.on{background:rgba(36,52,100,.92);border-color:rgba(224,194,65,.5)}
+.rw__row small{color:#D8CDB4}
+.pf::before{background:linear-gradient(#0B1430,#060B1A)}
+.pf__body{background:#101B3A;border-color:rgba(224,194,65,.2);box-shadow:0 30px 60px -40px #000}
+.pf__close{background:#18264F;color:var(--ink)}
+.pf__nav button{color:var(--ink)}
+@media (max-width:767px){.m-sheet{background:#060B1A}.m-sheet a{color:var(--ink)}.rw__row,.rw__row.on{background:none;box-shadow:none}.pf{background:#0B1430}.pf::after{background:rgba(246,238,220,.3)}.pf__body{background:none}}
 </style>
 <title>Leadership Team | Prathima Group, Hyderabad</title>
 <meta name="description" content="Meet the people who lead Prathima Group: the Chairman, the founding members and the heads of the Prathima Group companies.">

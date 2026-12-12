@@ -229,3 +229,32 @@ form .b-btn[disabled]{cursor:progress}
   .t-hero .t-cap{gap:4px!important;padding:10px 14px!important}.t-hero .t-name{font-size:clamp(18px,5svh,28px)!important}.t-hero .is-main .t-name{font-size:0!important}
   .t-strip{padding-block:8px!important}.t-hero .t-h1{font-size:clamp(20px,6svh,30px)!important}.t-hero .t-label{margin-bottom:2px}}
 @media (max-width:719px){.t-hero--hub .t-h1{font-size:clamp(22px,7vw,28px)}}
+
+/* 12 Dec (Bhargav: dark only). Night TTPL: the stone page and white paper go dark navy, type goes cream, gold stays the
+   accent. html:root and html-prefixed rules so this wins over _hero/hero.css whatever the load order. Films, plates and
+   floor-plan drawings are unchanged (a plan keeps its white paper so the lines read). */
+html:root{--t-stone:#0B1430;--t-paper:#121E40;--t-line:rgba(227,181,60,.22);--t-muted:#C9C3B4;--t-gold-ink:#E3B53C;--t-gold:#E3B53C;
+  --err:#FF8A80;--ok:#7FD6A0;--warn:#F0B85A;color-scheme:dark}
+html body,html .t-hero,html #home-dlg{color:var(--t-on-dark)}
+html .t-btn,html .b-stone{background:var(--t-on-dark);color:#14213D}
+html .b-navy{background:var(--t-gold-2);color:#14213D}
+html .b-line{color:var(--t-on-dark);border-color:var(--t-on-dark)}
+html .b-ghost{color:var(--t-on-dark);border-color:var(--t-line)}
+html .t-card,html .t-home,html form,html .done{box-shadow:inset 0 1px 0 rgba(246,242,234,.07),0 16px 40px -20px rgba(0,0,0,.7)}
+html .t-chips li{background:rgba(246,242,234,.06)}
+html input,html select{color:var(--t-on-dark);background-color:rgba(6,11,26,.6);border-color:rgba(246,242,234,.28)}
+html select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6F2EA' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+html input::placeholder{color:#9AA0B4}
+html select:disabled{background-color:#1A2546;color:#9AA0B4}
+html select:invalid{color:#B4B9C8}
+html input[type=date]{color-scheme:dark}
+html .mob{background:rgba(6,11,26,.6);border-color:rgba(246,242,234,.28)}
+html .mob span{background:#16234A}
+html .seg button{color:var(--t-on-dark)}
+html .seg button[aria-checked=true]{background:var(--t-gold-2);color:#14213D}
+html .seg button:disabled{color:#7C8294}
+html .done .save{background:rgba(227,181,60,.14)}
+html .nv,html .dx{background:#1A2850;color:var(--t-on-dark);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+html .sl .pl{background:rgba(12,21,40,.86);color:var(--t-on-dark)}
+html #home-dlg::backdrop{background:rgba(2,6,18,.8)}
+html .t-navyband{background:#14213D}
