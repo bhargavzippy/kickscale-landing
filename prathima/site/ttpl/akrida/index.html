@@ -711,7 +711,7 @@ function layout() {
 // clocks
 let t0 = null, pCur = 0, last = performance.now(), roomBg = '', bgNow = null;
 const startIntro = () => { if (t0 === null) t0 = performance.now(); };
-setTimeout(startIntro, 3500);
+setTimeout(startIntro, 1200); const INTRO_SPEED = 2.6;
 const fontsReady = Promise.all(['330 100px Outfit', '100px "Pinyon Script"', '300 16px Poppins', '400 16px Poppins', '500 16px Poppins', '600 16px Poppins'].map(f => document.fonts.load(f)));
 fontsReady.then(() => { layout(); return heroImg.decode ? heroImg.decode().catch(() => {}) : 0; }).then(() => { if (heroImg.complete && heroImg.naturalWidth) cutTower(); else heroImg.addEventListener('load', cutTower, { once: true }); startIntro(); });
 layout(); addEventListener('resize', layout); RM.addEventListener('change', layout);
@@ -724,7 +724,7 @@ function frame(now) {
   if (rm) pCur = 0; // reduced motion: the hero screen stays the hero; the room screen below is drawn at its end state (see the end of frame)
   else { pCur += (pT - pCur) * (1 - Math.exp(-dt / (pT >= 1 ? .06 : .187))); if (Math.abs(pT - pCur) < 1e-4) pCur = pT; } // R6b: once the stage is at or past its release, catch up fast so the cards are never mid-slide as it scrolls away
   let u = pCur * Lx.live, T = Lx.seg[0][0]; for (const [x, y] of Lx.seg) { T = x + Math.min(u, y - x); u -= y - x; if (u <= 0) break; } // pCur -> time over the live beats only
-  const I = rm ? 99 : (t0 === null ? 0 : (now - t0) / 1000);
+  const I = rm ? 99 : (t0 === null ? 0 : (now - t0) / 1000 * INTRO_SPEED); // 12 Dec (Bhargav): the hero intro finishes fast, about 2.3 s instead of 6
   // R8 root fix (drift on scroll-out f_10, ghost word on scroll back up f_20, unpainted cards): the sticky stage scrolls with the page only
   // at the two ends of the story (top, and release). There nothing animates, so every moving layer drops will-change and paints into the
   // stage's one layer: the stage moves as ONE picture. Headed GPU Chrome under load drew the separate layers at different scroll offsets.
