@@ -1211,6 +1211,10 @@ header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
 .rj[data-live] .rm-grid a{min-height:0;background:rgba(10,18,40,.62)}
 /* phone and tall narrow screens: rail across the top, the counter under it, the caption across the bottom */
 @media (max-width:767px){
+ /* 13 Dec: no backdrop blur over the moving scenes on phones (iOS repaints it every frame: the scroll stutter). Solid glass instead. */
+ .rj[data-live] .rj-cap,.rj[data-live] .rm-grid::before,.rj[data-live] .rm-grid a,.rj[data-live] .rj-rail{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .rj[data-live] .rj-cap,.rj[data-live] .rm-grid::before{background:rgba(6,11,26,.86)}
+ .rj[data-live] .rj-rail{background:rgba(6,11,26,.8)}
  .rj{--rj-unit:80svh}
  .rj[data-live] .rj-view{inset:calc(72px + var(--pg-gap,5px)) var(--pg-gap,5px) var(--pg-gap,5px)}
  .rj[data-live] .rj-head{left:20px;right:20px;top:calc(72px + 70px);max-width:none}
@@ -1833,6 +1837,6 @@ html[data-mob-nobot] .pbot{display:none}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){.hm3-acc .a-c{transition:none}}
 </style></div>
-<script src="/prathima/site/app.js?v=202612130653"></script>
+<script src="/prathima/site/app.js?v=202612130712"></script>
 </body>
 </html>
