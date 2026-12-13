@@ -330,7 +330,8 @@ dialog.q::backdrop { background: rgba(3, 8, 5, .7); backdrop-filter: blur(6px) }
   .clist li:nth-child(2), .clist li:nth-child(4) { display: none } /* phone: the Call button and the footer carry these */
   .step h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } /* phone: the big number already says it */
   .qcard { padding: 18px }
-  .fg { grid-template-columns: 1fr }
+  .fg { gap: 8px 10px } .f { gap: 4px } input, select, textarea { min-height: 44px; padding: 8px 12px } .qcard > h3 { font-size: 22px; margin-bottom: 10px } /* 13 Dec (Bhargav): pairs stay side by side, the form fits one phone screen like the home form */
+  .ct-in { display: flex; flex-direction: column } .ct-t { display: contents } .ct-t .clist { order: 3; margin-top: 0 } .ct-t .lead, .ct-t .btns { order: 2 } .qcard { order: 1 } /* phone: heading, buttons, then the form; hours and email under it */
   .tel { grid-template-columns: 116px 1fr }
   .prow { grid-template-columns: 1fr } .prow:nth-child(even) figure { order: 0 }
   .fl { gap: 0 22px }

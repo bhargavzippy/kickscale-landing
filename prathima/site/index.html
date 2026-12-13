@@ -944,6 +944,14 @@ header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
  .pk-gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
  .pk-gal figure:nth-child(n+6){display:none}
  .pk-aura i{width:90vmax;height:90vmax}
+ /* 13 Dec (Bhargav): contact + form on ONE phone screen like the home form: numbers as a 2-up grid, tighter form */
+ .pk-visit{gap:18px}
+ .pk-visit .pk-lines{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;margin-top:14px;border-top:0}
+ .pk-visit .pk-lines li{padding:10px 0;border-top:1px solid var(--line);border-bottom:0;min-width:0}
+ .pk-visit .pk-lines small{font-size:12px;margin-bottom:2px}
+ .pk-visit .pk-tel{font-size:20px;margin-top:2px}.pk-visit .pk-tel-s{font-size:16px}
+ .pk-visit .pk-acts{margin-top:12px}
+ .pk-form .pk-h3{margin-bottom:10px}.pk-form .pgc{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
  .pk *,.pk *::before,.pk *::after{animation:none!important;transition:none!important}
@@ -1198,11 +1206,9 @@ header.pgs-head{padding-inline:max(14px,calc((100vw - var(--wrap)) / 2))}
 .rj[data-live] .rj-cap{margin:0;max-width:none;display:grid;padding:18px 22px 20px;border-radius:20px;background:rgba(6,11,26,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
  border:1px solid color-mix(in srgb,var(--gold2) 24%,transparent);box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
 .rj[data-live] .rj-name{margin-bottom:10px}
-.rj[data-live] .rj-line{margin:0;font-size:clamp(17px,2.3vh,22px);line-height:1.42;visibility:hidden}
+.rj[data-live] .rj-line{margin:0;font-size:clamp(17px,2.3vh,22px);line-height:1.42}
 .rj[data-live] .rj-line+.rj-line{margin-top:8px}
-.rj[data-live] .rj-line[data-on]{visibility:visible}
-.rj[data-live] .rj-line span{display:inline;opacity:0;transition:opacity .2s ease}
-.rj[data-live] .rj-item[data-on] .rj-line[data-on] span{opacity:1}
+/* 13 Dec: the caption shows and hides as ONE piece with its box. The per-word fade layers drew under the glass box after scrolling up (blank, blurred caption) */
 .rj[data-live] .rm-grid{position:absolute;z-index:7;right:calc(var(--pg-gap,8px) + clamp(18px,3vw,48px));top:calc(84px + var(--pg-gap,8px) + clamp(80px,13vh,120px));width:min(460px,34vw);opacity:0;visibility:hidden;transform:translate3d(0,16px,0);
  transition:opacity .45s var(--ease,ease),transform .6s var(--ease,ease),visibility 0s .45s}
 .rj[data-live][data-end] .rm-grid{opacity:1;visibility:visible;transform:none;transition-delay:0s}
@@ -1837,6 +1843,6 @@ html[data-mob-nobot] .pbot{display:none}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){.hm3-acc .a-c{transition:none}}
 </style></div>
-<script src="/prathima/site/app.js?v=202612130712"></script>
+<script src="/prathima/site/app.js?v=202612130750"></script>
 </body>
 </html>

@@ -175,7 +175,21 @@ dialog.q::backdrop{background:rgba(17,24,39,.55)}
 .close{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--g100);cursor:pointer;display:grid;place-items:center;color:var(--g800)}
 .close:hover{background:var(--g200)}.close svg{width:20px;height:20px}
 .fg{display:grid;gap:1rem 1rem;grid-template-columns:1fr 1fr}
-@media (max-width:520px){.fg{grid-template-columns:1fr}}
+/* 13 Dec (Bhargav): phone form fits ONE screen like the home form: two columns kept, tighter rows; contacts as a compact grid */
+@media (max-width:520px){
+.fg{gap:.55rem .6rem}.f{gap:.25rem}.f label{font-size:.8125rem}
+.f input,.f select{min-height:44px;padding:.45rem .6rem;font-size:16px;border-radius:.6rem}
+.qcard{padding:1.1rem 1rem}.q-note{margin:.7rem 0 .6rem}
+.people{grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.1rem;font-size:.875rem}
+.clist{grid-template-columns:1fr 1fr;gap:.8rem .6rem;margin-top:1.1rem}
+.clist a,.clist strong{font-size:1rem}.clist span{font-size:.75rem}.clist .wa{font-size:.8125rem}
+.clist li:nth-child(n+3){grid-column:1/-1}
+.contact .grid2{display:flex;flex-direction:column;gap:1.25rem}.contact .grid2>div:first-child{display:contents}
+.contact .people,.contact .clist{order:2}.contact .qcard{order:1}
+.fg .f.full:has(#q-name),.fg .f.full:has(#q-mail){grid-column:auto}.fg .f:has(#q-mob){order:1}
+.f input,.f select{min-width:0;max-width:100%}.f input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+.contact .lede{font-size:.9375rem;margin-top:.5rem}.contact .h2{margin-bottom:0}
+}
 .f{display:grid;gap:.4rem;min-width:0}
 .f.full{grid-column:1/-1}
 .f label{font-size:.875rem;font-weight:500;color:var(--g700)}

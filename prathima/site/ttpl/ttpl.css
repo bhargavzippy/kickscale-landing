@@ -140,7 +140,8 @@ form,.done{background:var(--t-paper);border-radius:12px;padding:clamp(18px,3svh,
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .r2.dt{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 @media (max-width:999px){.r2.dt{grid-template-columns:1fr}}
-@media (max-width:600px){.r2{grid-template-columns:1fr}}
+/* 13 Dec (Bhargav): phone form on ONE screen like the home form: pairs stay side by side, rows tighter */
+@media (max-width:600px){.r2{gap:8px}.r2:has(#fMob){grid-template-columns:1fr}form{gap:10px}.fld{gap:4px}.fld>label,.lg{font-size:13px}input,select,.seg,input[type=date]{height:44px;min-height:44px}.mob span{padding:0 8px}.t-calls{margin-top:12px}}
 .fld{display:grid;gap:6px;align-content:start;min-width:0}
 .fld>label,.lg{font:500 14px/1.3 var(--sans)}
 input,select{font:400 16px/1.2 var(--sans);color:var(--t-navy);background:#fff;border:1px solid #B9B2A3;border-radius:8px;padding:0 14px;width:100%;height:48px;min-width:0}
