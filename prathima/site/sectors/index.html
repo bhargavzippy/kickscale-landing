@@ -6,8 +6,8 @@ if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='secto
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>/* R16 gate (4 Dec 2026): phones, touch screens and weak desktops get the 2D library, never the 3D aisle. ?aisle=3d|lib forces one. */
 (function(){var q=(location.search.match(/[?&]aisle=(3d|lib)/)||[])[1],lib;if(q)lib=q==='lib';else{lib=matchMedia('(max-width: 820px), (pointer: coarse)').matches||(navigator.deviceMemory>0&&navigator.deviceMemory<=4);
-if(!lib){try{var c=document.createElement('canvas'),g=c.getContext('webgl',{failIfMajorPerformanceCaveat:true});if(!g)lib=true;else{var d=g.getExtension('WEBGL_debug_renderer_info'),r=d?String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|software|basic render/i.test(r))lib=true;var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}}catch(e){lib=true}}}
-if(lib)document.documentElement.classList.add('lib')})();</script>
+if(!lib){try{var c=document.createElement('canvas'),g=c.getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(!g)lib=true;else{var d=g.getExtension('WEBGL_debug_renderer_info'),r=d?String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|software|basic render/i.test(r))lib=true;var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}}catch(e){lib=true}}}
+if(lib)document.documentElement.classList.add('lib');else if(!location.hash){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/prathima/site/img/sectors/aisle.webp';document.head.appendChild(l)}})();</script>
 <meta name="theme-color" content="#060B1A">
 <link rel="icon" href="/prathima/site/img/brand/favicon.svg">
 <style>
@@ -445,6 +445,53 @@ html,body{background:#060B1A;color:var(--ink)}
 .se .pgc button{color:#0B1430}
 .se .pgc-state[data-state="saved"]{color:#7FD6A0}
 html.lib .se{background:var(--se-page)}
+/* 14 Dec 2026 (Bhargav: "a proper original library, completely with reality elements"). Desktop aisle: rendered pictures under live words.
+   Replaces the drawn floor, walls, cases and spines; sources in sectors-library-src/. The flat phone library (html.lib) is untouched. */
+#pic,#gl{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;z-index:0;pointer-events:none}
+#gl{width:100vw;height:100vh;opacity:0}#gl.on{opacity:1}#gl.in{transition:opacity .5s}
+#vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 62% 72% at 50% 50%,rgba(0,0,0,0.008) 30%,rgba(0,0,0,0.027) 45%,rgba(0,0,0,0.065) 60%,rgba(0,0,0,0.103) 70%,rgba(0,0,0,0.154) 80%,rgba(0,0,0,0.219) 90%,rgba(0,0,0,0.300) 100%,rgba(0,0,0,0.399) 110%,rgba(0,0,0,0.493) 118%)}
+#k{opacity:0}.lit #k{opacity:1;transition:opacity .35s}.k.live{z-index:1}html.lib :is(#pic,#gl,#vig){display:none}
+.bay,.bay.cur{width:760px;height:1215px;margin:-575px 0 0 -380px!important;background:none;box-shadow:none;border-radius:0;transform-style:preserve-3d}
+.bay .sh.main{left:0;right:0;top:auto;bottom:540px;height:230px;padding:0;background:none;box-shadow:none;transform:translateZ(-5px);transform-style:preserve-3d}
+.sh::after{display:none}
+.bay .plq{top:80px;width:232px;min-width:0;height:56px;padding:6px 0 0;box-sizing:border-box;background:none!important;border:0;box-shadow:none!important;border-radius:0;transform:translateX(-50%) translateZ(12px);opacity:0;transition:opacity .35s}
+.bay.cur.by .plq{opacity:1}
+.bay .plq b{font:500 27px/1 var(--serif);color:#F6E3A6;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.bay .plq small{margin-top:4px;font-size:10.5px;line-height:1;letter-spacing:.18em;color:#E8CC6A}
+.sign{display:grid;place-items:center;cursor:pointer;transition:opacity .35s}
+.sign b{font:500 35px/1 var(--serif);letter-spacing:.005em;color:#F6E3A6;text-shadow:0 1px 2px rgba(0,0,0,.7);transform:translateY(-1px)}
+.sign:hover b{color:#FFF3CC}
+.sign{opacity:calc(var(--sa,1)*var(--sb,1));transition:none!important}body.facing .sign{pointer-events:none}
+body.facing .bay:not(.cur){opacity:0;pointer-events:none}
+.bk,.bk.lt{background:none;box-shadow:none;border-radius:4px;color:#FFF3D0}.bk.lt{color:#070B18}
+.bk .t{top:15.5%;bottom:25.5%;padding:0;flex-direction:column;gap:1px;font:500 20px/1.08 var(--serif);white-space:nowrap;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.bk.lt .t{text-shadow:none;font-weight:600}.bk.lt .sd{color:#000;font-weight:600;background:radial-gradient(closest-side,rgba(255,236,190,.34) 55%,transparent)}
+.bk .sd{background:none;box-shadow:none;width:30px;height:30px;margin-left:-15px;bottom:calc(14.3% - 15px);font:500 12.5px/1 var(--serif);color:inherit}
+/* a picture cannot lift its own spine, so the hover is lamp light falling on the book you point at */
+.bk::before{content:"";position:absolute;inset:-3px -2px 0;border-radius:5px;opacity:0;transition:opacity .25s;background:linear-gradient(180deg,rgba(255,226,150,.34),rgba(255,214,130,.1) 60%,rgba(255,214,130,.2));box-shadow:0 0 22px 2px rgba(255,206,120,.38)}
+.bay.cur .bk:hover::before,.bay.cur .bk:focus-visible::before{opacity:1}
+.bay.cur .bk:hover,.bay.cur .bk:focus-visible{transform:none;filter:none}
+.bay:focus-visible{outline:3px solid var(--gold3);outline-offset:-40px}
+.walk{bottom:84px;padding:9px 16px;border-radius:999px;background:var(--night);border:1px solid rgba(224,194,65,.22);color:#F6EEDC;font-size:11px;letter-spacing:.14em}
+.ob{z-index:8}.scrim{background:linear-gradient(rgba(6,11,26,0) 30%,rgba(6,11,26,.72))}
+/* the open book: bound leather boards in the brand colour, a block of cut pages, lamp-lit paper */
+html:not(.lib) .pg,html:not(.lib) .bkf{--pa:url(/prathima/site/img/sectors/paper.webp);--le:url(/prathima/site/img/sectors/leather.webp);border:10px solid transparent;color:#1B2340;background-blend-mode:normal,normal,multiply,normal;background-size:auto,384px,384px,auto}
+html:not(.lib) .pg{border-left:0;border-radius:0 8px 8px 0;padding:5% 3.5% 4% 7%;
+ background:linear-gradient(90deg,rgba(60,36,12,.62),rgba(84,54,22,.26) 5%,rgba(110,74,30,.08) 14%,rgba(255,240,205,.12) 46%,rgba(90,58,22,.16)) padding-box,var(--pa) padding-box,var(--le) border-box,linear-gradient(var(--k),var(--k)) border-box;
+ box-shadow:0 34px 60px -18px rgba(0,0,0,.85),0 8px 18px rgba(0,0,0,.5)}
+html:not(.lib) .bkf{border-right:0;border-radius:8px 0 0 8px;
+ background:linear-gradient(270deg,rgba(60,36,12,.62),rgba(84,54,22,.26) 5%,rgba(110,74,30,.08) 14%,rgba(255,240,205,.12) 50%,rgba(90,58,22,.2)) padding-box,var(--pa) padding-box,var(--le) border-box,linear-gradient(var(--k),var(--k)) border-box;box-shadow:0 34px 60px -18px rgba(0,0,0,.85)}
+html:not(.lib) .pg::after,html:not(.lib) .bkf::after{content:"";position:absolute;pointer-events:none;top:0;bottom:0;width:7px;background:repeating-linear-gradient(90deg,#E9D9B0 0 1px,#A88C5A 1px 2px);box-shadow:inset 0 0 3px rgba(60,36,12,.6)}
+html:not(.lib) .pg::after{right:0;opacity:1!important}html:not(.lib) .bkf::after{left:0}
+html:not(.lib) .pg .eye{color:#6B4C06}html:not(.lib) .pg .eye.rule::before{background:#8A6A12}
+html:not(.lib) .pg h3{color:#14213D;font-weight:500}html:not(.lib) .pg p:not(.eye){color:#37312A}
+html:not(.lib) .pg .fx div{color:#4A4238}html:not(.lib) .pg .fx b{color:#14213D}
+html:not(.lib) .pg .btn{height:44px;padding:0 13px;gap:6px;white-space:nowrap}html:not(.lib) .pg .acts{flex-wrap:nowrap}html:not(.lib) .pg .btn:not(.gold){color:#14213D;border-color:rgba(20,33,61,.5);background:rgba(255,250,235,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+html:not(.lib) .bkf small{color:#6B4C06}html:not(.lib) .bkf span{color:#37312A}
+html:not(.lib) .fr{border-radius:4px 8px 8px 4px;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.05) 5%,rgba(0,0,0,.34) 7.5%,rgba(255,236,200,.1) 11%,rgba(255,236,200,.12) 45%,rgba(0,0,0,.28)),url(/prathima/site/img/sectors/leather.webp),var(--k);background-size:auto,384px,auto;background-blend-mode:normal,multiply,normal;
+ box-shadow:0 30px 50px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,240,210,.25),inset 0 -2px 3px rgba(0,0,0,.5)}
+html:not(.lib) .fr::before{inset:5% 6% 5% 12%;border:2px solid #D2A850;box-shadow:inset 0 0 0 4px rgba(0,0,0,0),inset 0 0 0 5px rgba(210,168,80,.75),0 1px 0 rgba(0,0,0,.35)}
+.bay.far .bk>span{visibility:hidden}
 </style>
 <title>Our Sectors | Prathima Group companies and brands</title>
 <meta name="description" content="All 16 Prathima Group businesses in nine sectors: healthcare, education, infrastructure, hospitality, industries, technology, aviation, solar, Foundation.">
@@ -474,8 +521,9 @@ html.lib .se{background:var(--se-page)}
  </div>
 </header>
 <div class="m-sheet mob-only" id="m-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden><a href="/prathima/site/leadership/">Leadership</a><a href="/prathima/site/sectors/" aria-current="page">Sectors</a><a href="/prathima/site/news/">News</a><a href="/prathima/site/#enquiry">Contact</a><a class="m-enq" href="/prathima/site/#enquiry">Enquire</a></div>
-<div class="k" id="k"><div class="view"><div class="world" id="world"></div></div></div>
-<div class="fog" aria-hidden="true"></div>
+<img id="pic" alt=""><canvas id="gl" aria-hidden="true"></canvas><i id="vig" aria-hidden="true"></i>
+<div class="k live" id="k"><div class="view"><div class="world" id="world"></div></div></div>
+<p class="sr">Prathima Group. Share while you grow.</p>
 
 <div class="ui intro">
  <h1 class="eye">Our Sectors</h1>
@@ -572,108 +620,206 @@ if(LIB){
 
 /* sectors in site order; they alternate left, right down the aisle */
 const S=[];B.forEach(b=>{let s=S.find(s=>s.name===b.sector);if(!s)S.push(s={name:b.sector,id:b.sector.toLowerCase(),books:[]});s.books.push(b)});
-const AW=1500,STEP=900,Z0=-300,INSET=40;
+const AW=1500,STEP=900,Z0=-300,INSET=40,FLOOR=640,AX=AW/2-INSET,ZEND=-4600;
 S.forEach((s,i)=>{s.i=i;s.left=i%2===0;s.z=Z0-Math.floor(i/2)*STEP});
-const zEnd=S[S.length-1].z-700,zStart=1700,LEN=zStart-zEnd,zMid=(zStart+zEnd)/2,FLOOR=370;
 
-/* build the world */
-const world=$('world');
+/* 14 Dec 2026, the photo-real library. sectors-library-src/scene.py (Blender) renders every picture from this page's own camera in this
+   page's own units, and writes the same room as a light mesh (room.bin). WebGL lays the pictures back on that mesh, so between two
+   pictures the books, lamps and signs keep their true place and nothing doubles; at a picture's own spot the view IS the picture.
+   #world = live words and click areas above it, moved by the same camera. */
+const world=$('world'),pic=$('pic'),cvs=$('gl'),PIC='/prathima/site/img/sectors/',HOME=Z0+700; // HOME + 900 = the eye of the first picture
+const KEYS=[1300,1003,707,410,114,-479,-1071,-1664,-2257,-2850]; // eye positions of the aisle pictures, door to lotus wall
+const BAKED={hospitals:'#1F5F6B','cancer-institute':'#720F73',pims:'#24406E',relief:'#3D5A8C',infra:'#B08A1C',ttpl:'#D8C49A',regency:'#7A1F2B',multiplex:'#14213D',serene:'#A3B18A',columbian:'#E9E0CC',pristine:'#5E503F',industries:'#4A4E57',netxcell:'#0F6E8C',airlines:'#3E6FA8',foundation:'#E0C241',solar:'#E3933C'},BID=Object.keys(BAKED);
+const cull=[];
 function plane(cls,w,h,t,html=''){const e=document.createElement('div');e.className='pl '+cls;e.style.cssText='width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+t;e.innerHTML=html;world.appendChild(e);return e}
-/* Floor, ceiling and walls are TILES, not one 6300px plane each. A single plane ran from behind the eye to the far
-   wall; Chrome cannot tile or clip a layer that crosses the camera plane cleanly, and that is what flickered at the
-   left and right edges while walking. Each tile keeps its slice of the original background, so the look is unchanged. */
-const TZ=300,TX=250,OV=1,cull=[];
-function tile(cls,w,h,t,pos,bw,bh,c){const e=plane(cls,w+2*OV,h+2*OV,t);e.style.backgroundSize=bw+'px '+bh+'px';
- e.style.backgroundPosition=(OV-pos[0])+'px '+(OV-pos[1])+'px';cull.push({el:e,c,on:true});return e}
-for(let z0=zEnd;z0<zStart;z0+=TZ){const zc=z0+TZ/2,z1=z0+TZ;
- for(let x0=-AW/2;x0<AW/2;x0+=TX)tile('floor',TX,TZ,'translate3d('+(x0+TX/2)+'px,'+FLOOR+'px,'+zc+'px) rotateX(90deg)',[x0+AW/2,z0-zEnd],AW,LEN,
-  [[x0,FLOOR,z0],[x0+TX,FLOOR,z0],[x0+TX,FLOOR,z1],[x0,FLOOR,z1]]);
- for(let x0=-AW/2;x0<AW/2;x0+=AW/2)tile('ceil',AW/2,TZ,'translate3d('+(x0+AW/4)+'px,-1000px,'+zc+'px) rotateX(-90deg)',[x0+AW/2,zStart-z1],AW,LEN,
-  [[x0,-1000,z0],[x0+AW/2,-1000,z0],[x0+AW/2,-1000,z1],[x0,-1000,z1]]);
- tile('wall',TZ,1370,'translate3d('+(-AW/2)+'px,-315px,'+zc+'px) rotateY(90deg)',[zStart-z1,0],LEN,1370,[[-AW/2,-1000,z0],[-AW/2,-1000,z1],[-AW/2,370,z1],[-AW/2,370,z0]]);
- tile('wall',TZ,1370,'translate3d('+(AW/2)+'px,-315px,'+zc+'px) rotateY(-90deg)',[z0-zEnd,0],LEN,1370,[[AW/2,-1000,z0],[AW/2,-1000,z1],[AW/2,370,z1],[AW/2,370,z0]]);
-}
-/* the end wall in 3 slices, so the side slices can drop out when you face the last shelves; the words stay in the middle one */
-[[-AW/2,300],[-450,900],[450,300]].forEach(([x0,w],j)=>{const e=plane(j===1?'end':'end side',w,1370,'translate3d('+(x0+w/2)+'px,-315px,'+zEnd+'px)',
- j===1?'<div class="endw"><svg class="lotus" viewBox="22 -2 340 212" aria-hidden="true" focusable="false"></svg><b>Prathima Group</b><span>Share while you grow</span></div>':'');
- if(j===1){const g=document.querySelector('.hdr .brand svg > g').cloneNode(true);g.removeAttribute('transform');g.querySelector('[data-petal="petal-underlay"]').remove();g.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));e.querySelector('.lotus').appendChild(g)}e.style.backgroundSize=AW+'px 1370px';e.style.backgroundPosition=(-x0-AW/2)+'px 0';
- cull.push({el:e,on:true,c:[[x0,-1000,zEnd],[x0+w,-1000,zEnd],[x0+w,370,zEnd],[x0,370,zEnd]]})});
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const STOCK=['#6B4F3A','#8A6F4E','#2F3B52','#A39171','#4B5D4F','#7A3B3B','#3F4A5C','#9C8460','#5A4636'];
-function fillers(n,hMin,hMax){let h='';for(let j=0;j<n;j++){const w=16+Math.round(rnd()*20),ht=hMin+Math.round(rnd()*(hMax-hMin));
- h+='<i class="fv'+(j===n-1&&rnd()>.5?' lean':'')+'" style="width:'+w+'px;height:'+ht+'px;background-color:'+STOCK[Math.floor(rnd()*STOCK.length)]+'"></i>'}return h}
+
 S.forEach(s=>{
- const bw=s.books.length>3?82:90, used=s.books.length*(bw+3), side=Math.max(0,Math.floor((660-used)/2/27));
- const books=s.books.map((b,j)=>'<button type="button" class="bk'+(b.lite?' lt':'')+'" data-id="'+b.id+'" tabindex="-1" aria-label="'+esc(b.name)+'" style="--k:'+b.k+';width:'+bw+'px;height:'+(286+((j*29)%26))+'px">'+
-  '<span class="t">'+esc(b.sh)+'</span><span class="sd">'+esc(ini(b.name))+'</span></button>').join('');
+ const bw=70,lines=t=>esc(t).split(' ').map(w=>'<span>'+w+'</span>').join(''),tot=s.books.length*(bw+3);
+ s.books.forEach((b,j)=>{b.w=bw;b.h=Math.round(204+((j*29)%26)*.55);b.a=-tot/2+(bw+3)*(j+.5);b.s=s;b.j=j});
+ const books=s.books.map(b=>'<button type="button" class="bk'+(lum(b.k)>.5?' lt':'')+(b.sh.length>8||/ /.test(b.sh)?' two':'')+'" data-id="'+b.id+'" tabindex="-1" aria-label="'+esc(b.name)+'" style="width:'+bw+'px;height:'+b.h+'px">'+
+  '<span class="t">'+lines(b.sh)+'</span><span class="sd">'+esc(ini(b.name))+'</span></button>').join('');
  const e=document.createElement('div');e.className='pl bay '+(s.left?'l':'r');e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Go to the '+s.name+' shelf');
- const x=s.left?-AW/2+INSET:AW/2-INSET;
- e.style.transform='translate3d('+x+'px,0,'+s.z+'px) rotateY('+(s.left?90:-90)+'deg)';
- e.innerHTML='<i class="crown"></i><div class="plq"><b>'+esc(s.name)+'</b><small>'+s.books.length+(s.books.length>1?' businesses':' business')+'</small></div>'+
-  '<div class="sh top">'+fillers(24,130,185)+'</div><div class="sh main">'+fillers(side,220,300)+books+fillers(side,220,300)+'</div><i class="plinth"></i>';
+ const x=s.left?-AX:AX,turn=' rotateY('+(s.left?90:-90)+'deg)';
+ e.style.transform='translate3d('+x+'px,0,'+s.z+'px)'+turn;
+ e.innerHTML='<div class="plq"><b>'+esc(s.name)+'</b><small>'+s.books.length+(s.books.length>1?' businesses':' business')+'</small></div><div class="sh main">'+books+'</div>';
  e.onclick=ev=>{const bk=ev.target.closest('.bk');if(bk&&cur===s.i)return pull(bk.dataset.id);if(cur!==s.i)face(s.i)};
  e.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target===e){ev.preventDefault();face(s.i)}};
- world.appendChild(e);s.el=e;cull.push({el:e,on:true,fade:true,c:[[x,-390,s.z-380],[x,-390,s.z+380],[x,370,s.z+380],[x,370,s.z-380]]});
+ world.appendChild(e);s.el=e;cull.push({el:e,on:true,fade:true,s,c:[[x,-575,s.z-380],[x,-575,s.z+380],[x,FLOOR,s.z+380],[x,FLOOR,s.z-380]]});
+ /* the name on the brass-framed sign that hangs from the pilaster */
+ const bx=s.left?-561:561,bz=s.z+457,sg=plane('sign',238,64,'translate3d('+bx+'px,-354px,'+bz+'px)','<b>'+esc(s.name)+'</b>');s.sg=sg;sg.setAttribute('aria-hidden','true');sg.onclick=()=>{if(cur<0)face(s.i)};
+ cull.push({el:sg,on:true,fade:true,c:[[bx-119,-386,bz],[bx+119,-386,bz],[bx+119,-322,bz],[bx-119,-322,bz]]});
 });
+/* pictures: fetched once, decoded off the main thread, put on the GPU when the walk comes near, dropped again when it has passed */
+const lin=h=>[16,8,0].map(k=>{const c=(parseInt(h.slice(1),16)>>k&255)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}),toS=c=>255*(c<=.0031308?c*12.92:1.055*Math.min(1,c)**(1/2.4)-.055),Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
+const changed=B.filter(b=>BAKED[b.id]&&b.k.toUpperCase()!==BAKED[b.id].toUpperCase());
+const BMP={premultiplyAlpha:'none',colorSpaceConversion:'none'},bits=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>createImageBitmap(b,BMP));
+/* a CMS colour that differs from the rendered one is tinted in. The mask (only fetched then) marks every bit of that book's leather, spine,
+   head cap and boards, so the light, the grain and the gilt stay and no trace of the old colour does */
+async function picture(name,list=changed){
+ const im=await bits(PIC+name+'.webp');if(!list.length)return im;
+ const mk=await bits(PIC+name.replace('plate-','shelf-')+'-mask.webp').catch(()=>null);if(!mk)return im;
+ const read=x=>{const c=new OffscreenCanvas(im.width,im.height),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(x,0,0,im.width,im.height);return [c,g,g.getImageData(0,0,im.width,im.height)]};
+ const [c,g,D]=read(im),d=D.data,m=read(mk)[2].data,T=Array.from({length:256},(_,k)=>k/255<=.04045?k/255/12.92:((k/255+.055)/1.055)**2.4);
+ const at={};for(let k=0;k<d.length;k+=4)if(m[k+1]>8){const n=Math.round(m[k]/8)-1;(at[n]=at[n]||[]).push(k)}
+ for(const b of list){const I=at[BID.indexOf(b.id)];if(!I||I.length<9)continue;const L=I.map(k=>Y([T[d[k]],T[d[k+1]],T[d[k+2]]])),med=[...L].sort((a,b)=>a-b)[L.length>>1]||.01,nw=lin(b.k).map((v,q)=>v*[1.08,1,.86][q]),G=Math.min(2.2,med/Math.max(.004,Y(lin(BAKED[b.id]))));
+  I.forEach((k,n)=>{const a=m[k+1]/255;for(let q=0;q<3;q++)d[k+q]=d[k+q]*(1-a)+a*toS(nw[q]*G*L[n]/med)})}
+ g.putImageData(D,0,0);im.close();return createImageBitmap(c,BMP)}
+
+let gl,prog,U={},room,glOK=false;const NS=6,SMW=2048,slots=[],NEARZ=4,FARZ=9000;
+const VS='#version 300 es\nin vec3 p;uniform mat4 V;out vec3 P;void main(){P=p;gl_Position=V*vec4(p,1.);}';
+const FS='#version 300 es\nprecision highp float;in vec3 P;out vec4 o;uniform mat4 T['+NS+'];uniform float G['+NS+'],E['+NS+'],K['+NS+'],J['+NS+'],A;uniform vec2 R['+NS+'];'+
+ [...Array(NS)].map((_,i)=>'uniform sampler2D c'+i+',d'+i+';').join('')+
+ 'float lz(float z){return '+(2*NEARZ*FARZ).toFixed(1)+'/('+(FARZ+NEARZ).toFixed(1)+'-(2.*z-1.)*'+(FARZ-NEARZ).toFixed(1)+');}'+
+ /* M = what the aisle and shelf pictures say here, Q = what the plates say. Where a lamp or a sign stood in the way the plates take over, softly, over a few pixels */
+ 'void main(){vec3 M=vec3(0.),Q=vec3(0.);float W=0.,X=0.,H=0.,C=0.,v=0.;'+[...Array(NS)].map((_,i)=>'{vec4 q=T['+i+']*vec4(P,1.);vec2 t=q.xy/q.w,x=dFdx(t)*.75,y=dFdy(t)*.75;float e=min(min(t.x,1.-t.x),min(t.y,1.-t.y));if(G['+i+']>0.&&q.w>5.&&e>=-.0005){'+
+  'vec2 r=R['+i+'],s=r*6.;vec4 z=vec4(texture(d'+i+',t+r).r,texture(d'+i+',t-r).r,texture(d'+i+',t+vec2(r.x,-r.y)).r,texture(d'+i+',t+vec2(-r.x,r.y)).r),'+
+  'n=vec4(texture(d'+i+',t+vec2(s.x,0.)).r,texture(d'+i+',t-vec2(s.x,0.)).r,texture(d'+i+',t+vec2(0.,s.y)).r,texture(d'+i+',t-vec2(0.,s.y)).r);'+
+  'float f=smoothstep(0.,E['+i+'],e)+1e-5,h=step(q.w,lz(min(min(z.x,z.y),min(z.z,z.w)))*1.008+J['+i+']),a=0.;for(int k=0;k<4;k++)a+=step(q.w,lz(n[k])*1.008+J['+i+'])*.25;'+
+  'float w=G['+i+']*f*(h+K['+i+']);vec3 u=w*textureGrad(c'+i+',t,x,y).rgb;if(K['+i+']>.1){Q+=u;X+=w;v=max(v,h*min(1.,f));}else{M+=u;W+=w;H=max(H,h);C=max(C,h*smoothstep(.3,1.,a)*min(1.,f)*min(1.,G['+i+']*4.));}}}').join('')+
+ 'float m=X==0.?1.:W==0.?0.:H>0.?mix(1.,C,max(v,.35)):0.;o=vec4(W+X>0.?(W>0.?M/W*m:vec3(0.))+(X>0.?Q/X*(1.-m):vec3(0.)):vec3(.012,.016,.04),A);}';
+/* world -> picture of one camera. yaw in degrees; u,v = a + b*(x/d) with b in picture widths */
+function viewM(ex,ey,ez,yaw){const r=yaw*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return [[c,0,s,-c*ex-s*ez],[0,1,0,-ey],[s,0,-c,-s*ex+c*ez]]} // right, down, depth
+const mat=(a,b,c,d)=>{const o=[];for(let j=0;j<4;j++)o.push(a[j],b[j],c[j],d[j]);return new Float32Array(o)};
+const mix4=(a,x,b,y)=>a.map((v,i)=>v*x+b[i]*y);
+const clipZ=d=>d.map((v,i)=>v*(FARZ+NEARZ)/(FARZ-NEARZ)-(i===3?2*FARZ*NEARZ/(FARZ-NEARZ):0));
+/* every picture taken in the room: the aisle ones, then one per shelf */
+const SRC=KEYS.map((e,i)=>({n:i?'aisle-'+i:'aisle',e,m:viewM(0,0,e,0),u:[900/1440,.5],v:[1,.5],h:.625,E:.04}));
+S.forEach(s=>{s.src={n:'shelf-'+s.id,shelf:s,e:s.z,m:viewM((s.left?1:-1)*190,-200,s.z,s.left?-90:90),u:[900/1600,.5],v:[900/1360,480/1360],h:.85,E:.1};s.plate={...s.src,n:'plate-'+s.id,plate:1,shelf:null};SRC.push(s.src,s.plate)}); // plate = the same view without the wall lamps and ladders: it knows what they hide
+SRC.forEach(k=>{const [X,Yy,Z]=k.m;k.tu=mix4(X,k.u[0],Z,k.u[1]);k.tv=mix4(Yy,k.v[0],Z,k.v[1]);k.T=mat(k.tu,k.tv,[0,0,0,0],Z);
+ k.C=mat(mix4(k.tu,2,Z,-1),mix4(k.tv,2,Z,-1),clipZ(Z),Z)}); // the depth map keeps the picture's own top-down rows
+function need(k){return k.p||(k.p=picture(k.n).then(im=>{k.im=im;kick()}).catch(()=>{k.miss=(k.miss||0)+1;if(k.miss<4)setTimeout(()=>{k.p=null;kick()},3000*k.miss)}))} // a lost picture is asked for again three times; the walk goes on with its neighbours
+function upload(k){ // one per frame at most, so a step never stutters
+ const t=k.t=gl.createTexture();gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ gl.texStorage2D(gl.TEXTURE_2D,1+Math.floor(Math.log2(Math.max(k.im.width,k.im.height))),gl.RGBA8,k.im.width,k.im.height);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,k.im);k.W=k.im.width;k.H=k.im.height;gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ if(k.shelf)patches(k.shelf);else{k.im.close();k.im=null;k.p=null}}
+function free(k){gl.deleteTexture(k.t);k.t=null;if(k.im){k.im.close();k.im=null}k.p=null;slots.forEach(q=>{if(q.k===k)q.k=null})}
+/* one small picture per book with that book taken out; laid into the shelf picture while you read */
+const boxOf=(b,k)=>{const u=k.W/1600;return [Math.round((800+b.a-75)*u),Math.round((780-b.h-30)*u)]};
+function patches(s){const k=s.src;s.books.forEach(b=>{if(!b.out)b.out=picture(k.n+'-out-'+b.id,changed.filter(c=>c!==b&&c.s===s)).then(o=>{b.o=o;if(b.off)gap(b.id,1)}).catch(()=>{b.out=null});
+ if(!b.inn){const [x,y]=boxOf(b,k),u=k.W/1600;b.inn=createImageBitmap(k.im,x,y,Math.round(150*u),Math.round((b.h+76)*u),BMP).then(i=>{b.i=i})}});
+ Promise.all(s.books.map(b=>b.inn)).then(()=>{if(k.im){k.im.close();k.im=null}})}
+function gap(id,on){const b=B.find(b=>b.id===id),k=b.s.src;b.off=!!on;const im=on?b.o:b.i;if(!im||!k.t)return;const [x,y]=boxOf(b,k);
+ gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,k.t);gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);kick()}
+async function roomMesh(){const r=await fetch(PIC+'room.bin'),b=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),[nv,ni,n0,nw]=new Uint32Array(b.buffer,0,4);
+ let o=16;const run=n=>{const a=new Int32Array(n);let c=0;for(let i=0;i<n;i++){const z=b[o+i]|b[o+n+i]<<8|b[o+2*n+i]<<16|b[o+3*n+i]<<24;a[i]=c+=z>>>1^-(z&1)}o+=4*n;return a}; // running differences
+ const v=new Int16Array(nv*3);for(let a=0;a<3;a++)run(nv).forEach((x,i)=>{v[i*3+a]=x});return {v,i:new Uint32Array(run(ni)),ni,n0,nw}}
+function init(){
+ gl=cvs.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});if(!gl)return;
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},mk=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())console.error(gl.getProgramInfoLog(p));return p};
+ prog=mk(VS,FS);U={K:gl.getUniformLocation(prog,'K'),J:gl.getUniformLocation(prog,'J'),V:gl.getUniformLocation(prog,'V'),A:gl.getUniformLocation(prog,'A'),T:gl.getUniformLocation(prog,'T'),G:gl.getUniformLocation(prog,'G'),E:gl.getUniformLocation(prog,'E'),R:gl.getUniformLocation(prog,'R')};
+ U.dp=mk('#version 300 es\nin vec3 p;uniform mat4 V;void main(){gl_Position=V*vec4(p,1.);}','#version 300 es\nprecision lowp float;void main(){}');U.dV=gl.getUniformLocation(U.dp,'V');
+ gl.useProgram(prog);for(let i=0;i<NS;i++){gl.uniform1i(gl.getUniformLocation(prog,'c'+i),i);gl.uniform1i(gl.getUniformLocation(prog,'d'+i),NS+i)}
+ const va=gl.createVertexArray();gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,room.v,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,6,0);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,room.i,gl.STATIC_DRAW);
+ gl.enable(gl.DEPTH_TEST);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);slots.length=0;
+ for(let i=0;i<NS;i++){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SMW,SMW);for(const a of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.NEAREST);
+  const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0);gl.drawBuffers([gl.NONE]);slots.push({t,f,k:null})}
+ glOK=true}
+const scaled=m=>{const o=new Float32Array(m);for(let i=0;i<12;i++)o[i]/=5;return o}; // the mesh counts in fifths of a unit
+function depthOf(q,k){q.k=k;gl.bindFramebuffer(gl.FRAMEBUFFER,q.f);gl.viewport(0,0,SMW,SMW);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(U.dp);gl.uniformMatrix4fv(U.dV,false,scaled(k.C));gl.drawElements(gl.TRIANGLES,k.plate?room.nw:k.shelf?room.n0:room.ni,gl.UNSIGNED_INT,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+const step01=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+const shelfG=s=>step01(0,1,1.5-Math.hypot((cam.yaw-(s.left?-90:90))/34,(cam.ez-s.z)/420));
+let shown=false,signA=1,more=false;
+function draw(){
+ const sa=1-step01(18,46,Math.abs(cam.yaw));if(sa!==signA){signA=sa;world.style.setProperty('--sa',sa.toFixed(3))}
+ /* a sign's words never float alone: each fades before its board reaches the frame edge or passes overhead */
+ const [sx,sy,sz]=viewM(cam.ex,cam.ey,cam.ez,cam.yaw),sf=P*cam.k;S.forEach(s=>{if(!s.sg)return;const p=[s.left?-561:561,-354,s.z+457,1],d=sz.reduce((m,v,i)=>m+v*p[i],0),q=d>60?sf/d:0,
+  m=q?Math.min(innerWidth/2-Math.abs(sx.reduce((m,v,i)=>m+v*p[i],0))*q-135*q,innerHeight/2-Math.abs(sy.reduce((m,v,i)=>m+v*p[i],0)*q+(cam.sh||0)*cam.k)-45*q):-1,b=step01(0,70,m).toFixed(2);if(s.sb!==b){s.sb=b;s.sg.style.setProperty('--sb',b)}})
+ if(!glOK||gl.isContextLost())return;
+ /* which pictures this view needs: the two aisle pictures around the eye, one taken further back for what the turn uncovers, and the shelves */
+ const K=SRC.slice(0,KEYS.length),e=cam.ez;let a=0;while(a<K.length-1&&K[a+1].e>=e-1)a++;
+ const c=Math.max(0,K.reduce((m,k,i)=>k.e>=e+760?i:m,0)),want=new Map([[K[a],1],[K[a+1],1],[K[a+2],1],[K[a-1],1],[K[c],1]].filter(x=>x[0]));S.forEach(s=>{const g=shelfG(s);s.g=g;s.near=Math.abs(s.z-(e-1180))<=450;if(g>0||cur===s.i)want.set(s.src,1);if(s.near||cur===s.i)want.set(s.plate,1)});
+ for(const k of want.keys())if(!k.t)need(k);
+ more=false;const up=[...want.keys()].find(k=>!k.t&&k.im);if(up){const on=SRC.filter(k=>k.t&&!want.has(k)).sort((x,y)=>Math.abs(y.e-e)-Math.abs(x.e-e));if(on.length>3)free(on[0]);upload(up);more=true}
+ const live=K.filter(k=>k.t),A=live.filter(k=>k.e>=e-1).pop(),Bk=live.find(k=>k.e<e-1),L=[];let sg=0;
+ S.forEach(s=>{if(s.g>0&&s.src.t){sg=Math.max(sg,s.g);L.push([s.src,s.g])}});
+ const t=A&&Bk?step01(.15,.85,(A.e-e)/(A.e-Bk.e)):0,rest=sg>=1?Math.min(1,Math.abs(Math.abs(cam.yaw)-90)/2+Math.min(...S.map(s=>Math.abs(s.z-cam.ez)))/30+Math.abs(cam.ey+200)/30):A&&Math.abs(cam.yaw)<.05&&Math.abs(cam.ex)<.5?Math.min(1,Math.abs(A.e-e)/60,Bk?Math.abs(e-Bk.e)/60:1):1,fl=.01*rest;
+ if(A)L.push([A,(1-sg)*(Bk?1-t:1)+fl]);if(Bk)L.push([Bk,(1-sg)*(A?t:1)+fl]);if(K[c].t&&K[c]!==A)L.push([K[c],fl*.5]);
+ /* what a lamp or a sign hides from the aisle pictures, the plates have seen */
+ if(fl>0)S.filter(s=>s.plate.t&&(s.near||s.g>0||cur===s.i)).sort((a,b)=>b.g-a.g).forEach(s=>{if(L.length<NS)L.push([s.plate,fl*.3,.5])});L.length=Math.min(L.length,NS);if(!L.some(l=>l[1]>0))return;if(cur>=0&&!shown&&!S[cur].src.t)return; // a shelf opened by its own link waits for its own picture
+ const px=Math.min(1,2560/(innerWidth*devicePixelRatio))*devicePixelRatio,w=Math.round(innerWidth*px),h=Math.round(innerHeight*px);if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}
+ const use=[],fresh=slots.filter(q=>!L.some(l=>l[0]===q.k));L.forEach(l=>{let q=slots.find(q=>q.k===l[0]);if(!q){q=fresh.shift();depthOf(q,l[0])}use.push(q)});
+ gl.useProgram(prog);gl.viewport(0,0,w,h);const KK=new Float32Array(NS),J=new Float32Array(NS),G=new Float32Array(NS),E=new Float32Array(NS),R=new Float32Array(NS*2),T=new Float32Array(NS*16);
+ for(let i=0;i<NS;i++){const l=L[i]||L[0],q=use[i]||use[0];gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,l[0].t);gl.activeTexture(gl.TEXTURE0+NS+i);gl.bindTexture(gl.TEXTURE_2D,q.t);G[i]=L[i]?l[1]:0;E[i]=l[0].E;KK[i]=l[2]||5e-5;J[i]=l[0].shelf||l[0].plate?14:4;R[i*2]=R[i*2+1]=(l[0].shelf||l[0].plate?1.3:2)/SMW;T.set(l[0].T,i*16)}
+ gl.uniform1fv(U.G,G);gl.uniform1fv(U.K,KK);gl.uniform1fv(U.J,J);gl.uniform1fv(U.E,E);gl.uniform2fv(U.R,R);gl.uniformMatrix4fv(U.T,false,scaledT(T));
+ const [X,Yy,Z]=viewM(cam.ex,cam.ey,cam.ez,cam.yaw),f=P*cam.k;gl.uniformMatrix4fv(U.V,false,scaled(mat(X.map(v=>v*f*2/innerWidth),mix4(Yy,-f*2/innerHeight,Z,-cam.sh*cam.k*2/innerHeight),clipZ(Z),Z)));
+ gl.clearColor(.012,.016,.04,1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.BLEND);gl.uniform1f(U.A,1);gl.drawElements(gl.TRIANGLES,room.n0,gl.UNSIGNED_INT,0);
+ if(sa>0){if(sa<1){gl.enable(gl.BLEND);gl.colorMask(false,false,false,false);gl.drawElements(gl.TRIANGLES,room.ni-room.n0,gl.UNSIGNED_INT,room.n0*4);gl.colorMask(true,true,true,true);gl.depthFunc(gl.EQUAL)}gl.uniform1f(U.A,sa);gl.drawElements(gl.TRIANGLES,room.ni-room.n0,gl.UNSIGNED_INT,room.n0*4);gl.depthFunc(gl.LESS)}
+ if(!shown){shown=true;if(!pic.src)cvs.classList.add('in');cvs.classList.add('on');body.classList.add('lit');setTimeout(rest0,900)}}
+const scaledT=T=>{const o=new Float32Array(T);for(let k=0;k<NS;k++)for(let i=0;i<12;i++)o[k*16+i]/=5;return o};
+async function rest0(){for(const k of SRC)await fetch(PIC+k.n+'.webp').then(r=>r.blob()).catch(()=>0)} // the rest of the room into the browser's cache, one at a time
+function loadShelf(s){need(s.src)}
+/* the door picture first, as a plain image; then the room takes over without a visible change. A direct shelf link skips the door */
+const direct=S.find(s=>{const h=location.hash.slice(1);return h&&(s.id===h||s.books.some(b=>b.id===h))});
+if(!direct&&!changed.length){pic.onload=()=>body.classList.add('lit');pic.src=PIC+'aisle.webp'}
+(direct?need(direct.src):need(SRC[0])).then(()=>need(SRC[0]));
+roomMesh().then(r=>{room=r;init();kick()});
+cvs.addEventListener('webglcontextlost',e=>{e.preventDefault();glOK=false;SRC.forEach(k=>{k.t=null;k.p=null;k.im=null});S.forEach(s=>s.books.forEach(b=>{b.inn=null}))});
+cvs.addEventListener('webglcontextrestored',()=>{init();kick()});
 /* sector rail */
 const rail=$('rail');
 rail.innerHTML='<button type="button" data-i="-1">Aisle</button>'+S.map(s=>'<button type="button" data-i="'+s.i+'">'+esc(s.name)+'</button>').join('');
 rail.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i<0?toAisle():face(i)};
 
-/* camera: smoothed toward a target; all motion runs through here */
-let K=1,D=400,FY=20,LIFT=0,cur=-1,cz=S[0].z+700,reading=null;
-const P=900,cam={ex:0,ey:0,ez:S[0].z+700+P,yaw:0},tgt={...cam};
+/* camera: smoothed toward a target; all motion runs through here. k = the zoom: the aisle always fills the screen like 1440 x 900 does,
+   a shelf fills it with its 1600 unit picture, so a wide screen gets the same composition */
+let KA=1,KS=1,FY=0,FR=0,cur=-1,cz=HOME,reading=null;
+const P=900,cam={ex:0,ey:0,ez:HOME+P,yaw:0,k:1,sh:0},tgt={...cam};
 function layout(){
- const W=innerWidth,H=innerHeight,ph=W<760;
- D=ph?120:350;
- const s=P/(P+D);
- K=Math.min(1,(W-24)/(760*s+40),(H-84-(ph?250:240))/(740*s));
- if(ph)K=Math.min((W-20)/(760*s),(H-84-80-110)/(740*s));
- $('k').style.transform='scale('+K+')';
- document.documentElement.style.setProperty('--px',(ph?16:Math.max(24,Math.round(W*.04)))+'px');
- const top=84+(ph?80:66);
- FY=(top+370*s*K-H/2)/(s*K);
- LIFT=Math.min(0,geo().t-8-(top+740*s*K))/(s*K);
+ const W=innerWidth,H=innerHeight;
+ KA=Math.max(W/1440,H/900);KS=Math.max(W/1600,H/1000,.82);
+ pic.style.width=1440*KA+'px';pic.style.height=900*KA+'px';
+ FY=-495+(H/2-Math.min(162,H*.19))/KS;                                  // the plaque sits just under the sector pill
+ FR=Math.min(680-H/2/KS,114-(geo().t-8-H/2)/KS);        // reading: the shelf rises until its board clears the open book
+ if(!layout.done){layout.done=1;cam.k=KA}
  aim();
 }
 function aim(){
  // the eye stays inside the aisle: walk up to the shelf, then turn to it
- if(cur<0)Object.assign(tgt,{ex:0,ey:0,ez:cz+P,yaw:0});
- else{const s=S[cur],lift=reading?LIFT:0,bx=s.left?-AW/2+INSET:AW/2-INSET;
-  Object.assign(tgt,{ex:bx+(s.left?1:-1)*(P+D),ey:-(FY+lift),ez:s.z,yaw:s.left?-90:90})}
+ if(cur<0)Object.assign(tgt,{ex:0,ey:0,ez:cz+P,yaw:0,k:KA,sh:0});
+ else{const s=S[cur];Object.assign(tgt,{ex:(s.left?1:-1)*(P-AX),ey:-200,ez:s.z,yaw:s.left?-90:90,k:KS,sh:-200-(reading?FR:FY)})} // the eye stays where the picture was taken; sh slides the picture, like a view camera
  kick();
 }
 let raf=0,last=0;
 function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 function tick(t){
- const dt=Math.min(.05,(t-last)/1000);last=t;const a=RM?1:1-Math.exp(-dt*4.2);let moving=false;
- for(const k in cam){const d=tgt[k]-cam[k];if(Math.abs(d)>.02){cam[k]+=d*a;moving=true}else cam[k]=tgt[k]}
+ const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;const a=RM?1:1-Math.exp(-dt*4.2);let moving=false;
+ /* a far shelf: walk there first, then turn */
+ const far=RM?0:Math.max(0,Math.min(1,(Math.abs(tgt.ez-cam.ez)-250)/900));
+ for(const k in cam){const g=k==='yaw'?tgt.yaw*(1-far):tgt[k],d=g-cam[k];if(Math.abs(tgt[k]-cam[k])>(k==='k'?.0004:.02)){cam[k]+=d*a;moving=true}else cam[k]=tgt[k]}
+ /* near the door, turn only as far as the picture reaches, so the dark behind the visitor never shows; a step later the limit is gone */
+ if(!RM&&cam.ez>100&&cam.yaw){const sd=Math.sign(cam.yaw),lim=Math.max(0,(Math.atan2(AX-sd*cam.ex,cam.ez-412)-Math.atan(innerWidth/2/P/cam.k))*180/Math.PI-.3);if(Math.abs(cam.yaw)>lim)cam.yaw=sd*lim}
+ $('k').style.transform='translateY('+cam.k*cam.sh+'px) scale('+cam.k+')';
  world.style.transform='translateZ('+P+'px) rotateY('+cam.yaw+'deg) translate3d('+(-cam.ex)+'px,'+(-cam.ey)+'px,'+(-cam.ez)+'px)';
+ draw();
+ cur>=0&&S[cur].el.classList.toggle('by',cam.ez-S[cur].z<1080);
  cullAll();
- raf=moving?requestAnimationFrame(tick):0;
+ raf=moving||more?requestAnimationFrame(tick):0;
 }
 /* every frame: draw only what is wholly in front of the eye (depth >= NEAR) and on screen. Nothing drawn ever
    crosses the camera plane, and off-screen layers cost nothing. Shelves fade out over FADE px before they reach
    the plane, so one never pops at the screen edge. */
-const NEAR=20,FADE=120;
+const NEAR=20,FADE=120,FAR=2300; /* past FAR the spine words are specks, so they rest */
 function cullAll(){
- const r=cam.yaw*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),f=P*K,hw=innerWidth/2+40,hh=innerHeight/2+40;
+ const r=cam.yaw*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),f=P*cam.k,hw=innerWidth/2+40,hh=innerHeight/2+40;
  for(const o of cull){
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,dm=1e9;
   for(const [x,y,z] of o.c){const rx=x-cam.ex,rz=z-cam.ez,d=rx*sn-rz*cs;if(d<dm)dm=d;if(d<NEAR)break;
-   const sx=(rx*cs+rz*sn)*f/d,sy=(y-cam.ey)*f/d;if(sx<x0)x0=sx;if(sx>x1)x1=sx;if(sy<y0)y0=sy;if(sy>y1)y1=sy}
+   const sx=(rx*cs+rz*sn)*f/d,sy=(y-cam.ey)*f/d+cam.sh*cam.k;if(sx<x0)x0=sx;if(sx>x1)x1=sx;if(sy<y0)y0=sy;if(sy>y1)y1=sy}
   const on=dm>=NEAR&&x1>-hw&&x0<hw&&y1>-hh&&y0<hh;
   if(on!==o.on){o.on=on;o.el.style.visibility=on?'':'hidden'}
+  if(o.s){const q=dm>FAR;if(q!==o.q){o.q=q;o.el.classList.toggle('far',q)}}
   if(o.fade){const a=on?Math.min(1,(dm-NEAR)/FADE):0,v=a>=1?'':'opacity('+a.toFixed(3)+')';if(v!==o.fv){o.fv=v;o.el.style.filter=v}}
  }
 }
-const czMax=S[0].z+700,czMin=S[S.length-1].z+700;
+const czMax=HOME,czMin=KEYS[KEYS.length-1]-P;
 function walkTo(v){cz=Math.max(czMin,Math.min(czMax,v));body.classList.toggle('deep',cz<czMin+1500);aim();markRail()}
 function markRail(){const near=cur>=0?cur:-1;
  [...rail.children].forEach(b=>b.setAttribute('aria-current',String(+b.dataset.i===near)))}
 
 function face(i){
- if(reading)return;cur=i;cz=S[i].z+700;body.classList.add('facing');body.classList.toggle('face-l',S[i].left);body.classList.toggle('face-r',!S[i].left);
+ if(reading)return;cur=i;cz=Math.max(czMin,S[i].z+700);loadShelf(S[i]);body.classList.add('facing');body.classList.toggle('face-l',S[i].left);body.classList.toggle('face-r',!S[i].left);
  S.forEach(s=>{s.el.classList.toggle('cur',s.i===i);s.el.querySelectorAll('.bk').forEach(b=>b.tabIndex=s.i===i?0:-1)});
  const s=S[i];$('secEye').textContent=s.left?'Left shelf':'Right shelf';$('secH').textContent=s.name;
  $('secN').textContent=s.books.length>1?s.books.length+' businesses':'1 business';
@@ -695,7 +841,7 @@ function bookRect(id){return document.querySelector('.bk[data-id="'+id+'"]').get
 function flight(r,g){const sx=r.width/g.w,sy=r.height/g.h; // the closed book sits at l + w/2 (shifted by .bi)
  return 'translate('+(r.left-g.l-sx*g.w/2)+'px,'+(r.top-g.t)+'px) scale('+sx+','+sy+')'}
 function fillBook(b){
- const fr=$('fr');fr.className='fr'+(b.lite?' lt':'');fr.style.setProperty('--k',b.k);
+ const fr=$('fr');fr.className='fr'+(b.lite?' lt':'');fr.style.setProperty('--k',b.k);book.style.setProperty('--k',b.k);
  fr.innerHTML=(b.logo?'<span class="lg"><img src="/prathima/site/img/logos/'+b.logo+'.webp" alt=""></span>':'')+
   (b.ph?'<span class="plate"><img src="/prathima/site/img/'+b.ph+'" alt=""></span>':'<span class="sd2">'+esc(ini(b.name))+'</span>')+
   '<span class="nm">'+esc(b.name)+'</span><span class="sc">'+esc(b.sector)+'</span>';
@@ -709,7 +855,7 @@ function fillBook(b){
 }
 function pull(id){
  if(reading||cur<0)return;const b=B.find(x=>x.id===id),el=document.querySelector('.bk[data-id="'+id+'"]');
- reading=id;body.classList.add('reading');fillBook(b);
+ reading=id;body.classList.add('reading');fillBook(b);gap(id,1);
  const r=el.getBoundingClientRect();el.classList.add('gone');
  const g=geo();Object.assign(book.style,{left:g.l+'px',top:g.t+'px',width:2*g.w+'px',height:g.h+'px'});
  book.classList.remove('open');ob.hidden=false;
@@ -718,12 +864,13 @@ function pull(id){
  aim(); // the camera lifts the shelf so the book has room below
  a.onfinish=()=>{if(reading===id){book.classList.add('open');setTimeout(()=>$('putB')&&reading===id&&$('openB').focus({preventScroll:true}),RM?0:900)}};
 }
+
 function putBack(){
  if(!reading)return;const id=reading;book.classList.remove('open');
  setTimeout(()=>{reading=null;aim();
   setTimeout(()=>{const g=geo(),r=bookRect(id);
    const a=book.animate([{transform:'none'},{transform:flight(r,g),filter:'brightness(.8)'}],{duration:RM?0:620,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
-   a.onfinish=()=>{const el=document.querySelector('.bk[data-id="'+id+'"]');el.classList.remove('gone');ob.hidden=true;a.cancel();body.classList.remove('reading');el.focus({preventScroll:true})}},RM?0:260)},RM?0:850);
+   a.onfinish=()=>{const el=document.querySelector('.bk[data-id="'+id+'"]');el.classList.remove('gone');gap(id,0);ob.hidden=true;a.cancel();body.classList.remove('reading');el.focus({preventScroll:true})}},RM?0:260)},RM?0:850);
 }
 ob.addEventListener('click',e=>{const o=e.target.closest('#openB');if(o){e.preventDefault();book.style.transition='transform .45s,opacity .45s';book.style.opacity='0';book.style.transform='scale(1.04)';setTimeout(()=>location.href=o.href,RM?0:420)}
  else if(e.target===$('scrim'))putBack()});
@@ -751,7 +898,7 @@ layout();markRail();
 function deep(){const h=location.hash.slice(1);if(!h)return;
  const s=S.find(s=>s.id===h);if(s)return face(s.i);
  const b=B.find(b=>b.id===h);if(b){face(S.find(s=>s.name===b.sector).i);setTimeout(()=>pull(b.id),RM?0:1500)}}
-setTimeout(()=>{if(!location.hash)walkTo(czMax);else deep()},RM?0:250);
+if(direct){deep();Object.assign(cam,tgt)}else setTimeout(()=>{if(!location.hash)walkTo(czMax);else deep()},RM?0:250); // a shelf's own link opens at the shelf
 addEventListener('hashchange',deep);
 window.__aisle={atEnd:()=>cur<0&&!reading&&cz<=czMin+1,toEnd:()=>{if(cur>=0)toAisle();walkTo(czMin)}}; /* read by the closing enquiry script */
 } /* end of the desktop 3D aisle (not built when LIB) */
@@ -779,7 +926,7 @@ s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})()
  const deep=()=>{if(location.hash==='#enquire'){A()&&A().toEnd();set(true)}};
  addEventListener('hashchange',deep);setTimeout(deep,300);
 })();</script>
-<script src="/prathima/site/sectors-enquiry.js?v=202612140652" defer></script>
+<script src="/prathima/site/sectors-enquiry.js?v=202612150557" defer></script>
 <noscript><section style="max-width:760px;margin:0 auto;padding:40px 22px;font-family:'Libre Franklin',sans-serif;color:#14213D"><h2>Our businesses</h2><ul><li><a href="/prathima/site/hospitals/">Prathima Hospitals</a> (Healthcare). Hospitals at Kachiguda and KPHB in Hyderabad, and at Karimnagar, with more than 21 specialities under one name.</li><li><a href="/prathima/site/cancer-institute/">Prathima Cancer Institute</a> (Healthcare). Cancer care in Warangal, from screening to surgery, with an oncologist and emergency care available day and night.</li><li><a href="/prathima/site/pims/">Prathima Institute of Medical Sciences</a> (Education). A medical college at Nagunur, Karimnagar, training doctors since 2001 and caring for people from nine surrounding districts.</li><li><a href="/prathima/site/relief/">Prathima Relief Institute of Medical Sciences</a> (Education). A medical college and hospital in Hanamkonda, Warangal, where medical excellence meets compassionate care.</li><li><a href="/prathima/site/infra/">Prathima Infrastructure</a> (Infrastructure). An infrastructure company in Hyderabad that builds irrigation projects, water supply, tunnels and railway works.</li><li><a href="/prathima/site/ttpl/">TTPL</a> (Infrastructure). A joint venture of My Home Group and Prathima Group. Three homes on 100 acres at Gopanpally: My Home Sayuk, My Home Avali and My Home Akrida.</li><li><a href="/prathima/site/regency/">Hotel Prathima Regency</a> (Hospitality). A hotel in Karimnagar with 48 rooms, restaurants and bars, and four banquet halls for 50 to 2,000 guests.</li><li><a href="/prathima/site/multiplex/">Prathima Multiplex</a> (Hospitality). Two screens in Karimnagar, each with 312 push-back seats and Dolby Atmos sound.</li><li><a href="/prathima/site/serene/">Serene Bilvani One</a> (Hospitality). Boutique senior living: 2 and 3 BHK residences with nursing, physiotherapy and help close at hand.</li><li><a href="/prathima/site/columbian/">Columbian Senior Assisted Living</a> (Hospitality). An assisted living home for seniors who need some help with daily life.</li><li><a href="/prathima/site/pristine/">Pristine Estates</a> (Hospitality). The estates business of Prathima Group. Ask us what is available.</li><li><a href="/prathima/site/industries/">Prathima Industries</a> (Industries). Makers of LPG cylinders, MS irrigation pipes and construction materials in Telangana, since 1997.</li><li><a href="/prathima/site/netxcell/">Netxcell Limited</a> (Technology). A telecom software company in Hyderabad. We build carrier grade software for operators and system integrators.</li><li><a href="/prathima/site/airlines/">Hyderabad Airlines</a> (Aviation). Helicopter charters from Hyderabad and private jets arranged on request, on the schedule you choose.</li><li><a href="/prathima/site/foundation/">Prathima Foundation</a> (Foundation). Health camps, free ambulances, free heart surgeries and help for schools, in the villages and towns of Telangana.</li><li><a href="/prathima/site/solar/">Prathima Solar</a> (Solar). The solar energy business of Prathima Group. Ask us about your project.</li></ul></section></noscript>
 </body>
 </html>
