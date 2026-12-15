@@ -1147,7 +1147,7 @@ collections:
           - name: "founding_members"
             label: "With the Chairman"
             required: false
-            hint: "The three leaders on page 2 of the Leadership page, in this order."
+            hint: "The four leaders on page 2 of the Leadership page, in this order."
             widget: "list"
             collapsed: true
             fields:

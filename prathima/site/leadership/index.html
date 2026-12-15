@@ -97,13 +97,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
  .dps-p.r .dp-t .pending{align-self:flex-start}
  .members .dp-t,.dps-p.r .dp-t{margin:-24px 0 0;width:100%;text-align:left;min-height:0}
 }
-/* 15 Dec: three people on page 2 (Usha Rani, Harini, Hasini): three columns, portrait on top, card under it */
+/* 15 Dec: four people on page 2 (Usha Rani, Harini, Hasini, Prateek): four columns (two below 1180px), portrait on top, card under it */
 @media (min-width:768px){
- .dps-two{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dps-two{grid-template-columns:repeat(4,minmax(0,1fr))}
  .dps-p,.dps-p.r{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center;align-items:stretch}
  .members .dp{--dph:min(46svh,500px)}
- .members .dp-t{margin:-24px 0 0;width:100%;min-height:0;text-align:left}
+ .members .dp-t{margin:-24px 0 0;width:100%;min-height:0;text-align:left;padding:clamp(16px,1.6vw,24px)}
+ .members .dp-t .eye{white-space:normal}
 }
+@media (min-width:768px) and (max-width:1180px){.dps-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ---------- PAGE 3: leadership team ring (from the runway code) ---------- */
 .team{position:relative;padding-top:var(--hdr)}
 .rw{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;height:calc(100svh - var(--hdr));padding:0 clamp(12px,2.4vw,28px) 20px}
@@ -326,7 +328,7 @@ html,body{background:radial-gradient(70% 50% at 80% 10%,rgba(57,49,133,.32),tran
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Prathima Group office building with the Prathima sign, behind palm trees">
 <meta name="twitter:card" content="summary_large_image">
-<script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"The Prathima Group leadership team","about":{"@id":"/prathima/site/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Group Chairman","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":2,"item":{"@type":"Person","name":"Dr. B. Usha Rani","jobTitle":"Founder-Member · Managing Director","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":3,"item":{"@type":"Person","name":"Dr. B. Harini","jobTitle":"Prathima Foundation · Founder-Member","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":4,"item":{"@type":"Person","name":"Dr. B. Hasini","jobTitle":"Executive Director · Prathima Group","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":5,"item":{"@type":"Person","name":"Dr. Prateek Boinipalli","jobTitle":"Director","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":6,"item":{"@type":"Person","name":"Vivek Chennamaneni","jobTitle":"CEO","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":7,"item":{"@type":"Person","name":"Dr. Avinash Tippani","jobTitle":"Director and Chief Surgical Oncologist","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":8,"item":{"@type":"Person","name":"I. Savithri","jobTitle":"Director","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":9,"item":{"@type":"Person","name":"Dr. Rahul Narayan Maddi","jobTitle":"Director, Chief Medical Oncologist and Hemato Oncologist","worksFor":{"@id":"/prathima/site/#org"}}}]}},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
+<script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"The Prathima Group leadership team","about":{"@id":"/prathima/site/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Group Chairman","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":2,"item":{"@type":"Person","name":"Dr. B. Usha Rani","jobTitle":"Founder-Member · Managing Director","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":3,"item":{"@type":"Person","name":"Dr. B. Harini","jobTitle":"Prathima Foundation · Founder-Member","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":4,"item":{"@type":"Person","name":"Dr. B. Hasini","jobTitle":"Executive Director · Prathima Group","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":5,"item":{"@type":"Person","name":"Dr. Prateek Boinipalli","jobTitle":"Director · Prathima Cancer Institute","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":6,"item":{"@type":"Person","name":"Vivek Chennamaneni","jobTitle":"CEO","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":7,"item":{"@type":"Person","name":"Dr. Avinash Tippani","jobTitle":"Director and Chief Surgical Oncologist","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":8,"item":{"@type":"Person","name":"I. Savithri","jobTitle":"Director","worksFor":{"@id":"/prathima/site/#org"}}},{"@type":"ListItem","position":9,"item":{"@type":"Person","name":"Dr. Rahul Narayan Maddi","jobTitle":"Director, Chief Medical Oncologist and Hemato Oncologist","worksFor":{"@id":"/prathima/site/#org"}}}]}},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
 </head>
 <body>
 
@@ -366,12 +368,12 @@ html,body{background:radial-gradient(70% 50% at 80% 10%,rgba(57,49,133,.32),tran
  </div>
 </section>
 
-<!-- PAGE 2 (15 Dec): Usha Rani, Harini, Hasini in Bhargav's order, three depth portraits side by side (stacked on phones) -->
+<!-- PAGE 2 (15 Dec): Usha Rani, Harini, Hasini, Prateek in Bhargav's order, four depth portraits side by side (stacked on phones) -->
 <section class="dps members" id="founding-members" aria-labelledby="m-h">
  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="head">
   <p class="eye rule">With the Chairman</p>
-  <h2 class="h2" id="m-h">The three who carry the idea forward.</h2>
+  <h2 class="h2" id="m-h">The four who carry the idea forward.</h2>
  </div>
  <div class="dps-two">
   <div class="dps-p l" id="usha-rani">
@@ -411,6 +413,19 @@ html,body{background:radial-gradient(70% 50% at 80% 10%,rgba(57,49,133,.32),tran
     <h3 class="h2">Dr. B. Hasini</h3>
     <p class="msg">Executive Director, Prathima Group.</p>
     <p class="pending">Her message will appear here.</p>
+   </article>
+  </div>
+  <div class="dps-p l" id="prateek-boinipalli">
+   <figure class="dp" data-dp>
+   <div class="dp-plate" data-dpl="plate" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#E3B53C" stroke-width=".9"/><circle cx="100" cy="100" r="84" fill="none" stroke="#E3B53C" stroke-opacity=".5" stroke-width=".5" stroke-dasharray=".6 3"/></svg></div>
+   <span class="dp-shadow" data-dpl="shadow" aria-hidden="true"></span>
+   <img class="dp-person" data-dpl="person" src="/prathima/site/img/leadership/prateek-F1-1280.webp" srcset="/prathima/site/img/leadership/prateek-F1-1280.webp 1x, /prathima/site/img/leadership/prateek-F1-1920.webp 2x" width="416" height="1280" alt="Portrait of Dr. Prateek Boinipalli" decoding="async" loading="lazy">
+  </figure>
+   <article class="dp-t card" data-card="l">
+    <p class="eye">Director · Prathima Cancer Institute</p>
+    <h3 class="h2">Dr. Prateek Boinipalli</h3>
+    <p class="msg">Director, Prathima Cancer Institute.</p>
+    <p class="pending">His message will appear here.</p>
    </article>
   </div>
  </div>
@@ -459,7 +474,7 @@ html,body{background:radial-gradient(70% 50% at 80% 10%,rgba(57,49,133,.32),tran
 // Reference cut-outs (transparent WebP) until the client's photos arrive.
 const IMG = n => ({src:`https://reel-ref-try-the-look.vercel.app/assets/model-${n}-640.webp`});
 const BIG = n => `https://reel-ref-try-the-look.vercel.app/assets/original-look-${n}.webp`;
-const TEAM = [{"id":"prateek-boinipalli","name":"Dr. Prateek Boinipalli","role":"Director","org":"Prathima Cancer Institute","img":{"src":"/prathima/site/img/leadership/prateek-F1-640.webp"},"about":"Director at Prathima Cancer Institute, Warangal.","src":"Prathima Cancer Institute document, 08 Dec 2026"},{"id":"vivek-chennamaneni","name":"Vivek Chennamaneni","role":"CEO","org":"Netxcell Limited","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp"},"about":"Leads strategy, technology and business development at Netxcell.","src":"netxcell.com/about-us.php"},{"id":"avinash-tippani","name":"Dr. Avinash Tippani","role":"Director and Chief Surgical Oncologist","org":"Prathima Cancer Institute","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp"},"about":"Director and Chief Surgical Oncologist at Prathima Cancer Institute.","src":"prathimacancerinstitute.com"},{"id":"savithri","name":"I. Savithri","role":"Director","org":"Prathima Infrastructure","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp"},"about":"Director at Prathima Infrastructure.","src":"prathimainfra.com/management.php"},{"id":"rahul-narayan-maddi","name":"Dr. Rahul Narayan Maddi","role":"Director, Chief Medical Oncologist and Hemato Oncologist","org":"Prathima Cancer Institute","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp"},"about":"Director, Chief Medical Oncologist and Hemato Oncologist at Prathima Cancer Institute.","src":"prathimacancerinstitute.com"}];
+const TEAM = [{"id":"vivek-chennamaneni","name":"Vivek Chennamaneni","role":"CEO","org":"Netxcell Limited","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp"},"about":"Leads strategy, technology and business development at Netxcell.","src":"netxcell.com/about-us.php"},{"id":"avinash-tippani","name":"Dr. Avinash Tippani","role":"Director and Chief Surgical Oncologist","org":"Prathima Cancer Institute","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp"},"about":"Director and Chief Surgical Oncologist at Prathima Cancer Institute.","src":"prathimacancerinstitute.com"},{"id":"savithri","name":"I. Savithri","role":"Director","org":"Prathima Infrastructure","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp"},"about":"Director at Prathima Infrastructure.","src":"prathimainfra.com/management.php"},{"id":"rahul-narayan-maddi","name":"Dr. Rahul Narayan Maddi","role":"Director, Chief Medical Oncologist and Hemato Oncologist","org":"Prathima Cancer Institute","img":{"src":"https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp"},"about":"Director, Chief Medical Oncologist and Hemato Oncologist at Prathima Cancer Institute.","src":"prathimacancerinstitute.com"}];
 
 function fill(el, p){
  el.innerHTML = `<span class="shadow"></span><img src="${p.img.src}" alt="" draggable="false" decoding="async">`;
@@ -706,6 +721,6 @@ function set(o){s.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('ar
 b.addEventListener('click',function(){set(s.hidden)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!s.hidden){set(false);b.focus()}});
 s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})();
 </script>
-<noscript><section style="max-width:760px;margin:0 auto;padding:40px 22px;font-family:'Libre Franklin',sans-serif;color:#14213D"><h2>Leadership team</h2><ul><li><strong>Dr. Prateek Boinipalli</strong>, Director, Prathima Cancer Institute. Director at Prathima Cancer Institute, Warangal.</li><li><strong>Vivek Chennamaneni</strong>, CEO, Netxcell Limited. Leads strategy, technology and business development at Netxcell.</li><li><strong>Dr. Avinash Tippani</strong>, Director and Chief Surgical Oncologist, Prathima Cancer Institute. Director and Chief Surgical Oncologist at Prathima Cancer Institute.</li><li><strong>I. Savithri</strong>, Director, Prathima Infrastructure. Director at Prathima Infrastructure.</li><li><strong>Dr. Rahul Narayan Maddi</strong>, Director, Chief Medical Oncologist and Hemato Oncologist, Prathima Cancer Institute. Director, Chief Medical Oncologist and Hemato Oncologist at Prathima Cancer Institute.</li></ul></section></noscript>
+<noscript><section style="max-width:760px;margin:0 auto;padding:40px 22px;font-family:'Libre Franklin',sans-serif;color:#14213D"><h2>Leadership team</h2><ul><li><strong>Vivek Chennamaneni</strong>, CEO, Netxcell Limited. Leads strategy, technology and business development at Netxcell.</li><li><strong>Dr. Avinash Tippani</strong>, Director and Chief Surgical Oncologist, Prathima Cancer Institute. Director and Chief Surgical Oncologist at Prathima Cancer Institute.</li><li><strong>I. Savithri</strong>, Director, Prathima Infrastructure. Director at Prathima Infrastructure.</li><li><strong>Dr. Rahul Narayan Maddi</strong>, Director, Chief Medical Oncologist and Hemato Oncologist, Prathima Cancer Institute. Director, Chief Medical Oncologist and Hemato Oncologist at Prathima Cancer Institute.</li></ul></section></noscript>
 </body>
 </html>
