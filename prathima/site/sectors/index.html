@@ -445,6 +445,42 @@ html,body{background:#060B1A;color:var(--ink)}
 .se .pgc button{color:#0B1430}
 .se .pgc-state[data-state="saved"]{color:#7FD6A0}
 html.lib .se{background:var(--se-page)}
+/* 15 Dec 2026 phone library from the desktop renders: each shelf is one front-on picture (/prathima/site/img/sectors/ph/, one screen at 390x844),
+   live names and tap areas laid on the rendered books, the plaque text on the rendered plaque. Flat: no 3D, no filters, layers only while a book moves. */
+html.lib .lib-m{max-width:none}
+.lib-top,.lib-s,.lib-end{position:relative;overflow:clip;margin:0;padding:0;background:#060B1A}
+.lib-pic{display:block;width:100%;height:auto}
+.lib-top .lib-pic,.lib-end .lib-pic{max-width:600px;margin:0 auto}
+.lib-top .lib-in{position:absolute;left:0;right:0;top:0;padding:18px 20px 56px;text-align:center;background:linear-gradient(180deg,rgba(6,11,26,.78),rgba(6,11,26,.5) 62%,transparent)}
+html.lib .lib-in .eye{color:#E8CC6A;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+html.lib .lib-in .ttl{color:#F6EEDC;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.lib-s{scroll-margin-top:var(--hdr)}
+.lib-s:first-of-type{margin-top:0}
+.lib-w{position:relative;container-type:inline-size;width:clamp(390px,100%,600px);left:50%;transform:translateX(-50%)}
+.lib-w .lib-p{isolation:isolate;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;left:31.18%;top:12.72%;width:37.55%;height:7.13%;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.lib-w .lib-p h2{font:500 clamp(17px,4.6cqw,26px)/1 var(--serif);color:#F6E3A6;text-shadow:0 1px 1px rgba(0,0,0,.6);white-space:nowrap}
+.lib-w .lib-p::before{content:"";position:absolute;z-index:-1;inset:9% 3.5%;border-radius:2px;background:rgba(6,10,28,.42)} /* the enamel a shade deeper under the words */
+.lib-w .lib-p small{margin-top:3px;font:600 clamp(9.5px,2.5cqw,13px)/1 var(--sans);letter-spacing:.16em;color:#E8CC6A}
+.lib-w .lib-o{position:absolute;display:block;z-index:1;opacity:0;pointer-events:none}
+.lib-w .sp{position:absolute;z-index:2;padding:0 calc(100cqw / 1036 * 2.5);border-radius:0;color:#FFF3D0;box-shadow:none;
+ background:none no-repeat;background-size:100cqw auto;background-origin:border-box;background-clip:content-box;
+ background-position:calc(100cqw / 1036 * var(--x) * -1) calc(100cqw / 1036 * var(--y) * -1)}
+.lib-s.near .lib-w .sp{background-image:var(--pic)}
+.lib-w .sp.dk{color:#070B18}
+.lib-w .sp .t{top:calc(10px + 15.5%);bottom:25.5%;flex-direction:column;gap:1px;padding:0;font:500 clamp(14px,3.85cqw,20px)/1.08 var(--serif);white-space:nowrap;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.lib-w .sp.dk .t{text-shadow:0 0 3px rgba(255,244,214,.8),0 0 1px rgba(255,244,214,.7);font-weight:600}
+.lib-w .sp.dk .sd{background:radial-gradient(closest-side,rgba(255,236,190,.45) 60%,transparent)}
+.lib-w .sp.sm .t{font-size:clamp(13px,3.4cqw,18px)}
+.lib-w .sp.sm .t{top:calc(10px + 11%)}
+.lib-w .sp.long .t{bottom:8%;letter-spacing:0}
+/* a mid-tone leather (gold, ochre) reads neither dark nor light words well in the dim light: it gets a dark lettering piece, as old bindings do */
+.lib-w .sp.lb .t{left:calc(100cqw / 1036 * 2.5 + 4px);right:calc(100cqw / 1036 * 2.5 + 4px);border-radius:2px;background:rgba(34,20,6,.62);box-shadow:inset 0 0 0 1px rgba(201,162,42,.6)}.lib-w .sp.long .sd{display:none}
+.lib-w .sp .sd{width:30px;height:30px;margin-left:-15px;bottom:calc(14.3% - 15px);background:none;box-shadow:none;font:500 12.5px/1 var(--serif);color:inherit}
+.lib-w .sp.dk .sd{font-weight:600}
+.lib-w .sp.up{transform:translateY(-6%);box-shadow:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
+.lib-w .sp.up+.lib-o{opacity:1}
+.lib-end{min-height:0;display:block;border-radius:0;box-shadow:none;background:#060B1A}
+@media (prefers-reduced-motion:reduce){.lib-w .sp.up{transform:none;filter:none}.lib-w .sp.up+.lib-o{opacity:0}}
 /* 14 Dec 2026 (Bhargav: "a proper original library, completely with reality elements"). Desktop aisle: rendered pictures under live words.
    Replaces the drawn floor, walls, cases and spines; sources in sectors-library-src/. The flat phone library (html.lib) is untouched. */
 #pic,#gl{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;z-index:0;pointer-events:none}
@@ -561,25 +597,52 @@ const home=b=>"/prathima/site/"+b.id+'/';
 const $=id=>document.getElementById(id),body=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* R16 4 Dec 2026: phones, touch and weak desktops get the 2D library and NEVER build the 3D world below (iOS Safari
    killed the tab: 190+ GPU layers at DPR 3). The gate is set in the head script (html.lib). */
+/* the colour each brand book has in the renders (shared by the desktop aisle and the phone library) */
+const BAKED={hospitals:'#1F5F6B','cancer-institute':'#720F73',pims:'#24406E',relief:'#3D5A8C',infra:'#B08A1C',ttpl:'#D8C49A',regency:'#7A1F2B',multiplex:'#14213D',serene:'#A3B18A',columbian:'#E9E0CC',pristine:'#5E503F',industries:'#4A4E57',netxcell:'#0F6E8C',airlines:'#3E6FA8',foundation:'#E0C241',solar:'#E3933C'},BID=Object.keys(BAKED);
 const LIB=document.documentElement.classList.contains('lib');
 if(LIB){
  const main=document.createElement('main');main.className='lib-m';main.id='lib';
  const intro=document.querySelector('.intro');
  const lum2=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  const NAVY=lum2('#14213D'),dark=k=>{const L=lum2(k);return (L+.05)/(NAVY+.05)>1.05/(L+.05)};
+ const mid=k=>{const L=lum2(k);return L>.2&&L<.32}; // gold and ochre leathers: cream words on a dark lettering piece
  const SEC=[];B.forEach(b=>{let s=SEC.find(s=>s.name===b.sector);if(!s)SEC.push(s={name:b.sector,id:b.sector.toLowerCase(),books:[]});s.books.push(b)});
- const STOCK=['#6B4F3A','#8A6F4E','#2F3B52','#A39171','#4B5D4F','#7A3B3B','#3F4A5C','#9C8460','#5A4636'];
- let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const use=Math.min(600,innerWidth)-32-20;
- const fill=n=>{let h='';for(let j=0;j<n;j++)h+='<i class="lib-f" aria-hidden="true" style="width:'+(14+Math.round(rnd()*8))+'px;height:'+(150+Math.round(rnd()*55))+'px;background-color:'+STOCK[Math.floor(rnd()*STOCK.length)]+'"></i>';return h};
- let html='<div class="lib-in"><p class="eye">'+esc(intro.querySelector('.eye').textContent)+'</p><h2 class="ttl">'+esc(intro.querySelector('.ttl').textContent)+'</h2></div>';
- SEC.forEach(s=>{const n=s.books.length,side=Math.max(0,Math.min(4,Math.floor((use-(n*56+(n-1)*6))/2/20)));
-  html+='<section class="lib-s" id="'+s.id+'" aria-labelledby="h-'+s.id+'"><div class="lib-p"><h2 id="h-'+s.id+'">'+esc(s.name)+'</h2><small>'+n+(n>1?' businesses':' business')+'</small></div>'+
-   '<div class="lib-b">'+fill(side)+s.books.map((b,j)=>'<button type="button" class="sp'+(dark(b.k)?' dk':'')+'" data-id="'+b.id+'" aria-label="'+esc(b.name)+'" style="--k:'+b.k+';height:'+(196+((j*29)%26))+'px"><span class="t">'+esc(b.sh)+'</span><span class="sd" aria-hidden="true">'+esc(ini(b.name))+'</span></button>').join('')+fill(side)+'</div><div class="lib-st"></div></section>'});
- html+='<section class="lib-end" aria-label="Prathima Group"><svg class="lotus" viewBox="22 -2 340 212" aria-hidden="true" focusable="false"></svg><b>Prathima Group</b><i></i><span>Share while you grow</span></section>';
+ /* 15 Dec 2026 phone library: flat crops of the desktop renders (/prathima/site/img/sectors/ph/), live words and tap areas on top. Shelf crop = shelf render x 762..1798, y 83..1640 (a band of cabinet top).
+    1 crop px = 100cqw/1036. Book j: face 70 units wide on a 73 pitch, 1.6 px a unit, bottom at y 1165; the tap area is the full pitch (44 px at 390). */
+ const PH='/prathima/site/img/sectors/ph/',pc=v=>(v/10.36).toFixed(3)+'%',pv=v=>(v/15.57).toFixed(3)+'%';
+ let html='<div class="lib-top"><img class="lib-pic" src="'+PH+'aisle.webp" width="1040" height="1440" alt="" fetchpriority="high" decoding="async"><div class="lib-in"><p class="eye">'+esc(intro.querySelector('.eye').textContent)+'</p><h2 class="ttl">'+esc(intro.querySelector('.ttl').textContent)+'</h2></div></div>';
+ SEC.forEach(s=>{const n=s.books.length,pic=PH+'shelf-'+s.id+'.webp';
+  html+='<section class="lib-s" id="'+s.id+'" aria-labelledby="h-'+s.id+'"><div class="lib-w" style="--pic:url('+pic+')"><img class="lib-pic" data-src="'+pic+'" width="1036" height="1557" alt="" decoding="async">'+
+   '<div class="lib-p"><h2 id="h-'+s.id+'">'+esc(s.name)+'</h2><small>'+n+(n>1?' businesses':' business')+'</small></div>'+
+   s.books.map((b,j)=>{const a=-n*36.5+73*j+36.5,h=Math.round(204+((j*29)%26)*.55),x=462+1.6*a-2.5,y=1165-1.6*h-10,ox=518+1.6*a,oy=1117-1.6*h;
+    return '<button type="button" class="sp'+(mid(b.k)?' lb':dark(b.k)?' dk':'')+'" data-id="'+b.id+'" aria-label="'+esc(b.name)+'" style="left:'+pc(x)+';top:'+pv(y)+';width:'+pc(117)+';height:'+pv(1.6*h+10)+';--x:'+x+';--y:'+y+'">'+
+     '<span class="t">'+esc(b.sh).split(' ').map(w=>'<span>'+w+'</span>').join('')+'</span><span class="sd" aria-hidden="true">'+esc(ini(b.name))+'</span></button>'+
+     '<img class="lib-o" data-b="'+b.id+'" data-src="/prathima/site/img/sectors/shelf-'+s.id+'-out-'+b.id+'.webp" alt="" loading="lazy" decoding="async" style="left:'+pc(ox)+';top:'+pv(oy)+';width:'+pc(240)+';height:'+pv((h+76)*1.6)+';clip-path:inset(0 '+(61.5/2.4).toFixed(2)+'% '+(100-(50+1.6*h)/((h+76)*1.6)*100).toFixed(2)+'% '+(61.5/2.4).toFixed(2)+'%)">'}).join('')+
+   '</div></section>'});
+ html+='<section class="lib-end" aria-label="Prathima Group"><img class="lib-pic" data-src="'+PH+'end.webp" width="1040" height="1600" alt="" decoding="async"><div class="sr"><b>Prathima Group</b><span>Share while you grow</span></div></section>';
  main.innerHTML=html;document.querySelector('.hdr').after(main);
- {const g=document.querySelector('.hdr .brand svg > g').cloneNode(true);g.removeAttribute('transform');g.querySelector('[data-petal="petal-underlay"]').remove();g.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));main.querySelector('.lotus').appendChild(g)}
- (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>main.querySelectorAll('.sp .t').forEach(t=>{if(t.scrollHeight>t.clientHeight+1)t.parentNode.classList.add('sm')}));
+ /* pictures one screen ahead only: the shelf, its book pieces (CSS --pic, set by .near) and the put-back patches */
+ /* a CMS colour that differs from the rendered one is tinted in, as on the desktop: the mask marks every bit of that book's leather,
+    so the light, grain and gilt stay and no trace of the old colour does. Only fetched when a colour has changed */
+ const CH=B.filter(b=>BAKED[b.id]&&b.k.toUpperCase()!==BAKED[b.id].toUpperCase()),BMP={premultiplyAlpha:'none',colorSpaceConversion:'none'};
+ const lin=h=>[16,8,0].map(k=>{const c=(parseInt(h.slice(1),16)>>k&255)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}),toS=c=>255*(c<=.0031308?c*12.92:1.055*Math.min(1,c)**(1/2.4)-.055),Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
+ const bits=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>createImageBitmap(b,BMP));
+ async function tint(u,list){if(!list.length)return u;try{
+  const [im,mk]=await Promise.all([bits(u),bits(u.replace('.webp','-mask.webp'))]),W=im.width,H=im.height,read=x=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(x,0,0,W,H);return [c,g,g.getImageData(0,0,W,H)]};
+  const [c,g,D]=read(im),d=D.data,m=read(mk)[2].data,T=Array.from({length:256},(_,k)=>k/255<=.04045?k/255/12.92:((k/255+.055)/1.055)**2.4),at={};im.close();mk.close();
+  for(let k=0;k<d.length;k+=4)if(m[k+1]>8){const n=Math.round(m[k]/8)-1;(at[n]=at[n]||[]).push(k)}
+  for(const b of list){const I=at[BID.indexOf(b.id)];if(!I||I.length<9)continue;const L=I.map(k=>Y([T[d[k]],T[d[k+1]],T[d[k+2]]])),med=[...L].sort((a,b)=>a-b)[L.length>>1]||.01,nw=lin(b.k).map((v,q)=>v*[1.08,1,.86][q]),G=Math.min(2.2,med/Math.max(.004,Y(lin(BAKED[b.id]))));
+   I.forEach((k,n)=>{const a=m[k+1]/255;for(let q=0;q<3;q++)d[k+q]=d[k+q]*(1-a)+a*toS(nw[q]*G*L[n]/med)})}
+  g.putImageData(D,0,0);const bl=await new Promise(r=>c.toBlob(r,'image/webp',.9));c.width=c.height=0;return bl?URL.createObjectURL(bl):u}catch(e){return u}}
+ /* pictures one screen ahead only: the shelf, its book pieces (CSS --pic, set with .near) and the put-back patches */
+ async function load(x){const L=CH.filter(c=>c.sector.toLowerCase()===x.id),pic=x.querySelector('.lib-pic[data-src]');
+  x.querySelectorAll('.lib-o[data-src]').forEach(async i=>{const u=i.dataset.src;i.removeAttribute('data-src');i.src=await tint(u,L.filter(c=>c.id!==i.dataset.b))});
+  if(pic){const u=pic.dataset.src;pic.removeAttribute('data-src');const v=await tint(u,L);pic.src=v;if(v!==u)x.querySelector('.lib-w').style.setProperty('--pic','url('+v+')')}
+  x.classList.add('near')}
+ {const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);load(e.target)}),{rootMargin:'25% 0px'});
+  main.querySelectorAll('.lib-s,.lib-end').forEach(x=>io.observe(x))}
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>main.querySelectorAll('.sp .t').forEach(t=>{const fit=(t,min)=>{let f=parseFloat(getComputedStyle(t).fontSize);while(t.scrollHeight>t.clientHeight+1&&f>min){f-=.5;t.style.fontSize=f+'px'}};
+  if(t.scrollHeight>t.clientHeight+1){t.parentNode.classList.add('sm');fit(t,12.5);if(t.scrollHeight>t.clientHeight+1&&t.closest('.lib-w')){t.style.fontSize='';t.parentNode.classList.add('long');fit(t,11.5)}}})); // a long name steps down to fit its spine; a very long one also takes the initials' place
  const sc=document.createElement('div');sc.className='lib-sc';sc.hidden=true;
  const sh=document.createElement('div');sh.className='lib-sh';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','lsH');
  document.body.append(sc,sh);
@@ -596,9 +659,13 @@ if(LIB){
   if(open){if(open===id)return;putBack(false,true)}
   open=id;fillSheet(b);el.style.willChange='transform';el.classList.add('up');
   if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  /* bring the brand row up under the header first, and keep the sheet below the lifted book, so the book stays in view */
+  const hd=document.querySelector('.hdr').offsetHeight,r=el.getBoundingClientRect(),dy=r.top-(hd+28);let wait=60;
+  if(Math.abs(dy)>4){scrollBy({top:dy,behavior:RM?'instant':'smooth'});wait=Math.min(420,140+Math.abs(dy)*.5)}
+  sh.style.maxHeight=Math.round(Math.max(innerHeight*.5,innerHeight-(hd+28+r.height*.94)-14))+'px';
   T(()=>{sc.hidden=sh.hidden=false;sc.classList.remove('out');sh.classList.remove('out');sh.scrollTop=0;sc.offsetWidth;sc.classList.add('on');sh.classList.add('on');sh.style.willChange='transform';
    document.documentElement.style.overflow='hidden';
-   T(()=>{el.style.willChange=sh.style.willChange='';sh.querySelector('h3').focus({preventScroll:true})},330)},60)}
+   T(()=>{el.style.willChange=sh.style.willChange='';sh.querySelector('h3').focus({preventScroll:true})},330)},wait)}
  function putBack(fix,now){if(!open)return;const id=open,el=spine(id),b=B.find(x=>x.id===id);open=null;clr();
   const done=()=>{sc.hidden=sh.hidden=true;document.documentElement.style.overflow='';el.classList.remove('up');if(!now)el.focus({preventScroll:true})};
   if(fix&&location.hash==='#'+id)history.replaceState(null,'','#'+b.sector.toLowerCase());
@@ -629,7 +696,6 @@ S.forEach((s,i)=>{s.i=i;s.left=i%2===0;s.z=Z0-Math.floor(i/2)*STEP});
    #world = live words and click areas above it, moved by the same camera. */
 const world=$('world'),pic=$('pic'),cvs=$('gl'),PIC='/prathima/site/img/sectors/',HOME=Z0+700; // HOME + 900 = the eye of the first picture
 const KEYS=[1300,1003,707,410,114,-479,-1071,-1664,-2257,-2850]; // eye positions of the aisle pictures, door to lotus wall
-const BAKED={hospitals:'#1F5F6B','cancer-institute':'#720F73',pims:'#24406E',relief:'#3D5A8C',infra:'#B08A1C',ttpl:'#D8C49A',regency:'#7A1F2B',multiplex:'#14213D',serene:'#A3B18A',columbian:'#E9E0CC',pristine:'#5E503F',industries:'#4A4E57',netxcell:'#0F6E8C',airlines:'#3E6FA8',foundation:'#E0C241',solar:'#E3933C'},BID=Object.keys(BAKED);
 const cull=[];
 function plane(cls,w,h,t,html=''){const e=document.createElement('div');e.className='pl '+cls;e.style.cssText='width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+t;e.innerHTML=html;world.appendChild(e);return e}
 
@@ -926,7 +992,7 @@ s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})()
  const deep=()=>{if(location.hash==='#enquire'){A()&&A().toEnd();set(true)}};
  addEventListener('hashchange',deep);setTimeout(deep,300);
 })();</script>
-<script src="/prathima/site/sectors-enquiry.js?v=202612150901" defer></script>
+<script src="/prathima/site/sectors-enquiry.js?v=202612150907" defer></script>
 <noscript><section style="max-width:760px;margin:0 auto;padding:40px 22px;font-family:'Libre Franklin',sans-serif;color:#14213D"><h2>Our businesses</h2><ul><li><a href="/prathima/site/hospitals/">Prathima Hospitals</a> (Healthcare). Hospitals at Kachiguda and KPHB in Hyderabad, and at Karimnagar, with more than 21 specialities under one name.</li><li><a href="/prathima/site/cancer-institute/">Prathima Cancer Institute</a> (Healthcare). Cancer care in Warangal, from screening to surgery, with an oncologist and emergency care available day and night.</li><li><a href="/prathima/site/pims/">Prathima Institute of Medical Sciences</a> (Education). A medical college at Nagunur, Karimnagar, training doctors since 2001 and caring for people from nine surrounding districts.</li><li><a href="/prathima/site/relief/">Prathima Relief Institute of Medical Sciences</a> (Education). A medical college and hospital in Hanamkonda, Warangal, where medical excellence meets compassionate care.</li><li><a href="/prathima/site/infra/">Prathima Infrastructure</a> (Infrastructure). An infrastructure company in Hyderabad that builds irrigation projects, water supply, tunnels and railway works.</li><li><a href="/prathima/site/ttpl/">TTPL</a> (Infrastructure). A joint venture of My Home Group and Prathima Group. Three homes on 100 acres at Gopanpally: My Home Sayuk, My Home Avali and My Home Akrida.</li><li><a href="/prathima/site/regency/">Hotel Prathima Regency</a> (Hospitality). A hotel in Karimnagar with 48 rooms, restaurants and bars, and four banquet halls for 50 to 2,000 guests.</li><li><a href="/prathima/site/multiplex/">Prathima Multiplex</a> (Hospitality). Two screens in Karimnagar, each with 312 push-back seats and Dolby Atmos sound.</li><li><a href="/prathima/site/serene/">Serene Bilvani One</a> (Hospitality). Boutique senior living: 2 and 3 BHK residences with nursing, physiotherapy and help close at hand.</li><li><a href="/prathima/site/columbian/">Columbian Senior Assisted Living</a> (Hospitality). An assisted living home for seniors who need some help with daily life.</li><li><a href="/prathima/site/pristine/">Pristine Estates</a> (Hospitality). The estates business of Prathima Group. Ask us what is available.</li><li><a href="/prathima/site/industries/">Prathima Industries</a> (Industries). Makers of LPG cylinders, MS irrigation pipes and construction materials in Telangana, since 1997.</li><li><a href="/prathima/site/netxcell/">Netxcell Limited</a> (Technology). A telecom software company in Hyderabad. We build carrier grade software for operators and system integrators.</li><li><a href="/prathima/site/airlines/">Hyderabad Airlines</a> (Aviation). Helicopter charters from Hyderabad and private jets arranged on request, on the schedule you choose.</li><li><a href="/prathima/site/foundation/">Prathima Foundation</a> (Foundation). Health camps, free ambulances, free heart surgeries and help for schools, in the villages and towns of Telangana.</li><li><a href="/prathima/site/solar/">Prathima Solar</a> (Solar). The solar energy business of Prathima Group. Ask us about your project.</li></ul></section></noscript>
 </body>
 </html>
