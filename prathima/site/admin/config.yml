@@ -1145,9 +1145,9 @@ collections:
                 hint: "A portrait, at least 800 px tall."
                 widget: "image"
           - name: "founding_members"
-            label: "Founding members"
+            label: "With the Chairman"
             required: false
-            hint: "The two founding members on the Leadership page."
+            hint: "The three leaders on page 2 of the Leadership page, in this order."
             widget: "list"
             collapsed: true
             fields:
