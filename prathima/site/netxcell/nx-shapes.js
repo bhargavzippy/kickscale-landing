@@ -147,6 +147,27 @@
       E.push([-1.52, -0.3, 0, 1], [1.52, -0.3, 0, 0], [0.2, 1.06, 0, 1])
       return { lines: L, leds: E, yaw: 0 }
     },
+    // Reach (R4, 17 Dec): Fortune 500 enterprises = a skyline of towers; certifications = a seal with a tick and ribbons
+    hq() {
+      const L = [], E = []
+      const T = [[-1.25, -0.45, 0.35], [-0.38, 0.38, 1.0], [0.48, 1.2, 0.05]]
+      for (const [x0, x1, top] of T) {
+        L.push(rect(x0, -1, x1, top))
+        for (let y = -0.75; y < top - 0.15; y += 0.3) L.push([[x0 + 0.1, y, 0], [x1 - 0.1, y, 0]])
+      }
+      L.push([[-1.5, -1, 0], [1.45, -1, 0]], [[0, 1.0, 0], [0, 1.3, 0]])
+      E.push([0, 1.3, 0, 1], [-0.85, 0.35, 0, 0], [0.84, 0.05, 0, 0])
+      return { lines: L, leds: E, yaw: 0, flat: 1 }
+    },
+    seal() {
+      const L = [], E = []
+      L.push(ring(0, 0.25, 0.85), ring(0, 0.25, 0.66))
+      L.push([[-0.3, 0.27, 0], [-0.08, 0.04, 0], [0.34, 0.5, 0]])
+      L.push([[-0.42, -0.48, 0], [-0.62, -1.15, 0], [-0.4, -1.0, 0], [-0.22, -1.2, 0], [-0.05, -0.58, 0]])
+      L.push([[0.42, -0.48, 0], [0.62, -1.15, 0], [0.4, -1.0, 0], [0.22, -1.2, 0], [0.05, -0.58, 0]])
+      E.push([0, 1.1, 0, 1], [-0.85, 0.25, 0, 0], [0.85, 0.25, 0, 0])
+      return { lines: L, leds: E, yaw: 0, flat: 1 }
+    },
     // four continents: a wire globe
     globe() {
       const L = [], E = []
