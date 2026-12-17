@@ -181,7 +181,7 @@ void main(){
   gl_Position = c;
   vX = aB.y; vU = u; vS = aS1*0.5 + aS2*0.5; vM = m;
   vVis = mix(uGrow*(0.8+0.2*aS1.z), 1.0, m);
-  vA = step(aS2.y, uFill)*(0.35+0.65*aS1.z)/(1.0+dof*1.5)*mix(uFan, 0.72, m);
+  vA = step(aS2.y, uFill)*mix(0.35+0.65*aS1.z, 0.82, m)/(1.0+dof*1.5)*mix(uFan, 0.72, m); // R4c: in a figure every strand burns alike, so a glyph drawn by few strands (1, +) is as bright as the rest
   vA *= (1.0 + 0.6*sin(gMx*3.1416))*(1.0 - uDip*sin(gE*3.1416)); // R4b: the threads in flight glow a little brighter
 }`
   const FS_STRAND = `#version 300 es
@@ -339,7 +339,7 @@ void main(){ vec3 c = texture(uA,vT).rgb + texture(uB4,vT).rgb*0.26 + texture(uB
   const ID = [1, 0, 0, 0, 1, 0, 0, 0, 1]
   const TW = K * Math.max(1, names.length), tex = new Float32Array(TW * N * 4), ledData = []
   names.forEach((nm, f) => {
-    const ps = nm.split("|"), np = ps.length, pair = np > 1, base = (h) => Math.floor(h * N / np)
+    const ps = nm.split("|"), np = ps.length, pair = np > 1, base = (h) => Math.ceil(h * N / np) // R4c: the same split the shader uses (floor(i*np/N)); floor here put one stroke of each figure in its neighbour's box
     const parts = ps.map((n, h) => { const per = base(h + 1) - base(h)
       const S = NXS.get(n), R = rotM(S.yaw, S.flat ? 0 : 0.14), lines = pair ? S.lines.map((pl) => pl.map((p) => mul(R, p))) : S.lines.map((pl) => pl.map((p) => p.slice(0, 3)))
       const R_ = S.lines.map(resample), tot = R_.reduce((a, r) => a + r.len, 0), Rb = pair ? R_.map((r) => ({ pts: r.pts.map((p) => mul(R, p)), len: r.len })) : R_
@@ -355,7 +355,7 @@ void main(){ vec3 c = texture(uA,vT).rgb + texture(uB4,vT).rgb*0.26 + texture(uB
       // bounding box at the resting turn (used to fit the form to its box, and by the overlap check)
       const pts = lines.flat(), bp = pair ? pts : pts.map((p) => mul(R, p))
       const bb = [Math.min(...bp.map((p) => p[0])), Math.max(...bp.map((p) => p[0])), Math.min(...bp.map((p) => p[1])), Math.max(...bp.map((p) => p[1]))]
-      return { bb, pts }
+      return { bb, pts, lines }
     })
     const S0 = NXS.get(ps[0])
     FORM[nm] = { col: f, pair, np, parts, yaw: S0.yaw, spin: pair ? 0 : S0.spin, flat: S0.flat }
@@ -428,7 +428,7 @@ void main(){ vec3 c = texture(uA,vT).rgb + texture(uB4,vT).rgb*0.26 + texture(uB
     }
   }
   // ---------- frame
-  let STATE = {}, FIGNOW = [], ySm = scrollY, tPrev = performance.now(), t0 = tPrev, idle = false, lastY = -1
+  let STATE = {}, SHAPE = null, FIGNOW = [], ySm = scrollY, tPrev = performance.now(), t0 = tPrev, idle = false, lastY = -1
   function frame(now) {
     const dt = Math.min(64, now - tPrev); tPrev = now
     ySm = scrollY // R4: no smoothing filter, so the figures never lag the scroll; the snap scroll is the easing
@@ -470,7 +470,7 @@ void main(){ vec3 c = texture(uA,vT).rgb + texture(uB4,vT).rgb*0.26 + texture(uB
     // the figure's projected bounding box this frame (overlap check): settled = the form's own points; in flight = whole screen
     if (M <= 0) FIGNOW = []
     else if (t > 0 && t < 1) FIGNOW = [[0, 0, innerWidth, innerHeight, "in flight"]]
-    else { const q = mix < 0.5 ? pa : pb; FIGNOW = q.f.parts.map((pt, h) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
+    else { const q = mix < 0.5 ? pa : pb; SHAPE = { q, asp }; FIGNOW = q.f.parts.map((pt, h) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
         const sc = q.sc[h], P0 = q.pos[h]
         for (const p0 of pt.pts) { const p = mul(q.rot, p0), X = P0[0] + p[0] * sc, Y = P0[1] + p[1] * sc, Z = P0[2] + p[2] * sc, w = 6 - Z
           const px = ((X * F) / asp / w + 1) / 2 * innerWidth, py = (1 - ((Y * F) / w + 1) / 2) * innerHeight
@@ -522,5 +522,8 @@ void main(){ vec3 c = texture(uA,vT).rgb + texture(uB4,vT).rgb*0.26 + texture(uB
   const wake = () => { if (idle) { idle = false; loop() } }
   addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake)
   loop()
-  window.__nx = { N, hf, dpr: () => dpr, forms: names, figs: () => FIGNOW, state: () => STATE }
+  window.__nx = { N, hf, dpr: () => dpr, forms: names, figs: () => FIGNOW, state: () => STATE,
+    // test hook (R4c): the settled figures' polylines projected to css px, to check the drawing against its own shape
+    shape: () => SHAPE && SHAPE.q.f.parts.map((pt, h) => pt.lines.map((pl) => pl.map((p0) => { const q = SHAPE.q, p = mul(q.rot, q.f.pair ? p0 : p0), X = q.pos[h][0] + p[0] * q.sc[h], Y = q.pos[h][1] + p[1] * q.sc[h], w = 6 - (q.pos[h][2] + p[2] * q.sc[h])
+      return [((X * F) / SHAPE.asp / w + 1) / 2 * innerWidth, (1 - ((Y * F) / w + 1) / 2) * innerHeight] }))) }
 })()
