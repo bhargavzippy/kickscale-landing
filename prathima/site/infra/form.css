@@ -1,129 +1,151 @@
-/* Prathima Infrastructure enquiry form + side panel (Webby, 15 Dec 2026, r2). Dark only. Themed by Picasso through:
-   --if-bg --if-panel --if-ink --if-mute --if-gold --if-line --if-err --if-on-gold
-   --if-font-display (headings, Newsreader) --if-font-body (fields, Libre Franklin) --if-font-label (labels, step numbers) */
-.iff,.ifp{--_bg:var(--if-bg,#0B1220);--_panel:var(--if-panel,rgba(16,24,40,.72));--_ink:var(--if-ink,#F3EEDF);--_mute:var(--if-mute,rgba(243,238,223,.66));--_gold:var(--if-gold,#E0C241);--_line:var(--if-line,rgba(243,238,223,.18));--_err:var(--if-err,#FF8A7A);
-  --_fd:var(--if-font-display,"Newsreader",Georgia,serif);--_fb:var(--if-font-body,"Libre Franklin",system-ui,sans-serif);--_fl:var(--if-font-label,var(--if-font-body,"Libre Franklin",system-ui,sans-serif))}
+/* Prathima Infrastructure enquiry form + side panel (Webby, 15 Dec 2026; R3 16 Dec to Picasso's FORM-DESIGN-R3). Dark only.
+   Same CSS as Netxcell's src/netxcell/form.css (nxf-/nxp- there); only the token line below differs.
+   Tokens: --if-bg --if-panel --if-ink --if-mute --if-line --if-err --if-gold (selection, button, eyebrow) --if-on-gold
+   --if-font-display/body/label */
+.iff,.ifp{--_bg:var(--if-bg,#070B14);--_panel:var(--if-panel,rgba(12,19,34,.9));--_ink:var(--if-ink,#F3EEDF);--_mute:var(--if-mute,rgba(243,238,223,.72));--_sel:var(--if-gold,#E0C241);--_fill:var(--if-gold,#E0C241);--_onfill:var(--if-on-gold,#14110A);--_eye:var(--if-gold,#E0C241);--_line:var(--if-line,rgba(243,238,223,.16));--_err:var(--if-err,#FF8A7A);
+  --_fd:var(--if-font-display,"Newsreader",Georgia,serif);--_fb:var(--if-font-body,"Libre Franklin",system-ui,sans-serif);--_fl:var(--if-font-label,"JetBrains Mono",ui-monospace,monospace)}
 .iff{color:var(--_ink);font-family:var(--_fb);font-size:16px;line-height:1.45}
 .iff *{box-sizing:border-box}
 .iff-form,.iff fieldset{margin:0;padding:0;border:0;min-width:0}
 .iff [hidden]{display:none!important}
+.iff-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
 
-/* heading */
-.iff-head{margin-bottom:clamp(14px,2.4vh,22px)}
-.iff-title{font-family:var(--_fd);font-weight:400;font-size:clamp(26px,3.6vh,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;color:var(--_ink)}
+/* heading (hidden inside the Contact sections; shown in the side panel) */
+.iff-head{margin-bottom:20px}
+.iff-title{font-family:var(--_fd);font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;color:var(--_ink)}
 .iff-sub{margin:0;font-size:14px;color:var(--_mute);max-width:44ch}
 
-/* step indicator: 01 About you / 02 Your enquiry / 03 Contact details + a thin progress line */
-.iff-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.iff-steps li{display:flex;align-items:baseline;gap:8px;font-family:var(--_fl);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--_mute);opacity:.55;transition:opacity .25s,color .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iff-steps b{font-weight:600;color:inherit}
-.iff-steps li[aria-current]{opacity:1;color:var(--_ink)}
-.iff-steps li[aria-current] b,.iff-steps li.done b{color:var(--_gold)}
-.iff-steps li.done{opacity:.85}
-.iff-bar{position:relative;height:1px;background:var(--_line);margin:10px 0 clamp(16px,2.6vh,26px)}
-.iff-bar i{position:absolute;inset:-.5px 0;background:var(--_gold);transform-origin:left;transform:scaleX(.3333);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+/* progress: "STEP 1 OF 3" + step name, then 3 segments (the <ol> stays for screen readers) */
+.iff-steps{list-style:none}
+.iff-prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 11px var(--_fl);letter-spacing:.14em;text-transform:uppercase}
+.iff-prow b{color:var(--_eye);font-weight:600}
+.iff-prow span{color:var(--_mute)}
+.iff-seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 24px}
+.iff-seg3 i{position:relative;height:4px;border-radius:2px;background:var(--_line);overflow:hidden}
+.iff-seg3 i::after{content:"";position:absolute;inset:0;background:var(--_sel);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.iff-seg3 i.on::after{transform:scaleX(1)}
 
 /* the question */
-.iff-q{font-family:var(--_fd);font-size:clamp(20px,2.6vh,24px);font-weight:400;font-style:italic;margin:0 0 12px;padding:0;color:var(--_ink)}
-.iff-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.iff-q{font-family:var(--_fd);font-size:24px;line-height:1.2;font-weight:400;font-style:italic;margin:0 0 14px;padding:0;color:var(--_ink)}
 
-/* choices: a quiet segmented grid, small text, a radio dot */
-.iff-opts{display:grid;gap:0;border:1px solid var(--_line);border-radius:6px;overflow:hidden}
-.iff-c2{grid-template-columns:1fr 1fr}
-.iff-c3{grid-template-columns:repeat(3,1fr)}
-.iff-o{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;font-size:14px;line-height:1.25;cursor:pointer;box-shadow:inset -1px -1px 0 var(--_line);transition:background .2s,color .2s}
-.iff-o input{appearance:none;flex:none;width:14px;height:14px;margin:0;border:1px solid var(--_mute);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
-.iff-o input::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--_gold);transform:scale(0);transition:transform .2s}
-.iff-o:hover{background:rgba(243,238,223,.035)}
-.iff-o:has(input:checked){background:color-mix(in srgb,var(--_gold) 10%,transparent);color:var(--_ink)}
-.iff-o input:checked{border-color:var(--_gold)}
-.iff-o input:checked::after{transform:scale(1)}
-.iff-o input:focus-visible{outline:2px solid var(--_gold);outline-offset:3px}
+/* option tiles: real radio inside, icon chip, check ring */
+.iff-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.iff-opts .iff-o:last-child:nth-child(odd){grid-column:1/-1}
+.iff-o{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 40px 12px 12px;border:1px solid var(--_line);border-radius:12px;background:rgba(255,255,255,.025);font-size:15px;line-height:1.25;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.iff-o input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.iff-ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--_mute);transition:background .2s,color .2s}
+.iff-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.iff-ck{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1px solid var(--_mute);display:grid;place-items:center}
+.iff-ck svg{width:12px;height:12px;fill:none;stroke:var(--_bg);stroke-width:2;opacity:0}
+@media (hover:hover){.iff-o:hover{border-color:color-mix(in srgb,var(--_ink) 32%,transparent);background:rgba(255,255,255,.045);transform:translateY(-1px)}}
+.iff-o:active{transform:scale(.98);transition-duration:.12s}
+.iff-o:has(input:focus-visible){outline:2px solid var(--_sel);outline-offset:2px}
+.iff-o:has(input:checked){border-color:var(--_sel);background:color-mix(in srgb,var(--_sel) 12%,transparent)}
+.iff-o:has(input:checked) .iff-ic{background:var(--_sel);color:var(--_bg)}
+.iff-o:has(input:checked) .iff-ck{background:var(--_sel);border-color:var(--_sel)}
+.iff-o:has(input:checked) .iff-ck svg{opacity:1}
+.iff-opts:has(+ .iff-e:not(:empty)) .iff-o{border-color:var(--_err)}
 
-/* fields: label on top in the label face, hairline underline */
-.iff-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.8vh,16px) 20px}
-.iff-s[data-s="2"] .iff-grid{margin-top:clamp(14px,2.4vh,22px)}
+/* step 3 fields: boxes with a label above */
+.iff-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.iff-s[data-s="2"] .iff-grid{margin-top:14px}
 .iff-w{grid-column:1/-1}
 .iff-f{display:flex;flex-direction:column;min-width:0;position:relative}
-.iff-f>label,.iff-f>legend{order:0;font-family:var(--_fl);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--_mute);padding:0;margin-bottom:2px}
-.iff input[type=text],.iff input[type=tel],.iff input[type=email],.iff select,.iff textarea{width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--_line);border-radius:0;background:transparent;color:var(--_ink);font:inherit;font-size:16px;transition:border-color .2s}
-.iff input:focus,.iff select:focus,.iff textarea:focus{outline:0;border-bottom-color:var(--_gold)}
-.iff input:focus-visible,.iff select:focus-visible,.iff textarea:focus-visible{box-shadow:0 1px 0 var(--_gold)}
+.iff-f>label,.iff-f>legend{font:600 11px var(--_fl);letter-spacing:.14em;text-transform:uppercase;color:var(--_mute);padding:0;margin:0 0 6px}
+.iff input[type=text],.iff input[type=tel],.iff input[type=email],.iff select,.iff textarea{width:100%;height:48px;padding:0 14px;border:1px solid var(--_line);border-radius:10px;background:rgba(255,255,255,.03);color:var(--_ink);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.iff input:focus,.iff select:focus,.iff textarea:focus{outline:0;border-color:var(--_sel);box-shadow:0 0 0 3px color-mix(in srgb,var(--_sel) 25%,transparent)}
 .iff ::placeholder{color:var(--_mute);opacity:.6}
-.iff select{appearance:none;cursor:pointer;padding-right:22px;background-image:linear-gradient(45deg,transparent 50%,var(--_mute) 50%),linear-gradient(135deg,var(--_mute) 50%,transparent 50%);background-position:calc(100% - 9px) 52%,calc(100% - 4px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.iff select{appearance:none;cursor:pointer;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--_mute) 50%),linear-gradient(135deg,var(--_mute) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 .iff select option{background:var(--_bg);color:var(--_ink)}
-.iff textarea{resize:none;min-height:44px;max-height:120px;padding-right:48px;field-sizing:content}
-.iff [aria-invalid="true"]{border-bottom-color:var(--_err)!important}
+.iff textarea{resize:none;height:auto;min-height:48px;max-height:120px;padding:12px 52px 12px 14px;field-sizing:content;display:block}
+.iff [aria-invalid="true"]{border-color:var(--_err)!important}
 .iff-e{margin:4px 0 0;font-size:12.5px;color:var(--_err)}
 .iff-e:empty{display:none}
-.iff-ph{display:flex;gap:14px}
-.iff-ph select{width:72px;flex:none}
-.iff-sel select{max-width:100%}
+.iff-ph{display:flex;gap:8px}
+.iff .iff-ph select{width:76px;flex:none}
 
 /* preferred contact: segmented control */
-.iff-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--_line);border-radius:6px;overflow:hidden;margin-top:6px}
+.iff-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--_line);border-radius:10px;overflow:hidden}
 .iff-seg label{position:relative}
 .iff-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.iff-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;color:var(--_mute);box-shadow:inset -1px 0 0 var(--_line);transition:background .2s,color .2s}
+.iff-seg span{display:flex;align-items:center;justify-content:center;height:46px;font-size:14px;color:var(--_mute);box-shadow:inset -1px 0 0 var(--_line);transition:background .2s,color .2s}
 .iff-seg label:last-child span{box-shadow:none}
-.iff-seg input:checked+span{background:color-mix(in srgb,var(--_gold) 14%,transparent);color:var(--_ink)}
-.iff-seg input:focus-visible+span{outline:2px solid var(--_gold);outline-offset:-2px}
+.iff-seg input:checked+span{background:color-mix(in srgb,var(--_sel) 12%,transparent);color:var(--_sel)}
+.iff-seg input:focus-visible+span{outline:2px solid var(--_sel);outline-offset:-2px}
 
-/* mic */
-.iff-mic{position:absolute;right:0;bottom:4px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--_mute);display:grid;place-items:center;cursor:pointer}
+/* mic inside the message box */
+.iff-mic{position:absolute;right:8px;bottom:2px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--_mute);display:grid;place-items:center;cursor:pointer}
 .iff-mic svg{width:19px;height:19px}
-.iff-mic:hover{color:var(--_gold)}
-.iff-mic[aria-pressed="true"]{color:var(--_gold);animation:iff-pulse 1.2s infinite}
-@keyframes iff-pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--_gold) 22%,transparent)}}
+.iff-mic:hover{color:var(--_sel)}
+.iff-mic[aria-pressed="true"]{color:var(--_sel);animation:iff-pulse 1.2s infinite}
+@keyframes iff-pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--_sel) 22%,transparent)}}
 
 /* actions */
-.iff-consent{margin:clamp(10px,1.8vh,16px) 0 0;font-size:12px;color:var(--_mute)}
-.iff-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(14px,2.4vh,22px)}
-.iff-go{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--_gold);color:var(--if-on-gold,#14110A);font-family:var(--_fl);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:filter .2s}
-.iff-go svg{width:18px;height:18px;transition:transform .25s}
-.iff-go:hover{filter:brightness(1.06)}
+.iff-consent{margin:12px 0 0;font-size:12px;color:var(--_mute)}
+.iff-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.iff-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--_fill);color:var(--_onfill);font:600 12px var(--_fl);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:filter .2s}
+.iff-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.iff-go:hover{filter:brightness(1.08)}
 .iff-go:hover svg{transform:translateX(3px)}
 .iff-go:disabled{opacity:.6}
-.iff-back{min-height:44px;padding:0 2px;border:0;background:none;color:var(--_mute);font-family:var(--_fl);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-decoration-color:var(--_line);text-underline-offset:6px}
-.iff-back:hover{color:var(--_ink)}
-.iff button:focus-visible{outline:2px solid var(--_gold);outline-offset:3px}
+.iff-back{min-height:44px;padding:0 2px;border:0;background:none;color:var(--_mute);font:600 12px var(--_fl);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;text-underline-offset:6px}
+.iff-back:hover{color:var(--_ink);text-decoration:underline}
+.iff button:focus-visible{outline:2px solid var(--_sel);outline-offset:3px}
 .iff-state{margin:10px 0 0;font-size:13px;color:var(--_mute)}
 .iff-state:empty{display:none}
 .iff-state[data-s=fail]{color:var(--_err)}
-.iff-done{outline:0;padding:clamp(12px,3vh,32px) 0}
-.iff-done svg{width:48px;height:48px;color:var(--_gold);margin-bottom:14px}
+.iff-done{outline:0;padding:24px 0}
+.iff-done svg{width:48px;height:48px;color:var(--_sel);margin-bottom:14px}
 .iff-done .iff-sub{margin-bottom:18px}
 
 /* side panel: glass, slides in from the right; phone = full-height sheet */
-.ifp{position:fixed;inset:0 0 0 auto;margin:0;width:min(580px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--_line);background:var(--_panel);color:var(--_ink);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);overflow:auto;overscroll-behavior:contain}
-.ifp::backdrop{background:rgba(5,8,15,.6)}
+.ifp{position:fixed;inset:0 0 0 auto;margin:0;width:min(600px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--_line);background:var(--_panel);color:var(--_ink);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);overflow:auto;overscroll-behavior:contain}
+.ifp::backdrop{background:rgba(3,6,8,.62)}
 .ifp[open]{animation:ifp-in .36s cubic-bezier(.2,.8,.2,1)}
 @keyframes ifp-in{from{transform:translateX(100%)}}
-.ifp-in{box-sizing:border-box;min-height:100%;padding:20px clamp(24px,3vw,40px) 28px}
-.ifp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(10px,3vh,28px)}
-.ifp-k{font-family:var(--_fl);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--_gold)}
+.ifp-in{box-sizing:border-box;min-height:100%;padding:20px 28px 28px}
+.ifp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.ifp-k{font:600 11px var(--_fl);letter-spacing:.2em;text-transform:uppercase;color:var(--_eye)}
 .ifp-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--_line);background:transparent;color:var(--_ink);display:grid;place-items:center;cursor:pointer}
 .ifp-x svg{width:18px;height:18px}
 .ifp .iff:has(.iff-form:not([data-step="1"])) .iff-sub{display:none}
-.ifp-x:focus-visible{outline:2px solid var(--_gold);outline-offset:2px}
+.ifp-x:focus-visible{outline:2px solid var(--_sel);outline-offset:2px}
 
-@media (max-width:639px){
-  .iff-steps li span{display:none}
-  .iff-steps li[aria-current] span{display:inline}
-  .iff-steps{grid-template-columns:auto auto auto;justify-content:start;gap:16px}
-  .iff-c3{grid-template-columns:1fr 1fr}
-  .iff-c3 .iff-o:last-child{grid-column:1/-1}
-  .iff-grid{gap:8px 14px}
-  .iff-hasph{grid-column:1/-1}
-  .iff-sel{grid-column:auto}
-  .iff:has(.iff-form:not([data-step="1"])) .iff-head{display:none}
+@media (max-width:600px){
   .iff-title{font-size:26px}
+  .iff-q{font-size:21px;margin-bottom:12px}
+  .iff-seg3{margin-bottom:18px}
+  .iff-opts{gap:8px}
+  /* step 1: stacked tiles, an odd last one back to a row */
+  .iff-opts:not(.iff-one) .iff-o{flex-direction:column;align-items:flex-start;gap:8px;min-height:110px;padding:12px;font-size:14px}
+  .iff-opts:not(.iff-one) .iff-ck{top:12px;margin-top:0}
+  .iff-opts:not(.iff-one) .iff-o:last-child:nth-child(odd){flex-direction:row;align-items:center;min-height:56px;padding-right:40px}
+  .iff-opts:not(.iff-one) .iff-o:last-child:nth-child(odd) .iff-ck{top:50%;margin-top:-9px}
+  /* step 2: one column of row tiles */
+  .iff-one{grid-template-columns:1fr;gap:6px}
+  .iff-one .iff-o{min-height:52px;padding:8px 40px 8px 10px;font-size:14px}
+  .iff-one .iff-ic{width:32px;height:32px;border-radius:8px}
+  .iff-one .iff-ic svg{width:20px;height:20px}
+  /* step 3: only the pair stays side by side */
+  .iff-grid{gap:12px 10px}
+  .iff-grid>*{grid-column:1/-1}
+  .iff-grid>[data-pair]{grid-column:auto}
+  .iff-nav{margin-top:18px}
+  .iff-go{flex:1}
+  .iff-nav>span:empty{display:none}
+  /* Infra only (Captain gate, 16 Dec): step 3 has one more field than Netxcell, so the phone step 3 is tightened to clear the Call float */
+  .iff-s[data-s="3"] .iff-grid{gap:8px 10px}
+  .iff-s[data-s="3"] .iff-f>label,.iff-s[data-s="3"] .iff-f>legend{margin-bottom:4px}
+  .iff-s[data-s="3"] input[type=text],.iff-s[data-s="3"] input[type=tel],.iff-s[data-s="3"] input[type=email],.iff-s[data-s="3"] select{height:44px}
+  .iff-s[data-s="3"] textarea{min-height:44px;padding-top:10px;padding-bottom:10px}
+  .iff-s[data-s="3"] .iff-seg span{height:44px}
+  .iff-s[data-s="3"] .iff-consent{margin-top:8px}
+  .iff:has(.iff-form:not([data-step="1"])) .iff-head{display:none}
   .ifp{width:100vw;border-left:0;background:var(--_bg)}
-  .ifp-in{padding:calc(8px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px))}
+  .ifp-in{padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
   .ifp-top{margin-bottom:6px}
   .ifp .iff-head{margin-bottom:12px}
   .ifp .iff-sub{display:none}
-  .iff-go{flex:1;justify-content:center}
 }
-@media (max-width:359px){.iff-o{padding:10px;font-size:13px}.iff-seg span{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.ifp[open],.iff-mic[aria-pressed="true"]{animation:none}.iff-bar i,.iff-o,.iff-steps li{transition:none}}
+@media (max-width:359px){.iff-opts:not(.iff-one) .iff-o{font-size:13px}.iff-seg span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.ifp[open],.iff-mic[aria-pressed="true"]{animation:none}.iff-seg3 i::after,.iff-o,.iff-ic{transition:none}.iff-o:hover,.iff-o:active{transform:none}}

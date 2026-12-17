@@ -62,7 +62,7 @@
     function row(partial) {
       var q = new URLSearchParams(location.search), mob = F.phone.value.replace(/\D/g, ""), cc = F.cc.value
       var r = {
-        lead_id: leadId(), partial: partial, step: step, brand: BRAND, sheet: BRAND, page: "infra", source: dlg && dlg.open ? "enquiry-panel" : "enquiry-form", at: new Date().toISOString(),
+        lead_id: leadId(), partial: partial, step: step, brand: BRAND, sheet: BRAND, page: "infra", source: "contact-form", placement: dlg && dlg.open ? "panel" : "section", at: new Date().toISOString(),
         who: F.who.value, about: F.about.value, project: F.project.value.trim(),
         name: F.name.value.trim(), designation: F.designation.value.trim(), organisation: F.org.value.trim(), mobile: mob ? (cc === "91" ? mob : cc + mob) : "", mobile_full: mob ? "+" + cc + " " + mob : "",
         email: F.email.value.trim(), preferred_contact: step === 3 ? F.pref.value : "", good_time: step === 3 ? F.time.value : "", message: F.message.value.trim(),
@@ -70,7 +70,7 @@
         gclid: q.get("gclid") || "", fbclid: q.get("fbclid") || "", referrer: d.referrer || "", landing: location.href.split("#")[0]
       }
       r.need = "Infrastructure enquiry. " + [r.who, r.about && "About " + r.about, r.project && "Project: " + r.project, r.organisation && "Organisation: " + r.organisation + (r.designation ? " (" + r.designation + ")" : ""),
-        r.preferred_contact && "Contact by " + r.preferred_contact + (r.good_time ? ", " + r.good_time : ""), r.message && "Message: " + r.message].filter(Boolean).join(". ") + "."
+        r.preferred_contact && "Contact by " + r.preferred_contact + (r.good_time ? ", " + r.good_time : ""), r.message && "Message: " + r.message.replace(/[.!?]+$/, "")].filter(Boolean).join(". ") + "."
       return r
     }
     function post(r) {
@@ -95,7 +95,11 @@
     form.addEventListener("pointerdown", function (e) { tapped = !!e.target.closest('[data-s="1"] .iff-o') })
     form.addEventListener("change", function (e) { if (e.target.name === "who" && tapped) { tapped = false; setTimeout(next, 160) } })
     form.addEventListener("keydown", function (e) { if (e.key === "Enter" && step < 3 && e.target.tagName === "INPUT") { e.preventDefault(); next() } })
-    function bar() { var b = form.querySelector(".iff-bar i"); if (b) b.style.transform = "scaleX(" + step / 3 + ")" }
+    function bar() { // R3: 3 segments + "Step n of 3" + the step's name (from the screen-reader list)
+      Array.prototype.forEach.call(form.querySelectorAll(".iff-seg3 i"), function (g, i) { g.classList.toggle("on", i < step) })
+      var pn = form.querySelector("[data-pn]"), pl = form.querySelector("[data-pl]"), nm = form.querySelectorAll(".iff-steps li span")
+      if (pn) pn.textContent = pn.textContent.replace(/\d/, step); if (pl && nm[step - 1]) pl.textContent = nm[step - 1].textContent
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault()

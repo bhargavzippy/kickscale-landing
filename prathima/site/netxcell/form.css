@@ -1,0 +1,145 @@
+/* Netxcell enquiry form + optional side panel (Webby, 16 Dec 2026, R3 to Picasso's FORM-DESIGN-R3). Dark only.
+   Same CSS as Infra's src/infra/form.css (iff-/ifp- there); only the token line below differs.
+   Tokens: --nxf-bg --nxf-panel --nxf-ink --nxf-mute --nxf-line --nxf-err
+   --nxf-accent-ink = selection (tiles, segments, focus, tick) #4FB8D6 | --nxf-accent = button fill #0F6E8C (white text 5.79:1)
+   --nxf-on-accent #FFFFFF | --nxf-eye = "STEP 1 OF 3" #C9A25A | fonts --nxf-font-display/body/label */
+.nxf,.nxp{--_bg:var(--nxf-bg,#05090C);--_panel:var(--nxf-panel,rgba(7,13,17,.86));--_ink:var(--nxf-ink,#EEF6F8);--_mute:var(--nxf-mute,rgba(238,246,248,.72));--_sel:var(--nxf-accent-ink,#4FB8D6);--_fill:var(--nxf-accent,#0F6E8C);--_onfill:var(--nxf-on-accent,#FFFFFF);--_eye:var(--nxf-eye,#C9A25A);--_line:var(--nxf-line,rgba(238,246,248,.14));--_err:var(--nxf-err,#FF8A7A);
+  --_fd:var(--nxf-font-display,"Newsreader",Georgia,serif);--_fb:var(--nxf-font-body,"Libre Franklin",system-ui,sans-serif);--_fl:var(--nxf-font-label,"JetBrains Mono",ui-monospace,monospace)}
+.nxf{color:var(--_ink);font-family:var(--_fb);font-size:16px;line-height:1.45}
+.nxf *{box-sizing:border-box}
+.nxf-form,.nxf fieldset{margin:0;padding:0;border:0;min-width:0}
+.nxf [hidden]{display:none!important}
+.nxf-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+
+/* heading (hidden inside the Contact sections; shown in the side panel) */
+.nxf-head{margin-bottom:20px}
+.nxf-title{font-family:var(--_fd);font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;color:var(--_ink)}
+.nxf-sub{margin:0;font-size:14px;color:var(--_mute);max-width:44ch}
+
+/* progress: "STEP 1 OF 3" + step name, then 3 segments (the <ol> stays for screen readers) */
+.nxf-steps{list-style:none}
+.nxf-prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 11px var(--_fl);letter-spacing:.14em;text-transform:uppercase}
+.nxf-prow b{color:var(--_eye);font-weight:600}
+.nxf-prow span{color:var(--_mute)}
+.nxf-seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 24px}
+.nxf-seg3 i{position:relative;height:4px;border-radius:2px;background:var(--_line);overflow:hidden}
+.nxf-seg3 i::after{content:"";position:absolute;inset:0;background:var(--_sel);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nxf-seg3 i.on::after{transform:scaleX(1)}
+
+/* the question */
+.nxf-q{font-family:var(--_fd);font-size:24px;line-height:1.2;font-weight:400;font-style:italic;margin:0 0 14px;padding:0;color:var(--_ink)}
+
+/* option tiles: real radio inside, icon chip, check ring */
+.nxf-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nxf-opts .nxf-o:last-child:nth-child(odd){grid-column:1/-1}
+.nxf-o{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 40px 12px 12px;border:1px solid var(--_line);border-radius:12px;background:rgba(255,255,255,.025);font-size:15px;line-height:1.25;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.nxf-o input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.nxf-ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--_mute);transition:background .2s,color .2s}
+.nxf-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nxf-ck{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1px solid var(--_mute);display:grid;place-items:center}
+.nxf-ck svg{width:12px;height:12px;fill:none;stroke:var(--_bg);stroke-width:2;opacity:0}
+@media (hover:hover){.nxf-o:hover{border-color:color-mix(in srgb,var(--_ink) 32%,transparent);background:rgba(255,255,255,.045);transform:translateY(-1px)}}
+.nxf-o:active{transform:scale(.98);transition-duration:.12s}
+.nxf-o:has(input:focus-visible){outline:2px solid var(--_sel);outline-offset:2px}
+.nxf-o:has(input:checked){border-color:var(--_sel);background:color-mix(in srgb,var(--_sel) 12%,transparent)}
+.nxf-o:has(input:checked) .nxf-ic{background:var(--_sel);color:var(--_bg)}
+.nxf-o:has(input:checked) .nxf-ck{background:var(--_sel);border-color:var(--_sel)}
+.nxf-o:has(input:checked) .nxf-ck svg{opacity:1}
+.nxf-opts:has(+ .nxf-e:not(:empty)) .nxf-o{border-color:var(--_err)}
+
+/* step 3 fields: boxes with a label above */
+.nxf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.nxf-s[data-s="2"] .nxf-grid{margin-top:14px}
+.nxf-w{grid-column:1/-1}
+.nxf-f{display:flex;flex-direction:column;min-width:0;position:relative}
+.nxf-f>label,.nxf-f>legend{font:600 11px var(--_fl);letter-spacing:.14em;text-transform:uppercase;color:var(--_mute);padding:0;margin:0 0 6px}
+.nxf input[type=text],.nxf input[type=tel],.nxf input[type=email],.nxf select,.nxf textarea{width:100%;height:48px;padding:0 14px;border:1px solid var(--_line);border-radius:10px;background:rgba(255,255,255,.03);color:var(--_ink);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.nxf input:focus,.nxf select:focus,.nxf textarea:focus{outline:0;border-color:var(--_sel);box-shadow:0 0 0 3px color-mix(in srgb,var(--_sel) 25%,transparent)}
+.nxf ::placeholder{color:var(--_mute);opacity:.6}
+.nxf select{appearance:none;cursor:pointer;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--_mute) 50%),linear-gradient(135deg,var(--_mute) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.nxf select option{background:var(--_bg);color:var(--_ink)}
+.nxf textarea{resize:none;height:auto;min-height:48px;max-height:120px;padding:12px 52px 12px 14px;field-sizing:content;display:block}
+.nxf [aria-invalid="true"]{border-color:var(--_err)!important}
+.nxf-e{margin:4px 0 0;font-size:12.5px;color:var(--_err)}
+.nxf-e:empty{display:none}
+.nxf-ph{display:flex;gap:8px}
+.nxf .nxf-ph select{width:76px;flex:none}
+
+/* preferred contact: segmented control */
+.nxf-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--_line);border-radius:10px;overflow:hidden}
+.nxf-seg label{position:relative}
+.nxf-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.nxf-seg span{display:flex;align-items:center;justify-content:center;height:46px;font-size:14px;color:var(--_mute);box-shadow:inset -1px 0 0 var(--_line);transition:background .2s,color .2s}
+.nxf-seg label:last-child span{box-shadow:none}
+.nxf-seg input:checked+span{background:color-mix(in srgb,var(--_sel) 12%,transparent);color:var(--_sel)}
+.nxf-seg input:focus-visible+span{outline:2px solid var(--_sel);outline-offset:-2px}
+
+/* mic inside the message box */
+.nxf-mic{position:absolute;right:8px;bottom:2px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--_mute);display:grid;place-items:center;cursor:pointer}
+.nxf-mic svg{width:19px;height:19px}
+.nxf-mic:hover{color:var(--_sel)}
+.nxf-mic[aria-pressed="true"]{color:var(--_sel);animation:nxf-pulse 1.2s infinite}
+@keyframes nxf-pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--_sel) 22%,transparent)}}
+
+/* actions */
+.nxf-consent{margin:12px 0 0;font-size:12px;color:var(--_mute)}
+.nxf-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.nxf-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--_fill);color:var(--_onfill);font:600 12px var(--_fl);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:filter .2s}
+.nxf-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.nxf-go:hover{filter:brightness(1.08)}
+.nxf-go:hover svg{transform:translateX(3px)}
+.nxf-go:disabled{opacity:.6}
+.nxf-back{min-height:44px;padding:0 2px;border:0;background:none;color:var(--_mute);font:600 12px var(--_fl);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;text-underline-offset:6px}
+.nxf-back:hover{color:var(--_ink);text-decoration:underline}
+.nxf button:focus-visible{outline:2px solid var(--_sel);outline-offset:3px}
+.nxf-state{margin:10px 0 0;font-size:13px;color:var(--_mute)}
+.nxf-state:empty{display:none}
+.nxf-state[data-s=fail]{color:var(--_err)}
+.nxf-done{outline:0;padding:24px 0}
+.nxf-done svg{width:48px;height:48px;color:var(--_sel);margin-bottom:14px}
+.nxf-done .nxf-sub{margin-bottom:18px}
+
+/* side panel: glass, slides in from the right; phone = full-height sheet */
+.nxp{position:fixed;inset:0 0 0 auto;margin:0;width:min(600px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--_line);background:var(--_panel);color:var(--_ink);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);overflow:auto;overscroll-behavior:contain}
+.nxp::backdrop{background:rgba(3,6,8,.62)}
+.nxp[open]{animation:nxp-in .36s cubic-bezier(.2,.8,.2,1)}
+@keyframes nxp-in{from{transform:translateX(100%)}}
+.nxp-in{box-sizing:border-box;min-height:100%;padding:20px 28px 28px}
+.nxp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.nxp-k{font:600 11px var(--_fl);letter-spacing:.2em;text-transform:uppercase;color:var(--_eye)}
+.nxp-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--_line);background:transparent;color:var(--_ink);display:grid;place-items:center;cursor:pointer}
+.nxp-x svg{width:18px;height:18px}
+.nxp .nxf:has(.nxf-form:not([data-step="1"])) .nxf-sub{display:none}
+.nxp-x:focus-visible{outline:2px solid var(--_sel);outline-offset:2px}
+
+@media (max-width:600px){
+  .nxf-title{font-size:26px}
+  .nxf-q{font-size:21px;margin-bottom:12px}
+  .nxf-seg3{margin-bottom:18px}
+  .nxf-opts{gap:8px}
+  /* step 1: stacked tiles, an odd last one back to a row */
+  .nxf-opts:not(.nxf-one) .nxf-o{flex-direction:column;align-items:flex-start;gap:8px;min-height:110px;padding:12px;font-size:14px}
+  .nxf-opts:not(.nxf-one) .nxf-ck{top:12px;margin-top:0}
+  .nxf-opts:not(.nxf-one) .nxf-o:last-child:nth-child(odd){flex-direction:row;align-items:center;min-height:56px;padding-right:40px}
+  .nxf-opts:not(.nxf-one) .nxf-o:last-child:nth-child(odd) .nxf-ck{top:50%;margin-top:-9px}
+  /* step 2: one column of row tiles */
+  .nxf-one{grid-template-columns:1fr;gap:6px}
+  .nxf-one .nxf-o{min-height:52px;padding:8px 40px 8px 10px;font-size:14px}
+  .nxf-one .nxf-ic{width:32px;height:32px;border-radius:8px}
+  .nxf-one .nxf-ic svg{width:20px;height:20px}
+  /* step 3: only the pair stays side by side */
+  .nxf-grid{gap:12px 10px}
+  .nxf-grid>*{grid-column:1/-1}
+  .nxf-grid>[data-pair]{grid-column:auto}
+  .nxf-nav{margin-top:18px}
+  .nxf-go{flex:1}
+  .nxf-nav>span:empty{display:none}
+  .nxf:has(.nxf-form:not([data-step="1"])) .nxf-head{display:none}
+  .nxp{width:100vw;border-left:0;background:var(--_bg)}
+  .nxp-in{padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+  .nxp-top{margin-bottom:6px}
+  .nxp .nxf-head{margin-bottom:12px}
+  .nxp .nxf-sub{display:none}
+}
+@media (max-width:359px){.nxf-opts:not(.nxf-one) .nxf-o{font-size:13px}.nxf-seg span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.nxp[open],.nxf-mic[aria-pressed="true"]{animation:none}.nxf-seg3 i::after,.nxf-o,.nxf-ic{transition:none}.nxf-o:hover,.nxf-o:active{transform:none}}

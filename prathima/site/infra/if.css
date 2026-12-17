@@ -270,13 +270,13 @@ button{font:inherit;color:inherit}
 .contact{background:radial-gradient(60% 70% at 85% 50%,rgba(224,194,65,.08),transparent 70%),var(--bg)}
 .contact .iff-head{display:none}
 .cn-in{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3.4vh,34px)}
-.cn-in .fcard{width:min(640px,100%)}
+.cn-in .fcard{width:min(600px,100%)}
 .clist{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:12px 36px;width:min(1180px,100%);border-top:1px solid var(--line);padding-top:clamp(14px,2.6vh,24px)}
 .clist li{display:grid;gap:2px;font-size:15px}
 .clist .k{font-family:var(--if-font-label);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .clist a{text-decoration:none}
 .clist a:hover{color:var(--gold)}
-.fcard{background:rgba(12,19,34,.72);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vh,30px)}
+.fcard{background:rgba(12,19,34,.78);border:1px solid var(--line);border-radius:20px;padding:28px}
 .foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
 .ft{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .ft img{height:40px;width:auto}
@@ -375,3 +375,6 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* full-screen sections already pad for the header: anchor jumps land on the section top, not 72px above it */
 .intro,.record,.cats,.gal,.contact{scroll-margin-top:calc(var(--hh) * -1)}
+
+/* R3 form card (Webby to FORM-DESIGN-R3): phone padding + radius */
+@media (max-width:600px){.fcard{padding:20px 16px;border-radius:16px}}
