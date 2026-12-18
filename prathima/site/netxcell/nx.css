@@ -135,6 +135,7 @@ main,.nx-foot{position:relative}
 .nx-formbox{width:100%;text-align:left;padding:28px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
 .nx-formbox .nxf-head{display:none}
 .nx-reach{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;font:400 16px/1.4 var(--f-b);color:var(--mute)}
+@media (max-width:560px){.nx-reach span[aria-hidden]:last-of-type{display:none}}
 .nx-reach a{color:var(--ink);text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 
 /* footer */
