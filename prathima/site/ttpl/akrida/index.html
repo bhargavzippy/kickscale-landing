@@ -136,6 +136,15 @@ html.lock.sheet .stage,html.lock.sheet .stage *{visibility:hidden!important} /* 
 .card:has(.open:focus-visible) .more{text-decoration:underline;text-underline-offset:3px}
 
 /* below the stage: same palette, same type */
+.jvb{position:relative;background:#F6F2EA;color:#14213D;text-align:center;padding:clamp(40px,8svh,80px) max(20px,6vw)}
+.jvb-eb{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7A5E0E;margin:0 0 clamp(12px,2svh,20px)}
+.jvb-h{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px clamp(18px,2vw,30px);margin:0;font-weight:300;font-size:clamp(26px,3vw,46px);line-height:1.15}
+.jvb-lg{display:inline-flex;align-items:center;gap:clamp(14px,1.8vw,28px)}
+.jvb-lg img{display:block;width:auto;height:clamp(52px,6vw,88px)}
+.jvb-lg img+.and+img{height:clamp(62px,7vw,104px)}
+.jvb-lg .and{font-family:"Pinyon Script",cursive;font-size:1.1em;color:#5A6478}
+@media (max-width:719px){.jvb-h{flex-direction:column;font-size:24px}.jvb-lg img{height:48px}}
+@media (max-width:719px){.jvb-lg img+.and+img{height:58px}}
 .sec{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--navb) + 24px) max(20px,6vw) 32px;background:var(--room)}
 #contact{background:linear-gradient(var(--room),var(--room-floor-3))}
 .wrap{width:100%;max-width:1180px;margin:0 auto}
@@ -459,6 +468,8 @@ html .done .save{background:rgba(219,200,166,.14)}
   </div>
 </section>
 
+<section class="jvb" aria-label="Tellapur Technocity Private Limited, a joint venture of My Home Group and Prathima Group"><p class="jvb-eb">Tellapur Technocity Private Limited</p>
+  <h2 class="jvb-h"><span>A joint venture of</span> <span class="jvb-lg"><img src="/prathima/site/img/logos/myhome-color.svg" alt="My Home Group" width="137" height="72"><span class="and">and</span><img src="/prathima/site/img/logos/group.webp" alt="Prathima Group" width="800" height="710"></span></h2></section>
 <section class="sec" id="about">
   <div class="wrap">
     <div><h2>About My Home Akrida</h2><p>My Home Akrida, at Gopanpally, Hyderabad, has 3780 homes in 12 towers of G+39 floors on 24.99 acres, with 81% open area. Its two clubhouses are Cotta, 58,000 sft over G+4 floors, and Terra, 47,000 sft over G+3 floors.</p><p>This page is from Tellapur Technocity Private Limited, a joint venture of My Home Group and Prathima Group. Our team can share today's prices, answer your questions on the homes and set up a visit at a time that suits you.</p></div>
