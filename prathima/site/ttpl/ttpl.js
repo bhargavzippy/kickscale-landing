@@ -6,8 +6,8 @@ const BOOKING_URL = 'https://script.google.com/macros/s/AKfycbybjzck0gdx63JkP7Uv
 const B = '/prathima/site/';
 const $ = (id) => document.getElementById(id), root = document.documentElement;
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
-const CALL1 = document.querySelector('.t-calls a'); // the page's own first call line (hub 040 6688 8888, project pages their brochure number)
-const PHONE = CALL1 ? CALL1.textContent.replace(/^Call /, '') : '040 6688 8888', TEL = CALL1 ? CALL1.getAttribute('href').slice(4) : '+914066888888';
+const CALL1 = document.querySelector('.t-calls a'); // the page's own first call line (every TTPL page: 91549 81691 from Prathima's sheet)
+const PHONE = CALL1 ? CALL1.textContent.replace(/^Call /, '') : '91549 81691', TEL = CALL1 ? CALL1.getAttribute('href').slice(4) : '+919154981691';
 
 // ---------------- booking
 const form = $('lead');
