@@ -8,8 +8,8 @@ if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='secto
 <link rel="icon" href="/prathima/site/netxcell/img/netxcell.webp" type="image/webp">
 <link rel="preload" href="/prathima/site/netxcell/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/prathima/site/netxcell/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/prathima/site/netxcell/nx.css?v=202612181051">
-<link rel="stylesheet" href="/prathima/site/netxcell/form.css?v=202612181051">
+<link rel="stylesheet" href="/prathima/site/netxcell/nx.css?v=202612190555">
+<link rel="stylesheet" href="/prathima/site/netxcell/form.css?v=202612190555">
 <style>@font-face{font-family:"Libre Franklin";src:url(/prathima/site/netxcell/fonts/libre-franklin-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(/prathima/site/netxcell/fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/prathima/site/netxcell/fonts/jetbrains-mono-var.woff2) format("woff2");font-weight:100 800;font-display:swap}</style>
@@ -27,13 +27,38 @@ if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='secto
 <meta name="twitter:card" content="summary_large_image">
 <script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"/prathima/site/netxcell/#org","name":"Netxcell Limited","legalName":"Netxcell Limited","description":"Netxcell Limited, part of Prathima Group: cloud communications, carrier-grade telecom platforms, IT infrastructure, e-governance, staffing and fleet systems for enterprises, operators and governments since 2000.","telephone":"+914044617200","email":"services@netxcell.com","url":"https://netxcell.com","foundingDate":"2000","address":{"@type":"PostalAddress","streetAddress":"Plot 92, 3rd Floor, Road No 2, LV Prasad Marg, Banjara Hills","addressLocality":"Hyderabad","postalCode":"500034","addressRegion":"Telangana","addressCountry":"IN"},"parentOrganization":{"@id":"/prathima/site/#org","name":"Prathima Group"}},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
 <style>.pgf{position:fixed;z-index:70;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--pgf-lift,0px) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;transition:opacity .2s}.pgf[data-away]{opacity:0;visibility:hidden;pointer-events:none}.pgf-b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}.pgf-b svg{width:28px;height:28px}.pgf-wa{background:#25D366}.pgf-call{background:var(--pgf-call,#14213D)}.pgf-b:hover{transform:translateY(-2px)}.pgf-b:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--pgf-call,#14213D)}@media (max-width:767px){.pgf-b{width:52px;height:52px}.pgf-b svg{width:26px;height:26px}}@media (prefers-reduced-motion:reduce){.pgf,.pgf-b{transition:none}.pgf-b:hover{transform:none}}</style>
+<style>/* 19 Dec 2026 (Bhargav): one group control on every brand page header: back to the Prathima Group home, Sectors, the brand's own main website.
+   Wide screens: one quiet segmented pill beside the page's main button. Narrower: a slim group bar pinned under the header, the page pushed down by its height.
+   pg-in (shared brand pages, header has room) stays inline down to 761px; pg-bar (Cancer Institute, header full of page links) is a bar at every width. */
+.pg-go{display:flex;align-items:center;flex:none;border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:500;line-height:1;letter-spacing:0;text-transform:none;overflow:hidden}
+.pg-go.pg-in{margin-left:auto}
+html body .pg-go a.pg-a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;color:inherit;text-decoration:none;white-space:nowrap;background:none;border-radius:0;letter-spacing:0}
+.pg-go a.pg-a+a.pg-a{border-left:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+.pg-go a.pg-a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.pg-go a.pg-a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.pg-go .pg-i{font-size:1.05em;opacity:.8}
+.pg-go.pg-bar{position:absolute;top:100%;left:0;right:0;justify-content:center;border:0;border-radius:0;margin:0;background:rgba(12,21,40,.94);color:#F6F2EA;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(227,181,60,.35)}
+html body .pg-go.pg-bar a.pg-a{min-height:34px;padding:0 12px;font-size:12.5px}
+html:has(.pg-go.pg-bar){padding-top:34px}
+@media (max-width:1399px){
+  .pg-go:not(.pg-in){position:absolute;top:100%;left:0;right:0;justify-content:center;border:0;border-radius:0;margin:0;background:rgba(12,21,40,.94);color:#F6F2EA;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(227,181,60,.35)}
+  html body .pg-go:not(.pg-in) a.pg-a{min-height:34px;padding:0 12px;font-size:12.5px}
+  html:has(.pg-go:not(.pg-in)){padding-top:34px}
+}
+@media (max-width:760px){
+  .pg-go.pg-in{position:absolute;top:100%;left:0;right:0;justify-content:center;border:0;border-radius:0;margin:0;background:rgba(12,21,40,.94);color:#F6F2EA;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(227,181,60,.35)}
+  html body .pg-go.pg-in a.pg-a{min-height:34px;padding:0 12px;font-size:12.5px}
+  html:has(.pg-go.pg-in){padding-top:34px}
+}
+@media (max-width:359px){html body .pg-go a.pg-a{padding:0 8px;font-size:11.5px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="nx-gl" aria-hidden="true"></canvas>
 <svg class="nx-still" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="nxs-g" x1="1" x2="0"><stop offset="0" stop-color="#E6FBFF"/><stop offset=".45" stop-color="#3FC6DA"/><stop offset="1" stop-color="#0F6E8C" stop-opacity=".2"/></linearGradient></defs><g fill="none" stroke="url(#nxs-g)"><path d="M1440 520 C 1100 510, 700 300, -20 120" stroke-width="0.60" opacity="0.35"/><path d="M1440 520 C 1100 496, 700 558, -20 150" stroke-width="0.95" opacity="0.50"/><path d="M1440 520 C 1100 468, 700 234, -20 181" stroke-width="1.30" opacity="0.65"/><path d="M1440 520 C 1100 450, 700 59, -20 211" stroke-width="0.60" opacity="0.80"/><path d="M1440 520 C 1100 460, 700 428, -20 242" stroke-width="0.95" opacity="0.35"/><path d="M1440 520 C 1100 489, 700 508, -20 272" stroke-width="1.30" opacity="0.50"/><path d="M1440 520 C 1100 509, 700 118, -20 302" stroke-width="0.60" opacity="0.65"/><path d="M1440 520 C 1100 503, 700 139, -20 333" stroke-width="0.95" opacity="0.80"/><path d="M1440 520 C 1100 476, 700 523, -20 363" stroke-width="1.30" opacity="0.35"/><path d="M1440 520 C 1100 453, 700 403, -20 394" stroke-width="0.60" opacity="0.50"/><path d="M1440 520 C 1100 455, 700 50, -20 424" stroke-width="0.95" opacity="0.65"/><path d="M1440 520 C 1100 480, 700 261, -20 454" stroke-width="1.30" opacity="0.80"/><path d="M1440 520 C 1100 505, 700 560, -20 485" stroke-width="0.60" opacity="0.35"/><path d="M1440 520 C 1100 507, 700 272, -20 515" stroke-width="0.95" opacity="0.50"/><path d="M1440 520 C 1100 484, 700 47, -20 546" stroke-width="1.30" opacity="0.65"/><path d="M1440 520 C 1100 457, 700 393, -20 576" stroke-width="0.60" opacity="0.80"/><path d="M1440 520 C 1100 451, 700 529, -20 606" stroke-width="0.95" opacity="0.35"/><path d="M1440 520 C 1100 472, 700 148, -20 637" stroke-width="1.30" opacity="0.50"/><path d="M1440 520 C 1100 500, 700 111, -20 667" stroke-width="0.60" opacity="0.65"/><path d="M1440 520 C 1100 510, 700 501, -20 698" stroke-width="0.95" opacity="0.80"/><path d="M1440 520 C 1100 492, 700 438, -20 728" stroke-width="1.30" opacity="0.35"/><path d="M1440 520 C 1100 464, 700 63, -20 758" stroke-width="0.60" opacity="0.50"/><path d="M1440 520 C 1100 450, 700 223, -20 789" stroke-width="0.95" opacity="0.65"/><path d="M1440 520 C 1100 464, 700 556, -20 819" stroke-width="1.30" opacity="0.80"/><path d="M1440 520 C 1100 493, 700 311, -20 850" stroke-width="0.60" opacity="0.35"/><path d="M1440 520 C 1100 510, 700 41, -20 880" stroke-width="0.95" opacity="0.50"/></g></svg>
 <header class="nx-top"><a class="nx-tl" href="#top" aria-label="Netxcell Limited, back to top"><img src="/prathima/site/netxcell/img/netxcell.webp" width="800" height="772" alt=""><span>Netxcell Limited</span></a>
-<nav aria-label="Netxcell"><a href="#experience">Record</a><a href="#connect">What we do</a><a href="#work">Work</a><a class="nx-cta" href="#contact">Get in touch</a></nav></header>
+<nav aria-label="Netxcell"><a href="#experience">Record</a><a href="#connect">What we do</a><a href="#work">Work</a><nav class="pg-go" aria-label="Prathima Group"><a class="pg-a" href="/prathima/site/"><span class="pg-i" aria-hidden="true">&larr;</span>Prathima Group</a><a class="pg-a" href="/prathima/site/sectors/">Sectors</a><a class="pg-a" href="https://www.netxcell.com" target="_blank" rel="noopener">Main website<span class="pg-i" aria-hidden="true">&nearr;</span></a></nav><a class="nx-cta" href="#contact">Get in touch</a></nav></header>
 <main id="main">
 <section class="nx-sec nx-hero" id="top" data-scene="" data-fan="1" aria-label="Netxcell Limited">
   <div class="nx-ht">
@@ -116,9 +141,9 @@ if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='secto
   <p class="nx-fl">Netxcell Limited. Part of Prathima Group. <a href="/prathima/site/">Prathima Group</a></p>
 </div></footer>
 <dialog class="nxp" id="nx-panel" aria-label="Enquire"><div class="nxp-in"><div class="nxp-top"><span class="nxp-k">Enquire</span><button type="button" class="nxp-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></div><div class="nxp-slot"></div></div></dialog>
-<script src="/prathima/site/netxcell/form.js?v=202612181051" defer></script>
-<script src="/prathima/site/netxcell/nx-shapes.js?v=202612181051" defer></script>
-<script src="/prathima/site/netxcell/nx.js?v=202612181051" defer></script>
+<script src="/prathima/site/netxcell/form.js?v=202612190555" defer></script>
+<script src="/prathima/site/netxcell/nx-shapes.js?v=202612190555" defer></script>
+<script src="/prathima/site/netxcell/nx.js?v=202612190555" defer></script>
 <script>(function (C) {
   var d = document, w = window
   if (!C || !C.call) return

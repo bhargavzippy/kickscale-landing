@@ -52,7 +52,7 @@ body.lock,html.lock{overflow:hidden}
 /* top bar: the hub's bar (Prathima logo | TTPL, project pills, gold Plan a visit), solid navy, fixed, no blur. Type: this page's Poppins */
 .t-hd{position:fixed;inset:0 0 auto;z-index:30;height:var(--hd);display:flex;align-items:center;gap:16px;padding:0 max(16px,3vw);background:#14213D;color:#F6F2EA;font-family:Poppins,system-ui,sans-serif}
 .t-brand{display:flex;align-items:center;gap:12px;flex:none}
-.t-brand img{height:40px;width:auto;filter:brightness(0) invert(1)}
+.t-brand img{height:48px;width:auto}
 .t-sep{width:1px;height:28px;background:rgba(246,242,234,.35)}
 .t-lab{font-weight:600;font-size:13px;line-height:1;letter-spacing:.12em}
 .t-nav{display:none;gap:6px;margin:0 auto}
@@ -439,12 +439,37 @@ html .done .save{background:rgba(219,200,166,.14)}
 <meta name="twitter:card" content="summary_large_image">
 <script id="ld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ApartmentComplex","name":"My Home Sayuk","description":"My Home Sayuk, Tellapur: 2, 2.5 and 3 BHK homes of 1355 to 2262 sft in 12 towers of G+39 on 25.37 acres. TS RERA P01100004593.","address":{"@type":"PostalAddress","streetAddress":"Sy. No. 366/P, 368/P, 369/P, Tellapur Village, Ramachandrapuram Mandal","addressLocality":"Tellapur","addressRegion":"Telangana","postalCode":"502032","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":17.4591842,"longitude":78.2950206},"telephone":["+919154981691","+919154981692"],"numberOfAccommodationUnits":{"@type":"QuantitativeValue","value":3780},"identifier":{"@type":"PropertyValue","propertyID":"TS RERA","value":"P01100004593","url":"https://rera.telangana.gov.in/"},"containedInPlace":{},"provider":{}},{"@type":"Organization","name":"Tellapur Technocity Private Limited","alternateName":"TTPL","description":"A joint venture of My Home Group and Prathima Group.","parentOrganization":[{"@type":"Organization","name":"My Home Group","url":"https://www.myhomeconstructions.com/"},{"@id":"/prathima/site/#org","name":"Prathima Group"}],"telephone":["+919154981691","+919154981692"]},{"@type":"Corporation","@id":"/prathima/site/#org","name":"Prathima Group","telephone":"+914023554125","slogan":"Share while you grow","foundingDate":"1991","employee":{"@type":"Person","name":"Shri Boinipally Srinivas Rao","jobTitle":"Chairman"}}]}</script>
 <style>.pgf{position:fixed;z-index:70;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--pgf-lift,0px) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;transition:opacity .2s}.pgf[data-away]{opacity:0;visibility:hidden;pointer-events:none}.pgf-b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}.pgf-b svg{width:28px;height:28px}.pgf-wa{background:#25D366}.pgf-call{background:var(--pgf-call,#14213D)}.pgf-b:hover{transform:translateY(-2px)}.pgf-b:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--pgf-call,#14213D)}@media (max-width:767px){.pgf-b{width:52px;height:52px}.pgf-b svg{width:26px;height:26px}}@media (prefers-reduced-motion:reduce){.pgf,.pgf-b{transition:none}.pgf-b:hover{transform:none}}</style>
+<style>/* 19 Dec 2026 (Bhargav): one group control on every brand page header: back to the Prathima Group home, Sectors, the brand's own main website.
+   Wide screens: one quiet segmented pill beside the page's main button. Narrower: a slim group bar pinned under the header, the page pushed down by its height.
+   pg-in (shared brand pages, header has room) stays inline down to 761px; pg-bar (Cancer Institute, header full of page links) is a bar at every width. */
+.pg-go{display:flex;align-items:center;flex:none;border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:500;line-height:1;letter-spacing:0;text-transform:none;overflow:hidden}
+.pg-go.pg-in{margin-left:auto}
+html body .pg-go a.pg-a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;color:inherit;text-decoration:none;white-space:nowrap;background:none;border-radius:0;letter-spacing:0}
+.pg-go a.pg-a+a.pg-a{border-left:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+.pg-go a.pg-a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.pg-go a.pg-a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.pg-go .pg-i{font-size:1.05em;opacity:.8}
+.pg-go.pg-bar{position:absolute;top:100%;left:0;right:0;justify-content:center;border:0;border-radius:0;margin:0;background:rgba(12,21,40,.94);color:#F6F2EA;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(227,181,60,.35)}
+html body .pg-go.pg-bar a.pg-a{min-height:34px;padding:0 12px;font-size:12.5px}
+html:has(.pg-go.pg-bar){padding-top:34px}
+@media (max-width:1399px){
+  .pg-go:not(.pg-in){position:absolute;top:100%;left:0;right:0;justify-content:center;border:0;border-radius:0;margin:0;background:rgba(12,21,40,.94);color:#F6F2EA;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(227,181,60,.35)}
+  html body .pg-go:not(.pg-in) a.pg-a{min-height:34px;padding:0 12px;font-size:12.5px}
+  html:has(.pg-go:not(.pg-in)){padding-top:34px}
+}
+@media (max-width:760px){
+  .pg-go.pg-in{position:absolute;top:100%;left:0;right:0;justify-content:center;border:0;border-radius:0;margin:0;background:rgba(12,21,40,.94);color:#F6F2EA;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(227,181,60,.35)}
+  html body .pg-go.pg-in a.pg-a{min-height:34px;padding:0 12px;font-size:12.5px}
+  html:has(.pg-go.pg-in){padding-top:34px}
+}
+@media (max-width:359px){html body .pg-go a.pg-a{padding:0 8px;font-size:11.5px}}
+</style>
 </head>
 <body>
-<header class="t-hd" id="nav"><a class="t-brand" href="/prathima/site/ttpl/"><img src="/prathima/site/img/logos/group.webp" alt="Prathima Group" width="120" height="44"><span class="t-sep" aria-hidden="true"></span><span class="t-lab">TTPL</span></a>
+<header class="t-hd" id="nav"><a class="t-brand" href="/prathima/site/ttpl/"><img src="/prathima/site/img/logos/prathima-reversed.svg" alt="Prathima Group" width="388" height="344"><span class="t-sep" aria-hidden="true"></span><span class="t-lab">TTPL</span></a>
 <nav class="t-nav" aria-label="TTPL projects"><a href="/prathima/site/ttpl/sayuk/" aria-current="page">Sayuk</a><a href="/prathima/site/ttpl/avali/">Avali</a><a href="/prathima/site/ttpl/akrida/">Akrida</a><a href="/prathima/site/ttpl/#compare">Compare all three</a></nav>
 <details class="t-menu"><summary>TTPL Homes</summary><div class="t-sheet"><a href="/prathima/site/ttpl/sayuk/" aria-current="page">Sayuk</a><a href="/prathima/site/ttpl/avali/">Avali</a><a href="/prathima/site/ttpl/akrida/">Akrida</a><a href="/prathima/site/ttpl/#compare">Compare all three</a></div></details>
-<a class="t-cta" href="#contact">Plan a visit</a></header>
+<nav class="pg-go" aria-label="Prathima Group"><a class="pg-a" href="/prathima/site/"><span class="pg-i" aria-hidden="true">&larr;</span>Prathima Group</a><a class="pg-a" href="/prathima/site/sectors/">Sectors</a><a class="pg-a" href="https://myhomesayuk.com/" target="_blank" rel="noopener">Main website<span class="pg-i" aria-hidden="true">&nearr;</span></a></nav><a class="t-cta" href="#contact">Plan a visit</a></header>
 
 <main>
 <section id="story" aria-label="My Home Sayuk, Tellapur">

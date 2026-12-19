@@ -216,3 +216,5 @@ html.nx-nogl .nx-form path{vector-effect:non-scaling-stroke}
 
 /* R3 form card (Webby to FORM-DESIGN-R3): phone padding + radius */
 @media (max-width:600px){.nx-formbox{padding:20px 16px;border-radius:16px}}
+/* 19 Dec: the group bar sits under the header below 1400px; keep section tops clear of it (sections snap to the viewport top) */
+@media (max-width:1399px){.nx-sec{padding-top:calc(var(--hh) + 50px)}}
