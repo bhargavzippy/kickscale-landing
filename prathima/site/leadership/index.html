@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>(function(){var ok=false;try{ok=sessionStorage.getItem('prathimaIn')==='1'}catch(e){}if(!ok){try{sessionStorage.setItem('prathimaNext','site/'+location.pathname.slice(15)+location.hash)}catch(e){}location.replace('/client-login/?ws=prathima');}})();</script><script>(function(){var m=/^#\/([^/?#]*)\/?([^?#]*)/.exec(location.hash);if(!m)return;var id=m[1],a=m[2],O={"healthcare":"Healthcare","education":"Education","infrastructure":"Infrastructure","technology":"Technology","hospitality":"Hospitality","living":"Hospitality","aviation":"Aviation"};
+<head><script>(function(){var ok=false;try{ok=sessionStorage.getItem('prathimaIn')==='1'}catch(e){}if(!ok){try{sessionStorage.setItem('prathimaNext','site/'+location.pathname.slice(15)+location.hash)}catch(e){}location.replace('/client-login/?ws=prathima');}})();</script><script>(function(){var m=/^#\/([^/?#]*)\/?([^?#]*)/.exec(location.hash);if(!m)return;var id=m[1],a=m[2],O={"healthcare":"Healthcare","education":"Education","infrastructure":"Infrastructure","technology":"Technology","hospitality":"Hospitality","living":"Infrastructure","aviation":"Aviation","entertainment":"Entertainment"};
 if(id==='businesses')id='sectors';else if(O[id]){a=O[id].toLowerCase();id='sectors'}location.replace("/prathima/site/"+(id?id+'/':'')+(a?'#'+a:''))})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

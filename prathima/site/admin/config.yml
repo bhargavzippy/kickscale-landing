@@ -1246,6 +1246,7 @@ collections:
                   - "Education"
                   - "Infrastructure"
                   - "Hospitality"
+                  - "Entertainment"
                   - "Industries"
                   - "Technology"
                   - "Aviation"
@@ -1302,6 +1303,10 @@ collections:
                 label: "Main photo"
                 required: false
                 hint: "Upload a photo. Wide, at least 1600 px across."
+                widget: "string"
+              - name: "site"
+                label: "Site"
+                required: false
                 widget: "string"
             summary: "{{fields.name}}"
       - name: "pages-brands"
@@ -6595,6 +6600,10 @@ collections:
                         label: "Hospitality"
                         required: false
                         widget: "string"
+                      - name: "Entertainment"
+                        label: "Entertainment"
+                        required: false
+                        widget: "string"
                   - name: "types"
                     label: "Type names on the filter"
                     hint: "Short, plain words."
@@ -6704,6 +6713,7 @@ collections:
                           - "Foundation"
                           - "Group"
                           - "Hospitality"
+                          - "Entertainment"
                       - name: "source"
                         label: "Published by"
                         required: false
