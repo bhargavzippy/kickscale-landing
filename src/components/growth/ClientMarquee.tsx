@@ -13,8 +13,10 @@ import { CLIENTS } from '../../data/growth'
  * actually read a logo that caught their eye.
  */
 
-const ROW_A = CLIENTS.slice(0, 7)
-const ROW_B = CLIENTS.slice(7)
+/* Each row's set is repeated so one copy stays wider than a large screen. */
+const HALF = Math.ceil(CLIENTS.length / 2)
+const ROW_A = [...CLIENTS.slice(0, HALF), ...CLIENTS.slice(0, HALF)]
+const ROW_B = [...CLIENTS.slice(HALF), ...CLIENTS.slice(HALF)]
 
 /* Per-tile bob. Prime-ish durations and negative delays mean no two tiles are
    ever at the same point in their cycle — the belt carries them sideways while
@@ -63,7 +65,7 @@ function Row({ items, reverse = false, seconds }: { items: typeof CLIENTS; rever
       {/* the row, twice — the animation moves exactly one copy's width */}
       {[0, 1].map(copy => (
         <div key={copy} className="flex" aria-hidden={copy === 1}>
-          {items.map((c, idx) => <Tile key={`${copy}-${c.slug}`} idx={idx} {...c} />)}
+          {items.map((c, idx) => <Tile key={`${copy}-${idx}`} idx={idx} {...c} />)}
         </div>
       ))}
     </div>
@@ -77,8 +79,8 @@ export default function ClientMarquee() {
       role="list"
       aria-label="Clients we build for"
     >
-      <Row items={ROW_A} seconds={44} />
-      <Row items={ROW_B} seconds={38} reverse />
+      <Row items={ROW_A} seconds={64} />
+      <Row items={ROW_B} seconds={56} reverse />
     </div>
   )
 }

@@ -10,11 +10,8 @@ export interface Client {
 }
 
 /** Dark grounds are baked into the artwork for marks designed light-on-dark
- *  (Groom2B, Business Mint, Seslong, Sunrise) — every tile is a plain white card. */
+ *  (Business Mint, Seslong, Sunrise) — every tile is a plain white card. */
 export const CLIENTS: Client[] = [
-  { slug: 'my-perfect-fit', name: 'My Perfect Fit', vertical: 'Luxury & Bespoke Retail' },
-  { slug: 'blutailor', name: 'BluTailor', vertical: 'Luxury & Bespoke Retail' },
-  { slug: 'groom2b', name: 'Groom2B', vertical: 'Luxury & Bespoke Retail' },
   { slug: 'swathi-veldandi', name: 'Swathi Veldandi', vertical: 'Luxury & Bespoke Retail' },
   { slug: 'iyra', name: 'IYRA School of Business & Technology', vertical: 'Education' },
   { slug: 'ebs-ethames', name: 'EBS — Ethames Business School', vertical: 'Education' },
@@ -81,7 +78,7 @@ export const VERTICALS: Vertical[] = [
     name: 'Luxury & Bespoke Retail',
     blurb:
       'Made-to-measure, bridal and premium retail — where one customer is worth lakhs and the appointment matters more than the click.',
-    clients: ['my-perfect-fit', 'blutailor', 'groom2b', 'swathi-veldandi'],
+    clients: ['swathi-veldandi'],
   },
   {
     slug: 'education',
