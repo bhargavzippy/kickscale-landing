@@ -23,5 +23,5 @@ if [ -n "$BAD" ]; then echo "STOPPED, client pages would change:"; echo "$BAD"; 
 git diff --cached --stat | tail -15
 if git diff --cached --quiet; then echo "Nothing to deploy."; exit 0; fi
 if [ "${1:-}" != "--push" ]; then echo "DRY RUN, nothing pushed. Run with --push to deploy."; exit 0; fi
-git commit -qm "Site deploy from main $(git -C "$SRC" rev-parse --short HEAD)"
+git -c user.name="$(git log -1 --format=%an)" -c user.email="$(git log -1 --format=%ae)" commit -qm "Site deploy from main $(git -C "$SRC" rev-parse --short HEAD)"
 git push origin HEAD:gh-pages
