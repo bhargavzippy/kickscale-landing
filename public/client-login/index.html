@@ -331,14 +331,16 @@ footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px;color:
 }
 </style>
 <style>
-#safilm{position:absolute;inset:0;overflow:hidden;z-index:0;background:#0a0b0a;pointer-events:none}
+#safilm{position:fixed;inset:0;overflow:hidden;z-index:0;background:#0a0b0a;pointer-events:none}
 #safilm video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
 #safilm::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(10,11,10,.62),rgba(10,11,10,.78) 55%,rgba(10,11,10,.92))}
-#salogin{position:relative}
+#salogin{position:fixed}
 #salogin .gate-card{position:relative;z-index:1}
 @media (prefers-reduced-motion: reduce){#safilm video{display:none}}
 </style>
+<script>if(/[?&]ws=prathima/.test(location.search))document.documentElement.classList.add('only-pg')</script>
+<style>.only-pg .gatewrap:not(#pglogin),.only-pg #pglogin .gate-back{display:none}</style>
 </head>
 <body>
 
@@ -386,7 +388,22 @@ footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px;color:
       <span class="btext"><b>Royale Collections</b><span>Corporate gifting &middot; Discovery Portal + Gifting Cockpit</span></span>
       <span class="bgo">&rarr;</span>
     </button>
-    <button class="badge" onclick="goClientLogin('saasya')">
+    <button class="badge" onclick="goClientLogin('prathima')">
+      <span class="bicon">PG</span>
+      <span class="btext"><b>Prathima's project</b><span>Prathima Group &middot; group website design &middot; every page and the full scope</span></span>
+      <span class="bgo">&rarr;</span>
+    </button>
+    <button class="badge" onclick="goClientLogin('srinova')">
+      <span class="bicon">PS</span>
+      <span class="btext"><b>Project Srinova</b><span>PM AI SM &middot; Levain Bake House &middot; Srenova Aesthetics &middot; growth proposal</span></span>
+      <span class="bgo">&rarr;</span>
+    </button>
+    <button class="badge" onclick="goClientLogin('gladucame')">
+      <span class="bicon">GU</span>
+      <span class="btext"><b>Glad U Came</b><span>Mumbai PR &amp; influencer agency &middot; the team cockpit, sample data</span></span>
+      <span class="bgo">&rarr;</span>
+    </button>
+    <button class="badge" onclick="location.href='https://saasya-men.zippyscale-cockpit-server.workers.dev/'">
       <span class="bicon">SM</span>
       <span class="btext"><b>Saasya Men</b><span>Kolkata menswear &middot; bespoke, the floor and the designers</span></span>
       <span class="bgo">&rarr;</span>
@@ -413,6 +430,53 @@ footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px;color:
     <div class="login-err" id="ccerr"></div>
     <button class="btn-primary" onclick="tryCarCart()">Enter workspace</button>
     <p class="login-note">This is a front-end gate for demo/hosting purposes &mdash; credentials live in this page's source, not a real auth service. Swap in server-side auth before this workspace holds anything sensitive.</p>
+  </div>
+</div>
+
+<!-- PRATHIMA GROUP LOGIN -->
+<div id="pglogin" class="gatewrap hidden">
+  <div class="gate-card">
+    <button class="gate-back" onclick="goDirectory()">&larr; Workspaces</button>
+    <div class="gate-eyebrow">Prathima Group &times; ZippyScale</div>
+    <h1>Prathima Group</h1>
+    <p class="sub">The Prathima Group website: the design system, the group home and all eight business sections on desktop and phone, and the full scope, page by page.</p>
+    <div class="field">
+      <label for="pgu">Login ID</label>
+      <input id="pgu" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. prathima" onkeydown="if(event.key==='Enter')tryPrathima()">
+    </div>
+    <div class="field">
+      <label for="pgp">Password</label>
+      <input id="pgp" type="password" autocomplete="current-password" placeholder="Enter password" onkeydown="if(event.key==='Enter')tryPrathima()">
+    </div>
+    <div class="login-err" id="pgerr"></div>
+    <button class="btn-primary" onclick="tryPrathima()">Open Prathima Group</button>
+    <p class="login-note">This is a front-end gate for demo/hosting purposes, not a real auth service.</p>
+  </div>
+</div>
+
+<!-- PROJECT SRINOVA LOGIN -->
+<div id="srlogin" class="gatewrap hidden">
+  <div class="gate-card">
+    <button class="gate-back" onclick="goDirectory()">&larr; Workspaces</button>
+    <div class="gate-eyebrow">Project Srinova &times; ZippyScale</div>
+    <h1>Project Srinova</h1>
+    <p class="sub">One growth plan for PM AI SM, Levain Bake House and Srenova Aesthetics: each brand's plan, the 6 months and the commercials.</p>
+    <div class="field">
+      <label for="sru">Login ID</label>
+      <input id="sru" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. Srinova" onkeydown="if(event.key==='Enter')trySrinova()">
+    </div>
+    <div class="field">
+      <label for="srp">Password</label>
+      <div style="position:relative">
+        <input id="srp" type="password" data-pw-eye="1" autocomplete="current-password" placeholder="Enter password" style="padding-right:52px" onkeydown="if(event.key==='Enter')trySrinova()">
+        <button type="button" id="sreye" onclick="srEye()" aria-label="Show password" aria-pressed="false" style="position:absolute;right:4px;top:2px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:inherit;opacity:.7">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="sreyex" d="M3 3l18 18" style="display:none"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="login-err" id="srerr"></div>
+    <button class="btn-primary" onclick="trySrinova()">Open the proposal</button>
+    <p class="login-note">This is a front-end gate for demo/hosting purposes: credentials live in this page's source, not a real auth service.</p>
   </div>
 </div>
 
@@ -482,6 +546,26 @@ footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px;color:
   </div>
 </div>
 
+<!-- GLAD U CAME LOGIN -->
+<div id="gclogin" class="gatewrap hidden">
+  <div class="gate-card">
+    <button class="gate-back" onclick="goDirectory()">&larr; Workspaces</button>
+    <div class="gate-eyebrow">Glad U Came &times; ZippyScale</div>
+    <h1>Team cockpit</h1>
+    <p class="sub">A clickable sample of the Glad U Came cockpit: Today's tasks, leads, brands, influencers, approvals, money and the morning brief. Every person, brand, lead and number inside is sample data created by ZippyScale, not Glad U Came's own records.</p>
+    <div class="field">
+      <label for="gcu">Username</label>
+      <input id="gcu" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. maddie" onkeydown="if(event.key==='Enter')tryGlad()">
+    </div>
+    <div class="field">
+      <label for="gcp">Password</label>
+      <input id="gcp" type="password" autocomplete="current-password" placeholder="Enter password" onkeydown="if(event.key==='Enter')tryGlad()">
+    </div>
+    <div class="login-err" id="gcerr"></div>
+    <button class="btn-primary" onclick="tryGlad()">Enter workspace</button>
+  </div>
+</div>
+
 <!-- SAASYA MEN LOGIN -->
 <div id="salogin" class="gatewrap hidden">
   <div id="safilm" aria-hidden="true"></div>
@@ -548,25 +632,62 @@ const CREDENTIALS = { user:"ego-admin", pass:"ego2026" };
 /* ============== SYNC BACKEND (Google Sheet via Apps Script) ============== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzgM8OpFgdE-Z6LpJlDNURK-db41ponHfiTsj0CRHY57DPcGCZo7b5X-cN2vxZQTfvlwQ/exec';
 const CLIENT_ID = 'ego';
-function apiGet(){
-  if (!API_URL) return Promise.resolve(null);
-  return fetch(`${API_URL}?client=${CLIENT_ID}`).then(r => r.json()).catch(() => null);
+/* Apps Script calls fail now and then in a browser ("Failed to fetch", seen 6 Oct).
+   So every call retries, a failed save is queued and retried until it lands, and every
+   answer is also kept in this browser, so nothing typed is ever lost. */
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+async function apiCall(opts, tries){
+  for (let i = 0; i < tries; i++){
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);
+      const url = opts ? API_URL : `${API_URL}?client=${CLIENT_ID}&t=${Date.now()}`;
+      const r = await fetch(url, { ...(opts || {}), signal: ctl.signal }); clearTimeout(t);
+      const j = await r.json(); if (j && j.ok) return j;
+    } catch(e) {}
+    if (i < tries - 1) await sleepMs(1500 * (i + 1));
+  }
+  return null;
 }
-function apiPost(payload){
+function apiGet(){ return API_URL ? apiCall(null, 4) : Promise.resolve(null); }
+function apiPost(payload, tries){
   if (!API_URL) return Promise.resolve(null);
-  return fetch(API_URL, {
+  return apiCall({
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids a CORS preflight to Apps Script
     body: JSON.stringify({ client: CLIENT_ID, ...payload }),
-  }).then(r => r.json()).catch(() => null);
+  }, tries || 3);
 }
-function debounce(fn, ms){
-  let t;
-  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+const LOCAL_KEY = 'ego-portal-answers';
+function localBackup(){ try { localStorage.setItem(LOCAL_KEY, JSON.stringify(STATE)); } catch(e){} }
+function localRead(){ try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}') || {}; } catch(e){ return {}; } }
+const PENDING = {};   // key -> {section, value}: typed but not yet confirmed by the server
+const TIMERS = {};    // one debounce per answer, so moving to the next question never drops the last one
+function saveAnswerDebounced(section, qid, value){
+  PENDING[qid] = { section, value }; localBackup(); saveStatus();
+  clearTimeout(TIMERS[qid]); TIMERS[qid] = setTimeout(() => sendOne(qid), 700);
 }
-const saveAnswerDebounced = debounce((section, qid, value) => {
-  apiPost({ action: 'saveAnswer', section, qid, value });
-}, 700);
+async function sendOne(qid){
+  const job = PENDING[qid]; if (!job) return true;
+  const ok = await apiPost({ action: 'saveAnswer', section: job.section, qid, value: job.value });
+  if (ok && PENDING[qid] === job) delete PENDING[qid];
+  saveStatus(); return !!ok;
+}
+async function flushPending(){
+  Object.keys(TIMERS).forEach(k => clearTimeout(TIMERS[k]));
+  await Promise.all(Object.keys(PENDING).map(sendOne));
+  return !Object.keys(PENDING).length;
+}
+setInterval(() => { if (Object.keys(PENDING).length) flushPending(); }, 15000);
+function saveStatus(){
+  let b = document.getElementById('savebar');
+  if (!b){ b = document.createElement('div'); b.id = 'savebar'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;padding:8px 14px;border-radius:999px;font:500 13px Inter,sans-serif;background:#111;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);display:none';
+    document.body.appendChild(b); }
+  const n = Object.keys(PENDING).length;
+  b.style.display = n ? 'block' : 'none';
+  b.textContent = n === 1 ? 'Saving 1 answer…' : `Saving ${n} answers… (kept safe on this device until they reach us)`;
+}
+window.addEventListener('beforeunload', e => { if (Object.keys(PENDING).length){ e.preventDefault(); e.returnValue = ''; } });
 
 /* ================= DATA MODEL (one complete EGO Master build) =================
    Shapes kept deliberately stable so the PDF engine below (extractBlocks) keeps
@@ -1457,11 +1578,20 @@ function renderTab(){
 function goHome(){ renderHome(); }
 
 async function submitBuild(btn){
+  const label = btn ? btn.textContent : '';
   if(btn){ btn.disabled=true; btn.textContent='Submitting…'; }
-  await apiPost({action:'submitSection', section:'build'});
+  await flushPending();
+  let pdf = '';
+  try { pdf = buildPdf().output('datauristring').split(',')[1]; } catch(e) {}
+  const at = new Date().toISOString();
+  const res = await apiPost({ action:'submitAll', section:'build', answers: STATE, json: buildExport(), pdf, submittedAt: at }, 4);
+  if(!res){
+    if(btn){ btn.disabled=false; btn.textContent=label; }
+    alert('Your answers are safe on this device, but the submission did not reach Zippyscale. Please check your internet and press Submit again.');
+    return;
+  }
   SECTIONS.build='submitted';
-  ALL_SUBMITTED_AT=new Date().toISOString();
-  await apiPost({action:'submitAll'});
+  ALL_SUBMITTED_AT=at;
   renderThankYou();
 }
 
@@ -1478,7 +1608,7 @@ function renderThankYou(){
 }
 
 /* ================= EXPORT ================= */
-function exportAnswers(){
+function buildExport(){
   const out={brand:'EGO Premium × Big E: Complete Build Plan',generated:new Date().toISOString(),answers:{}};
   SECTION_ORDER.forEach(k=>{
     const S=DATA.sections[k];
@@ -1491,6 +1621,10 @@ function exportAnswers(){
     });
   });
   out.changeRequests = loadCRs();
+  return out;
+}
+function exportAnswers(){
+  const out=buildExport();
   const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
   a.download='ego-premium-build-plan-answers.json'; a.click();
@@ -1914,7 +2048,7 @@ async function downloadPDF(){
 function hideGates(){document.querySelectorAll('.gatewrap').forEach(el=>el.classList.add('hidden'));}
 function goPortal(){hideGates();document.getElementById('portal').classList.remove('hidden');}
 function goDirectory(){hideGates();document.getElementById('directory').classList.remove('hidden');}
-const GATES = { carcart:['cclogin','ccerr','ccu'], vaarahi:['valogin','vaerr','vau'], royale:['rclogin','rcerr','rcu'], saasya:['salogin','saerr','sau'] };
+const GATES = { carcart:['cclogin','ccerr','ccu'], vaarahi:['valogin','vaerr','vau'], royale:['rclogin','rcerr','rcu'], saasya:['salogin','saerr','sau'], gladucame:['gclogin','gcerr','gcu'], srinova:['srlogin','srerr','sru'], prathima:['pglogin','pgerr','pgu'] };
 /* Royale has two products behind one password, so the gate opens a chooser rather
    than guessing which one they wanted. */
 function showRoyalePick(){
@@ -1974,6 +2108,17 @@ function trySaasya(){
   document.getElementById('saerr').textContent='Wrong username or password.';
 }
 
+/* Glad U Came: every demo login works on the card. The list is the demo's own gladucame/logins.js
+   (usernames + SHA-256), loaded at the bottom of this page, so the card and the demo never disagree. */
+async function tryGlad(){
+  const u=document.getElementById('gcu').value.trim().toLowerCase();
+  const p=document.getElementById('gcp').value;
+  const acc=(window.GUC_LOGINS||{})[u];
+  let hex='';
+  try{ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p)); hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){}
+  if(acc && hex===acc.h){ try{ sessionStorage.setItem('guc.me',acc.id); }catch(e){} location.href='../gladucame/#/today'; return; }
+  document.getElementById('gcerr').textContent='Wrong username or password.';
+}
 const ROYALE = { user:"royale", pass:"Royale@26" };
 function tryRoyale(){
   const u=document.getElementById('rcu').value.trim().toLowerCase();
@@ -1988,18 +2133,58 @@ async function tryLogin(){
     hideGates();
     document.getElementById('app').classList.remove('hidden');
     document.getElementById('view').innerHTML = '<p style="text-align:center;color:var(--muted);padding:60px 0">Loading your saved answers…</p>';
-    const saved = await apiGet();
-    if (saved && saved.ok) {
-      Object.assign(STATE, saved.answers || {});
-      Object.keys(saved.sections || {}).forEach(k => { SECTIONS[k] = saved.sections[k].status; });
-      ALL_SUBMITTED_AT = saved.allSubmittedAt || null;
-    }
-    renderHome();
+    await loadSaved();
   } else { document.getElementById('lerr').textContent='Wrong username or password. Check with Zippyscale.'; }
+}
+async function loadSaved(){
+  document.getElementById('view').innerHTML = '<p style="text-align:center;color:var(--muted);padding:60px 0">Loading your saved answers…</p>';
+  const saved = await apiGet();
+  if (!saved){
+    document.getElementById('view').innerHTML = `<section class="hero" style="text-align:center"><h1 style="font-size:26px">We could not load your saved answers</h1>
+      <p>Your answers are not lost. The connection to our server did not respond. Please check your internet and try again.</p>
+      <button class="btn-finish" style="margin-top:16px" onclick="loadSaved()">Try again &rarr;</button></section>`;
+    return;
+  }
+  Object.assign(STATE, saved.answers || {});
+  Object.keys(saved.sections || {}).forEach(k => { SECTIONS[k] = saved.sections[k].status; });
+  ALL_SUBMITTED_AT = saved.allSubmittedAt || null;
+  // Anything typed on this device that never reached the server is sent now.
+  const local = localRead();
+  Object.keys(local).forEach(k => {
+    if (String(local[k] || '').trim() && !String(STATE[k] || '').trim()){ STATE[k] = local[k]; saveAnswerDebounced('build', k, local[k]); }
+  });
+  localBackup();
+  renderHome();
 }
 function logout(){ location.reload(); }
 document.getElementById('p').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
 document.getElementById('u').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('p').focus();});
+
+const SRINOVA = { user:"srinova", pass:"Srinova@26" };
+function trySrinova(){
+  const u=document.getElementById('sru').value.trim().toLowerCase();
+  const p=document.getElementById('srp').value;
+  if(u===SRINOVA.user && p===SRINOVA.pass){ try{ sessionStorage.setItem('srinovaIn','1'); }catch(e){} location.href='../srinova/'; return; }
+  document.getElementById('srerr').textContent='Wrong login ID or password.';
+}
+function srEye(){
+  const i=document.getElementById('srp'),b=document.getElementById('sreye'),on=i.type==='password';
+  i.type=on?'text':'password'; b.setAttribute('aria-pressed',on); b.setAttribute('aria-label',on?'Hide password':'Show password');
+  document.getElementById('sreyex').style.display=on?'':'none';
+}
+if(/[?&]ws=srinova/.test(location.search)) goClientLogin('srinova');
+const PRATHIMA = { user:"prathima", h:"f7b15706195dc85e042794af7d1388cd0348387d4ecdb2c6fcb67d06fe12a942" };
+async function tryPrathima(){
+  const u=document.getElementById('pgu').value.trim().toLowerCase();
+  const p=document.getElementById('pgp').value;
+  let hex='';
+  try{ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p)); hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){}
+  if(u===PRATHIMA.user && hex===PRATHIMA.h){ try{ sessionStorage.setItem('prathimaIn','1'); }catch(e){} location.href='../prathima/'; return; }
+  document.getElementById('pgerr').textContent='Wrong login ID or password.';
+}
+if(/[?&]ws=prathima/.test(location.search)) goClientLogin('prathima');
 </script>
+<script src="../gladucame/logins.js"></script>
+<script src="https://zippyscale.in/pw-eye.js" defer></script>
 </body>
 </html>
