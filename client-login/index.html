@@ -339,6 +339,8 @@ footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px;color:
 #salogin .gate-card{position:relative;z-index:1}
 @media (prefers-reduced-motion: reduce){#safilm video{display:none}}
 </style>
+<script>if(/[?&]ws=prathima/.test(location.search))document.documentElement.classList.add('only-pg')</script>
+<style>.only-pg .gatewrap:not(#pglogin),.only-pg #pglogin .gate-back{display:none}</style>
 </head>
 <body>
 
@@ -436,7 +438,7 @@ footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px;color:
   <div class="gate-card">
     <button class="gate-back" onclick="goDirectory()">&larr; Workspaces</button>
     <div class="gate-eyebrow">Prathima Group &times; ZippyScale</div>
-    <h1>Prathima's project</h1>
+    <h1>Prathima Group</h1>
     <p class="sub">The Prathima Group website: the design system, the group home and all eight business sections on desktop and phone, and the full scope, page by page.</p>
     <div class="field">
       <label for="pgu">Login ID</label>
@@ -447,7 +449,7 @@ footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px;color:
       <input id="pgp" type="password" autocomplete="current-password" placeholder="Enter password" onkeydown="if(event.key==='Enter')tryPrathima()">
     </div>
     <div class="login-err" id="pgerr"></div>
-    <button class="btn-primary" onclick="tryPrathima()">Open Prathima's project</button>
+    <button class="btn-primary" onclick="tryPrathima()">Open Prathima Group</button>
     <p class="login-note">This is a front-end gate for demo/hosting purposes, not a real auth service.</p>
   </div>
 </div>

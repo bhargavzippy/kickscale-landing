@@ -1,0 +1,40 @@
+
+.pv-cmp{--pv-w:136px;position:relative;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--pv-w);height:40px;padding:0;border:1px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:999px;color:inherit;background:none;font:600 13.5px/1.1 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-align:center;text-decoration:none;text-shadow:none;white-space:nowrap;pointer-events:auto;transition:background-color .2s}
+.pv-cmp::before{content:"";position:absolute;inset:-3px 0}
+.pv-cmp:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.pv-cmp:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+
+.ovs-nav-end:has(>.pv-cmp){position:relative}
+.ovs-nav-end>.pv-cmp{position:absolute;right:calc(100% + 8px);top:50%;margin-top:-20px}
+
+
+.hdr-in:has(>.pv-cmp){position:relative}
+.hdr-in>.pv-cmp{position:absolute;right:136px;top:50%;margin-top:-20px;color:#1F1B4D}
+@media (min-width:761px) and (max-width:1000px){.hdr-in>.pv-cmp{position:relative;right:auto;top:auto;margin:0;--pv-w:126px;font-size:13px}.hdr:has(.pv-cmp) nav{gap:16px}}
+@media (max-width:760px){.hdr-in>.pv-cmp{right:54px}}
+
+
+.pgs-head>.pv-cmp{order:1;margin-left:auto}
+.pgs-head:has(>.pv-cmp)>:is(.pgs-nav,.pgs-cta,.pgs-menu,.pg-go.pg-in){margin-left:0}
+.pgs-head:has(>.pv-cmp)>.pg-go.pg-in{order:2}
+
+
+.t-hd>.pv-cmp{margin-left:calc(-1 * (var(--pv-w) + 16px))}
+@media (max-width:1179px){.t-hd>.t-brand{order:-2}.t-hd>.pv-cmp{order:-1;margin-left:auto}.t-hd:has(>.pv-cmp)>.t-menu{margin-left:0}}
+@media (max-width:600px){.t-hd>.pv-cmp{width:auto;height:44px;border:0;border-radius:8px;font-size:12px;line-height:1.25;white-space:normal;width:min-content}}
+
+
+@media (max-width:560px){
+ .pgs-head:has(>.pgs-cta)>.pv-cmp{position:absolute;top:100%;left:0;right:0;width:auto;height:44px;margin:0;border:0;border-radius:0;background:#0C1528;color:#F6F2EA}
+ .pgs-head:has(>.pgs-cta)>.pv-cmp::before{content:none}
+ .pgs-head:has(>.pgs-cta)>.pgs-nav[data-open=true]{z-index:1}
+ html:has(.pgs-head>.pgs-cta){padding-top:44px}
+ html body .pk[data-page="news"] .nw-bar{top:107px}
+}
+
+
+form>.pv-note{display:block;grid-column:1/-1;flex:0 0 100%;order:-1;box-sizing:border-box;width:100%;max-width:none!important;margin:0;padding:9px 12px;border:0;border-radius:8px;background:#FFF1C2;color:#1F1B4D;font:600 14px/1.35 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-align:left;text-shadow:none;opacity:1}
+@media (max-width:600px){form>.pv-note{padding:8px 10px;font-size:13px;text-wrap:balance}}
+form>.pv-note.pv-hit{background:#1F1B4D;color:#FFF6DC;box-shadow:0 0 0 2px #E0C241}
+@media print{.pv-cmp{display:none}}
